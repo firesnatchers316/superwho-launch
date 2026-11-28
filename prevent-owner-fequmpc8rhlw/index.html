@@ -2009,37 +2009,42 @@ function ownerGreetingSteps(data) {
   var lateSum = late.reduce(function (n, c) { return n + c.balance; }, 0);
   return [
     {
-      card: "welcome",
-      display: "Hi Dr. Gina, welcome! I'm your Client Care Specialist. I help you keep track of every payment and make sure things keep moving.",
-      speech: "Hi Dr. Gina, welcome! I'm your Client Care Specialist. I'm here to help you keep track of every payment and make sure things keep moving. I can even reach out to your clients, keep them informed, and help them pay."
+      card: "welcome", kicker: "Client Care Specialist", title: "Hi Dr. Gina, welcome!",
+      display: "My job is to take payment follow-ups off your plate. I keep track of every payment, so you always know who's paid and who's behind.",
+      speech: "Hi Dr. Gina, welcome! I'm your Client Care Specialist. My job is to take payment follow-ups off your plate. I keep track of every payment, so you always know who's paid and who's behind."
+    },
+    {
+      card: "reach", kicker: "How I help you", title: "I reach out for you",
+      display: "When someone falls behind, I reach out to them for you by email, by text, or with a phone call, whichever you prefer. I keep them informed and make it easy for them to pay, so you can focus on your patients.",
+      speech: "When someone falls behind, I reach out to them for you. I can email them, text them, or even give them a call myself, whichever you prefer. I keep them informed and make it easy for them to pay, so you can focus on your patients."
     },
     {
       card: "hint", chips: ["Who's overdue?"], label: "Who's overdue?",
-      blurb: "I'll show you who needs attention.",
+      blurb: "See who needs a nudge, and I'll reach out for you.",
       teaser: late.length + " clients, " + usd(lateSum) + " owed",
-      display: "Tap Who's overdue? and I'll show you who needs attention.",
-      speech: "Here's what you can do. Tap Who's overdue, and I'll show you who needs attention."
+      display: "Tap Who's overdue? and I'll show you who needs a nudge and reach out for you.",
+      speech: "Tap Who's overdue and I'll show you who needs a nudge and reach out for you."
     },
     {
       card: "hint", chips: ["Receivables"], label: "Receivables",
-      blurb: "The full money picture.",
+      blurb: "See everything that's owed.",
       teaser: usd(t.owed) + " still owed across " + t.count + " clients",
-      display: "Tap Receivables for the full money picture.",
-      speech: "Tap Receivables for the full money picture."
+      display: "Tap Receivables to see everything that's owed.",
+      speech: "Tap Receivables to see everything that's owed."
     },
     {
       card: "hint", chips: ["How it works"], label: "How it works",
-      blurb: "See how I follow up.",
-      teaser: "Records, reminders, and a daily summary",
-      display: "Tap How it works to see how I follow up.",
-      speech: "Tap How it works to see how I follow up."
+      blurb: "I'll walk you through how I follow up.",
+      teaser: "Tracking, reminders, pay links, and updates for you",
+      display: "Tap How it works and I'll walk you through how I follow up.",
+      speech: "Tap How it works and I'll walk you through how I follow up."
     },
     {
       card: "hint", chips: ["__showall"], label: "Show everything",
-      blurb: "See it all at once. And you can ask me about any client.",
+      blurb: "See it all at once. You can also just ask me about any client.",
       teaser: "Or just say or type a client's name",
-      display: "Or tap Show everything to see it all at once. And anything you want to know about any client, just ask me.",
-      speech: "Or tap Show everything to see it all at once. And anything you want to know about any client, just ask me."
+      display: "Or tap Show everything to see it all at once. You can also just ask me anything about any client.",
+      speech: "Or tap Show everything to see it all at once. You can also just ask me anything about any client."
     }
   ];
 }
@@ -2078,19 +2083,24 @@ function clientOverviewSteps(c) {
 function ownerOverviewSteps(data) {
   return [
     {
-      card: "how",
-      display: "I keep your records current by matching payments from Zelle, the bank, and your other processors with your client list.",
-      speech: "Here's how I work. I keep your records current by matching payments from Zelle, the bank, and your other processors against your client list."
+      card: "how", kicker: "How I help", title: "I track every payment",
+      display: "I track every payment. I match what comes in from Zelle, the bank, and your other processors against your client list, so your records stay current.",
+      speech: "Here's how I follow up. First, I track every payment. I match what comes in from Zelle, the bank, and your other processors against your client list, so your records stay current."
     },
     {
-      card: "follow",
-      display: "I follow up on balances so nothing goes overdue and slips through the cracks. Reminders go out only after you approve them.",
-      speech: "Then I follow up on balances so nothing goes overdue and slips through the cracks. Reminders only go out after you approve them, and only in the ways each client agreed to."
+      card: "follow", kicker: "Reminders", title: "Email, text, or a call",
+      display: "When a payment is late, I remind the client the way they prefer: by email, by text, or with a phone call myself. Nothing goes out until you approve it.",
+      speech: "When a payment is late, I remind the client the way they prefer. I can send an email, send a text, or give them a phone call myself. Nothing goes out until you approve it."
     },
     {
-      card: "call",
-      display: "You also get a short daily summary of what clients raised. Anything medical goes to your team.",
-      speech: "And every day I'll give you a short summary of what clients raised. Anything medical goes straight to your team. Want me to start with who's overdue?"
+      card: "paylink", kicker: "Easy to pay", title: "An easy pay link",
+      display: "Every reminder includes an easy pay link, so it's simple for them to take care of it.",
+      speech: "Every reminder comes with an easy pay link, so it's simple for them to take care of it."
+    },
+    {
+      card: "call", kicker: "For you", title: "I keep you updated",
+      display: "I keep you updated with a short daily summary of who paid and what clients raised. Anything medical goes to your team.",
+      speech: "And I keep you updated with a short daily summary of who paid and what clients raised. Anything medical goes straight to your team. Want me to start with who's overdue?"
     }
   ];
 }
@@ -2116,7 +2126,7 @@ function ownerOverdueSteps(data) {
       card: "overdue-one",
       client: c,
       display: c.name + ", " + usd(c.balance) + " owed, " + c.daysOverdue + " days overdue, last contact " + fmtDate(c.lastContact) + ".",
-      speech: opener + swNameOf(c) + ". They owe " + usd(c.balance) + " and they're " + c.daysOverdue + " days overdue. Your last contact was " + fmtDate(c.lastContact) + "." + (last ? " Would you like details on any of them?" : "")
+      speech: opener + swNameOf(c) + ". They owe " + usd(c.balance) + " and they're " + c.daysOverdue + " days overdue. Your last contact was " + fmtDate(c.lastContact) + "." + (last ? " Want me to reach out to them by email, text, or a call?" : "")
     });
   });
   return steps;
@@ -3346,20 +3356,14 @@ window.PreventVoice = (function () {
   function cardHtml(step) {
     var kind = step.card || "";
     var q = step.q ? '<p class="focus-q">You asked: \u201C' + swEsc(step.q) + '\u201D</p>' : "";
-    if (kind === "welcome") {
-      return '<p class="kicker">Client Care Specialist</p><h3>Hi Dr. Gina, welcome!</h3><p>I\'m here to help you keep track of every payment and make sure things keep moving. I can reach out to your clients, keep them informed, and help them pay.</p>';
+    if (kind === "welcome" || kind === "reach") {
+      return '<p class="kicker">' + swEsc(step.kicker || "Client Care Specialist") + '</p><h3>' + swEsc(step.title || "") + '</h3><p>' + swEsc(step.display || "") + '</p>';
     }
     if (kind === "hint") {
       return '<p class="kicker">Tap this</p>' + '<span class="focus-pill">' + swEsc(step.label) + '</span><p>' + swEsc(step.blurb) + '</p><p class="lead">' + swEsc(step.teaser || "") + '</p><div class="focus-actions"><button type="button" class="btn secondary" data-chip="' + swEsc(step.chips && step.chips[0] || "") + '">Try it</button></div>';
     }
-    if (kind === "how") {
-      return '<p class="kicker">How I help</p><h3>Records that stay current</h3><p>' + swEsc(step.display) + '</p>';
-    }
-    if (kind === "follow") {
-      return '<p class="kicker">Follow-up</p><h3>So nothing slips through</h3><p>' + swEsc(step.display) + '</p>';
-    }
-    if (kind === "call") {
-      return '<p class="kicker">Every day</p><h3>A short summary for you</h3><p>' + swEsc(step.display) + '</p>';
+    if (kind === "how" || kind === "follow" || kind === "paylink" || kind === "call") {
+      return '<p class="kicker">' + swEsc(step.kicker || "How I help") + '</p><h3>' + swEsc(step.title || "") + '</h3><p>' + swEsc(step.display || "") + '</p>';
     }
     if (kind === "overdue-total") {
       return q + '<p class="kicker">Overdue</p><div class="focus-amount">' + swEsc(usd(step.sum || 0)) + '</div><p>' + swEsc(step.display) + '</p>';
@@ -3407,7 +3411,7 @@ window.PreventVoice = (function () {
   }
   function playOwnerGreeting() { pendingYes = null; return playSteps(ownerGreetingSteps(data)); }
   function playOwnerOverview() { pendingYes = "overdue"; return playSteps(ownerOverviewSteps(data)); }
-  function playOwnerOverdue() { pendingYes = null; return playSteps(ownerOverdueSteps(data)); }
+  function playOwnerOverdue() { pendingYes = "reachout"; return playSteps(ownerOverdueSteps(data)); }
 
   function handleRoute(q) {
     var r = routeOwner(q, data);
@@ -3447,6 +3451,17 @@ window.PreventVoice = (function () {
     if (conversationOn && isStop(q)) { onHeard(q); return; }
     swHeard(q, false);
     var routed = q;
+    if (pendingYes === "reachout" && isYes(q)) {
+      pendingYes = null;
+      swCancelWalk();
+      addBubble("you", q);
+      var rd = "Great. This is a demo, so I won't contact anyone today. On your live account, I'd reach out to each of them the way they prefer, by email, text, or a phone call, with an easy pay link, as soon as you approve it.";
+      addBubble("who", rd);
+      if (!swIsShowAll()) swShowFocusCard('<p class="kicker">Reach out</p><h3>Email, text, or a call</h3><p>' + swEsc(rd) + '</p>');
+      speakReply(rd + " Anything else you'd like to see?");
+      $("swAskInput").value = "";
+      return;
+    }
     if (pendingYes && isYes(q)) routed = OWNER_CANON[pendingYes] || q;
     else if (pendingYes && isNo(q)) {
       pendingYes = null;
