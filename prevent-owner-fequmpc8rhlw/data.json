@@ -1,0 +1,558 @@
+{
+  "updatedAt": "2026-11-28T13:50:00-05:00",
+  "clinic": "The Prevent Clinic",
+  "banner": "Example data, not real clients.",
+  "clients": [
+    {
+      "id": "A",
+      "name": "Sample Client A",
+      "start": "2026-01-12",
+      "program": "Wellness program",
+      "billed": 6000,
+      "paid": 6000,
+      "balance": 0,
+      "lastPaymentDate": "2026-11-10",
+      "lastPaymentMethod": "Zelle",
+      "daysOverdue": 0,
+      "lastContact": "2026-11-18",
+      "status": "current",
+      "services": [
+        "Initial visit",
+        "Follow-up visit",
+        "Program check-in"
+      ],
+      "items": [
+        "Lab panel",
+        "Supplement order",
+        "Follow-up lab panel"
+      ],
+      "payments": [
+        {
+          "date": "2026-01-12",
+          "amount": 1000,
+          "method": "Card"
+        },
+        {
+          "date": "2026-03-10",
+          "amount": 1000,
+          "method": "Zelle"
+        },
+        {
+          "date": "2026-05-10",
+          "amount": 1000,
+          "method": "Zelle"
+        },
+        {
+          "date": "2026-07-10",
+          "amount": 1000,
+          "method": "Zelle"
+        },
+        {
+          "date": "2026-09-10",
+          "amount": 1000,
+          "method": "Zelle"
+        },
+        {
+          "date": "2026-11-10",
+          "amount": 1000,
+          "method": "Zelle"
+        }
+      ],
+      "upcoming": "None. This sample balance is paid.",
+      "spoke": [
+        "2026-01-12",
+        "2026-03-04",
+        "2026-06-09",
+        "2026-09-15",
+        "2026-11-18"
+      ],
+      "prefs": {
+        "channels": [
+          "email",
+          "text"
+        ],
+        "bestTimes": "Weekday mornings, before 11 AM",
+        "consentAi": true,
+        "consentHuman": true,
+        "consentReminders": true
+      }
+    },
+    {
+      "id": "B",
+      "name": "Sample Client B",
+      "start": "2026-02-03",
+      "program": "Care program",
+      "billed": 4800,
+      "paid": 3200,
+      "balance": 1600,
+      "lastPaymentDate": "2026-09-22",
+      "lastPaymentMethod": "Bank",
+      "daysOverdue": 37,
+      "lastContact": "2026-10-14",
+      "status": "overdue",
+      "services": [
+        "Initial visit",
+        "Follow-up visit",
+        "Care visit"
+      ],
+      "items": [
+        "Lab panel",
+        "Supplement order"
+      ],
+      "payments": [
+        {
+          "date": "2026-02-03",
+          "amount": 800,
+          "method": "Bank"
+        },
+        {
+          "date": "2026-04-03",
+          "amount": 800,
+          "method": "Bank"
+        },
+        {
+          "date": "2026-06-03",
+          "amount": 800,
+          "method": "Bank"
+        },
+        {
+          "date": "2026-09-22",
+          "amount": 800,
+          "method": "Bank"
+        }
+      ],
+      "upcoming": "Past due, $1,600, then Dec 22, 2026, $800.",
+      "spoke": [
+        "2026-02-03",
+        "2026-05-19",
+        "2026-08-11",
+        "2026-10-14"
+      ],
+      "prefs": {
+        "channels": [
+          "phone",
+          "text"
+        ],
+        "bestTimes": "Afternoons, after 2 PM",
+        "consentAi": false,
+        "consentHuman": true,
+        "consentReminders": true
+      }
+    },
+    {
+      "id": "C",
+      "name": "Sample Client C",
+      "start": "2026-03-20",
+      "program": "Wellness program",
+      "billed": 3600,
+      "paid": 2400,
+      "balance": 1200,
+      "lastPaymentDate": "2026-10-20",
+      "lastPaymentMethod": "Card",
+      "daysOverdue": 9,
+      "lastContact": "2026-11-21",
+      "status": "reminder",
+      "services": [
+        "Initial visit",
+        "Follow-up visit"
+      ],
+      "items": [
+        "Lab panel"
+      ],
+      "payments": [
+        {
+          "date": "2026-03-20",
+          "amount": 1200,
+          "method": "Card"
+        },
+        {
+          "date": "2026-10-20",
+          "amount": 1200,
+          "method": "Card"
+        }
+      ],
+      "upcoming": "Dec 20, 2026, $1,200.",
+      "spoke": [
+        "2026-03-20",
+        "2026-07-08",
+        "2026-11-21"
+      ],
+      "prefs": {
+        "channels": [
+          "email"
+        ],
+        "bestTimes": "Evenings, after 6 PM",
+        "consentAi": true,
+        "consentHuman": true,
+        "consentReminders": false
+      }
+    },
+    {
+      "id": "D",
+      "name": "Sample Client D",
+      "start": "2026-04-08",
+      "program": "Visit package",
+      "billed": 2400,
+      "paid": 2400,
+      "balance": 0,
+      "lastPaymentDate": "2026-11-08",
+      "lastPaymentMethod": "Zelle",
+      "daysOverdue": 0,
+      "lastContact": "2026-11-08",
+      "status": "current",
+      "services": [
+        "Initial visit",
+        "Follow-up visit"
+      ],
+      "items": [
+        "Supplement order"
+      ],
+      "payments": [
+        {
+          "date": "2026-04-08",
+          "amount": 800,
+          "method": "Zelle"
+        },
+        {
+          "date": "2026-07-08",
+          "amount": 800,
+          "method": "Zelle"
+        },
+        {
+          "date": "2026-11-08",
+          "amount": 800,
+          "method": "Zelle"
+        }
+      ],
+      "upcoming": "None. This sample balance is paid.",
+      "spoke": [
+        "2026-04-08",
+        "2026-07-08",
+        "2026-11-08"
+      ],
+      "prefs": {
+        "channels": [
+          "email",
+          "phone"
+        ],
+        "bestTimes": "Weekdays, late morning",
+        "consentAi": true,
+        "consentHuman": true,
+        "consentReminders": true
+      }
+    },
+    {
+      "id": "E",
+      "name": "Sample Client E",
+      "start": "2026-05-01",
+      "program": "Care program",
+      "billed": 5400,
+      "paid": 1800,
+      "balance": 3600,
+      "lastPaymentDate": "2026-08-15",
+      "lastPaymentMethod": "Bank",
+      "daysOverdue": 75,
+      "lastContact": "2026-09-02",
+      "status": "overdue",
+      "services": [
+        "Initial visit",
+        "Care visit"
+      ],
+      "items": [
+        "Lab panel",
+        "Follow-up lab panel",
+        "Supplement order"
+      ],
+      "payments": [
+        {
+          "date": "2026-05-01",
+          "amount": 1200,
+          "method": "Bank"
+        },
+        {
+          "date": "2026-08-15",
+          "amount": 600,
+          "method": "Bank"
+        }
+      ],
+      "upcoming": "Past due, $3,600.",
+      "spoke": [
+        "2026-05-01",
+        "2026-06-24",
+        "2026-09-02"
+      ],
+      "prefs": {
+        "channels": [
+          "phone"
+        ],
+        "bestTimes": "Mornings only, before 10 AM",
+        "consentAi": false,
+        "consentHuman": true,
+        "consentReminders": false
+      }
+    },
+    {
+      "id": "F",
+      "name": "Sample Client F",
+      "start": "2026-06-16",
+      "program": "Wellness program",
+      "billed": 4200,
+      "paid": 2800,
+      "balance": 1400,
+      "lastPaymentDate": "2026-10-16",
+      "lastPaymentMethod": "Zelle",
+      "daysOverdue": 13,
+      "lastContact": "2026-11-02",
+      "status": "reminder",
+      "services": [
+        "Initial visit",
+        "Follow-up visit",
+        "Program check-in"
+      ],
+      "items": [
+        "Lab panel",
+        "Supplement order"
+      ],
+      "payments": [
+        {
+          "date": "2026-06-16",
+          "amount": 1400,
+          "method": "Zelle"
+        },
+        {
+          "date": "2026-10-16",
+          "amount": 1400,
+          "method": "Zelle"
+        }
+      ],
+      "upcoming": "Dec 16, 2026, $1,400.",
+      "spoke": [
+        "2026-06-16",
+        "2026-08-28",
+        "2026-11-02"
+      ],
+      "prefs": {
+        "channels": [
+          "text",
+          "email"
+        ],
+        "bestTimes": "Afternoons on weekdays",
+        "consentAi": true,
+        "consentHuman": true,
+        "consentReminders": true
+      }
+    },
+    {
+      "id": "G",
+      "name": "Sample Client G",
+      "start": "2026-07-07",
+      "program": "Visit package",
+      "billed": 1800,
+      "paid": 1800,
+      "balance": 0,
+      "lastPaymentDate": "2026-07-07",
+      "lastPaymentMethod": "Card",
+      "daysOverdue": 0,
+      "lastContact": "2026-10-28",
+      "status": "current",
+      "services": [
+        "Initial visit",
+        "Follow-up visit"
+      ],
+      "items": [
+        "Lab panel"
+      ],
+      "payments": [
+        {
+          "date": "2026-07-07",
+          "amount": 1800,
+          "method": "Card"
+        }
+      ],
+      "upcoming": "None. This sample balance is paid.",
+      "spoke": [
+        "2026-07-07",
+        "2026-10-28"
+      ],
+      "prefs": {
+        "channels": [
+          "email"
+        ],
+        "bestTimes": "No preference",
+        "consentAi": true,
+        "consentHuman": true,
+        "consentReminders": true
+      }
+    },
+    {
+      "id": "H",
+      "name": "Sample Client H",
+      "start": "2026-08-11",
+      "program": "Starter program",
+      "billed": 3000,
+      "paid": 1000,
+      "balance": 2000,
+      "lastPaymentDate": "2026-08-11",
+      "lastPaymentMethod": "Card",
+      "daysOverdue": 48,
+      "lastContact": "2026-10-30",
+      "status": "overdue",
+      "services": [
+        "Initial visit"
+      ],
+      "items": [
+        "Lab panel",
+        "Supplement order"
+      ],
+      "payments": [
+        {
+          "date": "2026-08-11",
+          "amount": 1000,
+          "method": "Card"
+        }
+      ],
+      "upcoming": "Past due, $2,000.",
+      "spoke": [
+        "2026-08-11",
+        "2026-10-30"
+      ],
+      "prefs": {
+        "channels": [
+          "text"
+        ],
+        "bestTimes": "Evenings and weekends",
+        "consentAi": true,
+        "consentHuman": false,
+        "consentReminders": true
+      }
+    },
+    {
+      "id": "I",
+      "name": "Sample Client I",
+      "start": "2026-09-09",
+      "program": "Care program",
+      "billed": 4500,
+      "paid": 3000,
+      "balance": 1500,
+      "lastPaymentDate": "2026-11-09",
+      "lastPaymentMethod": "Zelle",
+      "daysOverdue": 0,
+      "lastContact": "2026-11-15",
+      "status": "current",
+      "services": [
+        "Initial visit",
+        "Care visit"
+      ],
+      "items": [
+        "Lab panel",
+        "Supplement order"
+      ],
+      "payments": [
+        {
+          "date": "2026-09-09",
+          "amount": 1500,
+          "method": "Zelle"
+        },
+        {
+          "date": "2026-11-09",
+          "amount": 1500,
+          "method": "Zelle"
+        }
+      ],
+      "upcoming": "Dec 9, 2026, $1,500.",
+      "spoke": [
+        "2026-09-09",
+        "2026-11-15"
+      ],
+      "prefs": {
+        "channels": [
+          "email",
+          "text"
+        ],
+        "bestTimes": "Late afternoon, after 3 PM",
+        "consentAi": true,
+        "consentHuman": true,
+        "consentReminders": true
+      }
+    },
+    {
+      "id": "J",
+      "name": "Sample Client J",
+      "start": "2026-10-05",
+      "program": "Visit package",
+      "billed": 2700,
+      "paid": 900,
+      "balance": 1800,
+      "lastPaymentDate": "2026-10-05",
+      "lastPaymentMethod": "Bank",
+      "daysOverdue": 24,
+      "lastContact": "2026-11-24",
+      "status": "reminder",
+      "services": [
+        "Initial visit"
+      ],
+      "items": [
+        "Lab panel"
+      ],
+      "payments": [
+        {
+          "date": "2026-10-05",
+          "amount": 900,
+          "method": "Bank"
+        }
+      ],
+      "upcoming": "Dec 5, 2026, $900.",
+      "spoke": [
+        "2026-10-05",
+        "2026-11-24"
+      ],
+      "prefs": {
+        "channels": [
+          "phone",
+          "email"
+        ],
+        "bestTimes": "Weekday mornings",
+        "consentAi": false,
+        "consentHuman": true,
+        "consentReminders": true
+      }
+    }
+  ],
+  "asks": [
+    {
+      "clientId": "C",
+      "client": "Sample Client C",
+      "about": "Payment plans",
+      "detail": "Asked how they can spread out a balance.",
+      "at": "2026-11-26T10:12:00-05:00"
+    },
+    {
+      "clientId": "F",
+      "client": "Sample Client F",
+      "about": "Payment plans",
+      "detail": "Asked if a remaining balance can be split.",
+      "at": "2026-11-25T16:40:00-05:00"
+    },
+    {
+      "clientId": "J",
+      "client": "Sample Client J",
+      "about": "Payment plans",
+      "detail": "Asked what a payment plan would look like.",
+      "at": "2026-11-24T11:05:00-05:00"
+    },
+    {
+      "clientId": "B",
+      "client": "Sample Client B",
+      "about": "Reschedule a visit",
+      "detail": "Asked to move an upcoming appointment.",
+      "at": "2026-11-23T14:20:00-05:00"
+    },
+    {
+      "clientId": "I",
+      "client": "Sample Client I",
+      "about": "Reschedule a visit",
+      "detail": "Asked to change a visit date.",
+      "at": "2026-11-22T09:48:00-05:00"
+    }
+  ]
+}

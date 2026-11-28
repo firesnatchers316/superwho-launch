@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1A2E">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Sample SuperWho billing dashboard for The Prevent Clinic. Example data, not real clients.">
+  <title>Your billing, The Prevent Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy: #0B1A2E;
+  --card: #122640;
+  --blue: #3D6BFF;
+  --cyan: #22D3EE;
+  --green: #22C55E;
+  --amber: #FBBF24;
+  --ink: #F3F5F8;
+  --muted: #9FB0C8;
+  --track: #0A1424;
+  --line: #1E3352;
+  --rose: #FB7185;
+  --sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--navy);
+  color: var(--ink);
+  min-height: 100%;
+  font-family: var(--sans);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  padding-bottom: calc(92px + var(--safe-b));
+}
+button, input, textarea, select, label { font-family: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: var(--cyan); }
+
+.sample-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #1A1408;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+  color: var(--amber);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  padding-top: max(8px, var(--safe-t));
+}
+.wrap {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 22px 20px 28px;
+  padding-left: max(20px, var(--safe-l));
+  padding-right: max(20px, var(--safe-r));
+}
+.wrap.wide { max-width: 980px; }
+
+.wordmark {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin: 8px 0 10px;
+}
+.wordmark .sw-name {
+  text-transform: none;
+  font-variant: small-caps;
+  font-variant-caps: small-caps;
+  letter-spacing: 1px;
+}
+.kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin: 0 0 8px;
+}
+h1 { font-size: 32px; font-weight: 700; margin: 0 0 8px; }
+.sub { color: var(--muted); font-size: 16px; line-height: 1.55; margin: 0 0 16px; }
+.updated {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(61, 107, 255, 0.16);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 0 0 16px;
+}
+.card h2 { font-size: 20px; margin: 0 0 8px; }
+.lead { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0 0 14px; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+@media (min-width: 720px) {
+  .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.metric {
+  background: var(--track);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 14px 12px;
+}
+.metric .val { font-size: 22px; font-weight: 700; }
+.metric .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+.props { display: grid; gap: 0; }
+.prop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.prop:last-child { border-bottom: 0; }
+.prop .lbl { color: var(--muted); flex: 0 0 auto; }
+.prop .val { text-align: right; font-weight: 600; }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.row-link { color: inherit; }
+
+.status {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.status.current { color: var(--green); background: rgba(34, 197, 94, 0.12); }
+.status.reminder { color: var(--amber); background: rgba(251, 191, 36, 0.12); }
+.status.overdue { color: var(--rose); background: rgba(251, 113, 133, 0.12); }
+.danger { color: var(--rose); font-weight: 600; }
+.warn { color: var(--amber); font-weight: 600; }
+
+.filters, .chips, .row-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.chip, .filter-btn, .quiet-btn, .btn, .sw-ask-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.filter-btn.is-on, .chip.is-on {
+  border-color: var(--cyan);
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--cyan);
+}
+.btn, .sw-ask-btn {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #F3F5F8;
+  min-height: 48px;
+  width: 100%;
+  font-size: 15px;
+}
+.btn.secondary, .sw-ask-btn.secondary, .quiet-btn {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+  width: auto;
+}
+.btn:disabled, .sw-ask-btn:disabled { opacity: 0.5; cursor: wait; }
+select, input[type="text"], textarea {
+  width: 100%;
+  background: var(--track);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 12px;
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+textarea { min-height: 96px; resize: vertical; }
+label.field { display: block; font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.checks { display: grid; gap: 8px; margin: 0 0 14px; }
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--track);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.check input { margin-top: 3px; flex: 0 0 auto; width: auto; }
+.check span { font-size: 14px; line-height: 1.4; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.swatch.paid { background: var(--cyan); }
+.swatch.owed { background: var(--amber); }
+.bar-row { display: flex; align-items: center; gap: 10px; margin: 7px 0; }
+.bar-lab { width: 16px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.bar-track { flex: 1; display: flex; height: 14px; border-radius: 6px; overflow: hidden; background: var(--track); }
+.bar-paid { background: var(--cyan); height: 100%; }
+.bar-owed { background: var(--amber); height: 100%; }
+.bar-amt { width: 86px; text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.ask-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ask-item:last-child { border-bottom: 0; }
+.ask-item h3 { font-size: 16px; margin: 0 0 4px; }
+.ask-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+.thread { display: grid; gap: 10px; margin: 0 0 14px; }
+.bubble { border-radius: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.5; }
+.bubble.you { background: rgba(61, 107, 255, 0.16); border: 1px solid rgba(61, 107, 255, 0.28); }
+.bubble.who { background: var(--track); border: 1px solid var(--line); }
+.bubble .who-lbl { font-family: var(--mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+.sw-ask-status { min-height: 1.2em; margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.sw-ask-status.is-error { color: var(--rose); }
+
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding: 0 0 16px 40px; counter-increment: step; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--track);
+  border: 1px solid var(--line);
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+.steps strong { display: block; margin-bottom: 4px; }
+.steps span { color: var(--muted); font-size: 14px; line-height: 1.5; display: block; }
+
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.list li:last-child { border-bottom: 0; }
+
+.sw-talk-sticky {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(12px + var(--safe-b));
+  z-index: 40;
+  width: calc(100% - 32px);
+  max-width: 398px;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #F3F5F8;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.sw-talk-sticky:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+footer {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.5;
+  padding: 8px 8px 12px;
+}
+
+  </style>
+</head>
+<body>
+<div class="sample-bar">Example data, not real clients. This is a SuperWho demo for The Prevent Clinic.</div>
+<div class="wrap">
+  <div class="wordmark">Super<span class="sw-name">Who</span></div>
+  <p class="kicker">The Prevent Clinic</p>
+  <h1>Your billing and visits</h1>
+  <p class="sub">A sample client dashboard. In a live version, you would sign in securely and see only your own information.</p>
+  <p class="updated" id="updatedLine">Loading the latest sample data…</p>
+  <p class="note">This page loads its information from a data file (data.json). A SuperWho agent can refresh that file on a schedule so the numbers stay current. Nothing here is a real patient record.</p>
+
+  <section class="card" id="prefsFirst" hidden>
+    <h2>How should we reach you?</h2>
+    <p class="lead">Before we open this sample dashboard, tell us how you are okay being reached. You can change this later. We are only saving your preferences on this device, not an email address or phone number.</p>
+    <div id="prefsFirstFields"></div>
+    <button type="button" class="btn" id="prefsFirstSave">Save preferences</button>
+    <p class="sw-ask-status" id="prefsFirstStatus" role="status"></p>
+  </section>
+
+  <div id="appMain" hidden>
+    <section class="card">
+      <p class="kicker">Sample account</p>
+      <label class="field" for="clientPick">View a sample client account</label>
+      <select id="clientPick"></select>
+      <div class="props" id="dashProps"></div>
+      <div id="payBlock"></div>
+    </section>
+
+    <section class="card">
+      <h2>Services and items so far</h2>
+      <p class="lead">Generic service and order names only. No diagnoses or medical notes are shown.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Type</th></tr></thead>
+          <tbody id="itemRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Payments</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th class="num">Amount</th><th>Method</th></tr></thead>
+          <tbody id="payRows"></tbody>
+        </table>
+      </div>
+      <p class="lead" id="paySummary"></p>
+    </section>
+
+    <section class="card">
+      <h2>Dates you spoke with the clinic</h2>
+      <p class="lead">Dates only. Notes from those conversations are not on this page.</p>
+      <ul class="list" id="spokeList"></ul>
+    </section>
+
+    <section class="card" id="prefsEdit">
+      <h2>Contact preferences</h2>
+      <p class="lead">Choose email, a phone call, or text, the best times to reach you, and whether you are okay with reach-outs from an AI assistant, a human team member, or automated reminders.</p>
+      <div id="prefsEditFields"></div>
+      <button type="button" class="btn secondary" id="prefsEditSave">Save changes</button>
+      <p class="sw-ask-status" id="prefsEditStatus" role="status"></p>
+    </section>
+
+    <section class="card" id="talk">
+      <h2>Talk to your SuperWho</h2>
+      <p class="lead">Ask about this sample account. I answer from the information on this page. Questions are logged as a demo test, and nobody is pinged.</p>
+      <div class="chips" id="suggest"></div>
+      <div class="thread" id="thread"></div>
+      <label class="field" for="swAskInput">Your question</label>
+      <textarea id="swAskInput" maxlength="4000" placeholder="Try: What do I still owe?"></textarea>
+      <button type="button" class="sw-ask-btn" id="swAskSend">Send</button>
+      <p class="sw-ask-status" id="swAskStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>How it would work</h2>
+      <ol class="steps">
+        <li><strong>You would see only your own information</strong><span>A private login would open a dashboard of your billing, services, orders, and the dates you spoke with the clinic.</span></li>
+        <li><strong>The numbers stay current</strong><span>A SuperWho agent reads clinic payment exports (Zelle, bank, and other processors) and the client list, matches them, and refreshes the data file this page loads, on a schedule.</span></li>
+        <li><strong>Reach-outs follow your preferences</strong><span>Reminders and other messages go out only after the clinic approves them, and only in the ways you agreed to here.</span></li>
+        <li><strong>The agent stays in its lane</strong><span>It answers billing and scheduling questions only. Anything medical is passed to Dr. Gina's team.</span></li>
+        <li><strong>Real data needs a real login</strong><span>A live version for real clients would need a proper secure login, not just a private link, because this is health-adjacent information. Medical notes would stay off these pages until that kind of login is in place.</span></li>
+      </ol>
+    </section>
+
+    <footer>Example data, not real clients. SuperWho demo for The Prevent Clinic.</footer>
+  </div>
+</div>
+<button type="button" class="sw-talk-sticky" id="swTalkOpen" hidden>Talk to your SuperWho</button>
+
+<script>
+  try { localStorage.setItem("sw_track_test", "1"); } catch (e) {}
+  window.SW_TRACK = { page: "prevent-demo", slug: "prevent-demo-2udk1rlundye" };
+</script>
+<script src="/assets/track.js"></script>
+<script>
+  window.PREFS_KEY = "sw-prevent-demo-prefs-v1";
+  window.ASKS_KEY = "sw-prevent-demo-asks-v1";
+  window.PREVENT_DATA = {"updatedAt":"2026-11-28T13:50:00-05:00","clinic":"The Prevent Clinic","banner":"Example data, not real clients.","clients":[{"id":"A","name":"Sample Client A","start":"2026-01-12","program":"Wellness program","billed":6000,"paid":6000,"balance":0,"lastPaymentDate":"2026-11-10","lastPaymentMethod":"Zelle","daysOverdue":0,"lastContact":"2026-11-18","status":"current","services":["Initial visit","Follow-up visit","Program check-in"],"items":["Lab panel","Supplement order","Follow-up lab panel"],"payments":[{"date":"2026-01-12","amount":1000,"method":"Card"},{"date":"2026-03-10","amount":1000,"method":"Zelle"},{"date":"2026-05-10","amount":1000,"method":"Zelle"},{"date":"2026-07-10","amount":1000,"method":"Zelle"},{"date":"2026-09-10","amount":1000,"method":"Zelle"},{"date":"2026-11-10","amount":1000,"method":"Zelle"}],"upcoming":"None. This sample balance is paid.","spoke":["2026-01-12","2026-03-04","2026-06-09","2026-09-15","2026-11-18"],"prefs":{"channels":["email","text"],"bestTimes":"Weekday mornings, before 11 AM","consentAi":true,"consentHuman":true,"consentReminders":true}},{"id":"B","name":"Sample Client B","start":"2026-02-03","program":"Care program","billed":4800,"paid":3200,"balance":1600,"lastPaymentDate":"2026-09-22","lastPaymentMethod":"Bank","daysOverdue":37,"lastContact":"2026-10-14","status":"overdue","services":["Initial visit","Follow-up visit","Care visit"],"items":["Lab panel","Supplement order"],"payments":[{"date":"2026-02-03","amount":800,"method":"Bank"},{"date":"2026-04-03","amount":800,"method":"Bank"},{"date":"2026-06-03","amount":800,"method":"Bank"},{"date":"2026-09-22","amount":800,"method":"Bank"}],"upcoming":"Past due, $1,600, then Dec 22, 2026, $800.","spoke":["2026-02-03","2026-05-19","2026-08-11","2026-10-14"],"prefs":{"channels":["phone","text"],"bestTimes":"Afternoons, after 2 PM","consentAi":false,"consentHuman":true,"consentReminders":true}},{"id":"C","name":"Sample Client C","start":"2026-03-20","program":"Wellness program","billed":3600,"paid":2400,"balance":1200,"lastPaymentDate":"2026-10-20","lastPaymentMethod":"Card","daysOverdue":9,"lastContact":"2026-11-21","status":"reminder","services":["Initial visit","Follow-up visit"],"items":["Lab panel"],"payments":[{"date":"2026-03-20","amount":1200,"method":"Card"},{"date":"2026-10-20","amount":1200,"method":"Card"}],"upcoming":"Dec 20, 2026, $1,200.","spoke":["2026-03-20","2026-07-08","2026-11-21"],"prefs":{"channels":["email"],"bestTimes":"Evenings, after 6 PM","consentAi":true,"consentHuman":true,"consentReminders":false}},{"id":"D","name":"Sample Client D","start":"2026-04-08","program":"Visit package","billed":2400,"paid":2400,"balance":0,"lastPaymentDate":"2026-11-08","lastPaymentMethod":"Zelle","daysOverdue":0,"lastContact":"2026-11-08","status":"current","services":["Initial visit","Follow-up visit"],"items":["Supplement order"],"payments":[{"date":"2026-04-08","amount":800,"method":"Zelle"},{"date":"2026-07-08","amount":800,"method":"Zelle"},{"date":"2026-11-08","amount":800,"method":"Zelle"}],"upcoming":"None. This sample balance is paid.","spoke":["2026-04-08","2026-07-08","2026-11-08"],"prefs":{"channels":["email","phone"],"bestTimes":"Weekdays, late morning","consentAi":true,"consentHuman":true,"consentReminders":true}},{"id":"E","name":"Sample Client E","start":"2026-05-01","program":"Care program","billed":5400,"paid":1800,"balance":3600,"lastPaymentDate":"2026-08-15","lastPaymentMethod":"Bank","daysOverdue":75,"lastContact":"2026-09-02","status":"overdue","services":["Initial visit","Care visit"],"items":["Lab panel","Follow-up lab panel","Supplement order"],"payments":[{"date":"2026-05-01","amount":1200,"method":"Bank"},{"date":"2026-08-15","amount":600,"method":"Bank"}],"upcoming":"Past due, $3,600.","spoke":["2026-05-01","2026-06-24","2026-09-02"],"prefs":{"channels":["phone"],"bestTimes":"Mornings only, before 10 AM","consentAi":false,"consentHuman":true,"consentReminders":false}},{"id":"F","name":"Sample Client F","start":"2026-06-16","program":"Wellness program","billed":4200,"paid":2800,"balance":1400,"lastPaymentDate":"2026-10-16","lastPaymentMethod":"Zelle","daysOverdue":13,"lastContact":"2026-11-02","status":"reminder","services":["Initial visit","Follow-up visit","Program check-in"],"items":["Lab panel","Supplement order"],"payments":[{"date":"2026-06-16","amount":1400,"method":"Zelle"},{"date":"2026-10-16","amount":1400,"method":"Zelle"}],"upcoming":"Dec 16, 2026, $1,400.","spoke":["2026-06-16","2026-08-28","2026-11-02"],"prefs":{"channels":["text","email"],"bestTimes":"Afternoons on weekdays","consentAi":true,"consentHuman":true,"consentReminders":true}},{"id":"G","name":"Sample Client G","start":"2026-07-07","program":"Visit package","billed":1800,"paid":1800,"balance":0,"lastPaymentDate":"2026-07-07","lastPaymentMethod":"Card","daysOverdue":0,"lastContact":"2026-10-28","status":"current","services":["Initial visit","Follow-up visit"],"items":["Lab panel"],"payments":[{"date":"2026-07-07","amount":1800,"method":"Card"}],"upcoming":"None. This sample balance is paid.","spoke":["2026-07-07","2026-10-28"],"prefs":{"channels":["email"],"bestTimes":"No preference","consentAi":true,"consentHuman":true,"consentReminders":true}},{"id":"H","name":"Sample Client H","start":"2026-08-11","program":"Starter program","billed":3000,"paid":1000,"balance":2000,"lastPaymentDate":"2026-08-11","lastPaymentMethod":"Card","daysOverdue":48,"lastContact":"2026-10-30","status":"overdue","services":["Initial visit"],"items":["Lab panel","Supplement order"],"payments":[{"date":"2026-08-11","amount":1000,"method":"Card"}],"upcoming":"Past due, $2,000.","spoke":["2026-08-11","2026-10-30"],"prefs":{"channels":["text"],"bestTimes":"Evenings and weekends","consentAi":true,"consentHuman":false,"consentReminders":true}},{"id":"I","name":"Sample Client I","start":"2026-09-09","program":"Care program","billed":4500,"paid":3000,"balance":1500,"lastPaymentDate":"2026-11-09","lastPaymentMethod":"Zelle","daysOverdue":0,"lastContact":"2026-11-15","status":"current","services":["Initial visit","Care visit"],"items":["Lab panel","Supplement order"],"payments":[{"date":"2026-09-09","amount":1500,"method":"Zelle"},{"date":"2026-11-09","amount":1500,"method":"Zelle"}],"upcoming":"Dec 9, 2026, $1,500.","spoke":["2026-09-09","2026-11-15"],"prefs":{"channels":["email","text"],"bestTimes":"Late afternoon, after 3 PM","consentAi":true,"consentHuman":true,"consentReminders":true}},{"id":"J","name":"Sample Client J","start":"2026-10-05","program":"Visit package","billed":2700,"paid":900,"balance":1800,"lastPaymentDate":"2026-10-05","lastPaymentMethod":"Bank","daysOverdue":24,"lastContact":"2026-11-24","status":"reminder","services":["Initial visit"],"items":["Lab panel"],"payments":[{"date":"2026-10-05","amount":900,"method":"Bank"}],"upcoming":"Dec 5, 2026, $900.","spoke":["2026-10-05","2026-11-24"],"prefs":{"channels":["phone","email"],"bestTimes":"Weekday mornings","consentAi":false,"consentHuman":true,"consentReminders":true}}],"asks":[{"clientId":"C","client":"Sample Client C","about":"Payment plans","detail":"Asked how they can spread out a balance.","at":"2026-11-26T10:12:00-05:00"},{"clientId":"F","client":"Sample Client F","about":"Payment plans","detail":"Asked if a remaining balance can be split.","at":"2026-11-25T16:40:00-05:00"},{"clientId":"J","client":"Sample Client J","about":"Payment plans","detail":"Asked what a payment plan would look like.","at":"2026-11-24T11:05:00-05:00"},{"clientId":"B","client":"Sample Client B","about":"Reschedule a visit","detail":"Asked to move an upcoming appointment.","at":"2026-11-23T14:20:00-05:00"},{"clientId":"I","client":"Sample Client I","about":"Reschedule a visit","detail":"Asked to change a visit date.","at":"2026-11-22T09:48:00-05:00"}]};
+function usd(n) {
+  return "$" + Number(n || 0).toLocaleString("en-US");
+}
+function parseISODate(iso) {
+  if (!iso) return null;
+  var m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) {
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+function fmtDate(iso) {
+  var d = parseISODate(iso);
+  if (!d) return String(iso || "");
+  var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+}
+function fmtWhen(iso) {
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso || "");
+  var s = d.toLocaleString("en-US", {
+    timeZone: "America/New_York",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit"
+  });
+  return s.replace(/\s+at\s+/i, ", ") + " ET";
+}
+function statusLabel(status) {
+  if (status === "current") return "Current";
+  if (status === "reminder") return "Reminder due";
+  return "Overdue";
+}
+function needsFollowup(c) {
+  return c.status === "reminder" || c.status === "overdue";
+}
+function channelLabel(ch) {
+  if (ch === "email") return "Email";
+  if (ch === "phone") return "Phone call";
+  if (ch === "text") return "Text";
+  return ch;
+}
+function prefsSummary(p) {
+  if (!p) return "Not set yet";
+  var ch = (p.channels || []).map(channelLabel);
+  var parts = [];
+  parts.push(ch.length ? ch.join(", ") : "No channel chosen");
+  if (p.bestTimes) parts.push(p.bestTimes);
+  var cons = [];
+  if (p.consentAi) cons.push("AI assistant");
+  if (p.consentHuman) cons.push("human team");
+  if (p.consentReminders) cons.push("automated reminders");
+  parts.push(cons.length ? "OK with " + cons.join(", ") : "No reach-out consent saved");
+  return parts.join(". ");
+}
+function loadPrefsMap() {
+  try {
+    var raw = localStorage.getItem(PREFS_KEY);
+    var o = raw ? JSON.parse(raw) : {};
+    return o && typeof o === "object" ? o : {};
+  } catch (e) {
+    return {};
+  }
+}
+function savePrefsMap(map) {
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify(map)); } catch (e) {}
+}
+function effectivePrefs(client) {
+  var map = loadPrefsMap();
+  if (map[client.id]) return map[client.id];
+  return client.prefs || { channels: [], bestTimes: "", consentAi: false, consentHuman: false, consentReminders: false };
+}
+function hasLocalPrefs(clientId) {
+  var map = loadPrefsMap();
+  return !!(map && map[clientId]);
+}
+function loadLocalAsks() {
+  try {
+    var raw = localStorage.getItem(ASKS_KEY);
+    var a = raw ? JSON.parse(raw) : [];
+    return Array.isArray(a) ? a : [];
+  } catch (e) {
+    return [];
+  }
+}
+function pushLocalAsk(entry) {
+  var a = loadLocalAsks();
+  a.unshift(entry);
+  if (a.length > 40) a = a.slice(0, 40);
+  try { localStorage.setItem(ASKS_KEY, JSON.stringify(a)); } catch (e) {}
+}
+function norm(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u2013\u2014]/g, " ")
+    .replace(/[^a-z0-9$+\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function isMedicalQuestion(q) {
+  var s = norm(q);
+  if (/\b(what (labs?|lab panel|items?|orders?) (did i|were|have i|do i have)|labs? (ordered|on file)|supplement order|orders on file)\b/.test(s) && !/mean|interpret|results? mean/.test(s)) {
+    return false;
+  }
+  return /\b(diagnos|symptom|prescri|medication|medicine|dosage|side effect|prognosis|disease|treatment plan|what does (my )?(lab|test|blood|result|panel)\b.*\bmean|interpret( my)? (lab|result|panel|blood)|why do i feel|is this (normal|serious)|health (issue|question)|medical (advice|question)|what is wrong|should i take|bloodwork meaning|my (pain|symptoms?))\b/.test(s);
+}
+function medicalReply() {
+  return "I'll pass that to Dr. Gina's team. I can help with billing and scheduling only.";
+}
+function joinList(items) {
+  items = (items || []).slice();
+  if (!items.length) return "";
+  if (items.length === 1) return items[0];
+  if (items.length === 2) return items[0] + " and " + items[1];
+  return items.slice(0, -1).join(", ") + ", and " + items[items.length - 1];
+}
+function findClientByMention(q, clients) {
+  var s = norm(q);
+  var i, c, letter;
+  for (i = 0; i < clients.length; i++) {
+    c = clients[i];
+    letter = c.id.toLowerCase();
+    if (s.indexOf("sample client " + letter) !== -1) return c;
+    if (s.indexOf("client " + letter) !== -1) return c;
+    if (new RegExp("\\b" + letter + "\\b").test(s) && /client|account|sample/.test(s)) return c;
+  }
+  return null;
+}
+function totals(clients) {
+  var billed = 0, paid = 0, owed = 0, follow = 0, i;
+  for (i = 0; i < clients.length; i++) {
+    billed += clients[i].billed;
+    paid += clients[i].paid;
+    owed += clients[i].balance;
+    if (needsFollowup(clients[i])) follow += 1;
+  }
+  return { billed: billed, paid: paid, owed: owed, follow: follow, count: clients.length };
+}
+function answerClient(q, client) {
+  var s = norm(q);
+  if (!s) return "Type a short question about this sample account, such as what is still owed, the next payment, services, or visit dates.";
+  if (isMedicalQuestion(q)) return medicalReply();
+  if (/\b(hello|hi|hey|good morning|good afternoon)\b/.test(s) && s.split(" ").length < 5) {
+    return "Hello. I can answer billing and scheduling questions about this sample account, " + client.name + ".";
+  }
+  if (/\b(owe|owed|balance|still due|how much do i|what do i still|remaining balance)\b/.test(s)) {
+    return "On this sample account, the balance owed is " + usd(client.balance) + ". Of " + usd(client.billed) + " billed, " + usd(client.paid) + " has been paid.";
+  }
+  if (/\b(next payment|upcoming payment|when is my (next )?payment|when do i pay|due date|past due)\b/.test(s)) {
+    return "Your next example payment: " + client.upcoming;
+  }
+  if (/\b(payments?|paid|payment history|what have i paid|last payment)\b/.test(s)) {
+    var lines = client.payments.map(function (p) {
+      return fmtDate(p.date) + ", " + usd(p.amount) + " by " + p.method;
+    });
+    return "There are " + client.payments.length + " sample payments on this account, totaling " + usd(client.paid) + ": " + joinList(lines) + ". The last payment was " + fmtDate(client.lastPaymentDate) + " by " + client.lastPaymentMethod + ".";
+  }
+  if (/\b(services?|what have i (received|used|done)|program|visits? so far|care (so far|received))\b/.test(s)) {
+    return "Services so far on this sample account: " + joinList(client.services) + ". The program is " + client.program + ", started " + fmtDate(client.start) + ".";
+  }
+  if (/\b(orders?|lab panel|labs|supplement|items? (ordered|on file)|what (did i|have i) order)\b/.test(s)) {
+    return "Orders on file for this sample account: " + joinList(client.items) + ". These are generic item names only, with no medical notes.";
+  }
+  if (/\b(spoke|spoken|talked|call dates|when did i .{0,24}(speak|talk|call|visit)|last (speak|spoke|talk|call|visit)|visit dates|appointments?|dates (they|i) spoke)\b/.test(s)) {
+    return "Dates only, no notes. This sample account spoke with the clinic on " + joinList(client.spoke.map(fmtDate)) + ".";
+  }
+  if (/\b(start date|when did i start|started)\b/.test(s)) {
+    return "This sample account started on " + fmtDate(client.start) + " in the " + client.program + ".";
+  }
+  if (/\b(contact|reach|preferences|email|text|phone|reminders|how should you (reach|contact))\b/.test(s)) {
+    return "Saved contact preferences for this sample account: " + prefsSummary(effectivePrefs(client)) + ".";
+  }
+  if (/\b(status|overdue|follow[- ]?up|current)\b/.test(s)) {
+    var extra = client.daysOverdue > 0 ? " Days overdue on this sample account: " + client.daysOverdue + "." : "";
+    return "Follow-up status on this sample account is " + statusLabel(client.status) + "." + extra;
+  }
+  return "I can answer billing and scheduling questions about this sample account: the balance, payments, next payment, services, orders, visit dates, or contact preferences. For anything medical, I'll pass that to Dr. Gina's team.";
+}
+function answerOwner(q, data) {
+  var s = norm(q);
+  var clients = data.clients || [];
+  var t = totals(clients);
+  if (!s) return "Ask about the sample roster, such as who is overdue more than 30 days, who needs follow-up, totals, or what clients are asking.";
+  if (isMedicalQuestion(q)) return medicalReply();
+  var mentioned = findClientByMention(q, clients);
+  if (mentioned && /\b(owe|owed|balance|paid|billed|status|overdue|payment|prefs|preference|contact|reach)\b/.test(s)) {
+    return mentioned.name + " is a sample account in the " + mentioned.program + ", started " + fmtDate(mentioned.start) + ". Billed " + usd(mentioned.billed) + ", paid " + usd(mentioned.paid) + ", balance " + usd(mentioned.balance) + ". Status: " + statusLabel(mentioned.status) + (mentioned.daysOverdue > 0 ? " (" + mentioned.daysOverdue + " days overdue)" : "") + ". Next payment: " + mentioned.upcoming + " Contact preferences: " + prefsSummary(effectivePrefs(mentioned)) + ".";
+  }
+  if (/\b(overdue (more than|over|past) 30|more than 30 days|over 30 days|30\+\s*days|who is overdue)\b/.test(s) || (/\boverdue\b/.test(s) && /\b30\b/.test(s))) {
+    var late = clients.filter(function (c) { return c.daysOverdue > 30; }).slice().sort(function (a, b) { return b.daysOverdue - a.daysOverdue; });
+    if (!late.length) return "No sample clients are overdue more than 30 days.";
+    var bits = late.map(function (c) {
+      return c.name + ", " + usd(c.balance) + " owed, " + c.daysOverdue + " days overdue, last contact " + fmtDate(c.lastContact);
+    });
+    var sum = late.reduce(function (n, c) { return n + c.balance; }, 0);
+    return late.length + " sample clients are overdue more than 30 days, totaling " + usd(sum) + " still owed: " + joinList(bits) + ".";
+  }
+  if (/\b(need(s)? follow[- ]?up|who needs|reminder due|follow[- ]?up list)\b/.test(s)) {
+    var need = clients.filter(needsFollowup).slice().sort(function (a, b) { return b.daysOverdue - a.daysOverdue; });
+    var list = need.map(function (c) {
+      return c.name + " (" + statusLabel(c.status) + ", " + usd(c.balance) + " owed)";
+    });
+    return need.length + " of " + clients.length + " sample clients need follow-up: " + joinList(list) + ".";
+  }
+  if (/\b(asking|asked about|what (are )?clients (are )?ask|questions? (raised|asked)|daily summary)\b/.test(s)) {
+    return summarizeAsks(data);
+  }
+  if (/\b(total|receivable|still owed|collected|how much|billed|outstanding)\b/.test(s)) {
+    return "Across " + t.count + " sample clients: " + usd(t.billed) + " billed, " + usd(t.paid) + " collected, " + usd(t.owed) + " still owed. " + t.follow + " need follow-up.";
+  }
+  if (mentioned) {
+    return mentioned.name + ": billed " + usd(mentioned.billed) + ", paid " + usd(mentioned.paid) + ", balance " + usd(mentioned.balance) + ", status " + statusLabel(mentioned.status) + ".";
+  }
+  return "I can answer from this sample roster: who is overdue more than 30 days, who needs follow-up, totals billed and owed, a sample client's balance, or what clients are asking. For anything medical, I'll pass that to Dr. Gina's team.";
+}
+function summarizeAsks(data) {
+  var seed = (data.asks || []).slice();
+  var local = loadLocalAsks();
+  var counts = {};
+  seed.forEach(function (a) {
+    var k = a.about || "Other";
+    counts[k] = (counts[k] || 0) + 1;
+  });
+  local.forEach(function (a) {
+    var k = a.about || "Asked in this demo";
+    counts[k] = (counts[k] || 0) + 1;
+  });
+  var keys = Object.keys(counts);
+  if (!keys.length) return "There are no sample questions on file yet.";
+  var parts = keys.map(function (k) { return counts[k] + " asked about " + k.toLowerCase(); });
+  var extra = local.length ? " This also includes " + local.length + " question" + (local.length === 1 ? "" : "s") + " asked in this browser during the demo." : "";
+  return "In this example: " + joinList(parts) + "." + extra;
+}
+function logTalk(from, text) {
+  var tagged = "[demo test] " + String(text || "").trim();
+  if (typeof window.swTalk !== "function") {
+    return Promise.resolve({ ok: false, skipped: true });
+  }
+  return window.swTalk({
+    from: String(from || "Prevent Clinic demo") + " (demo test)",
+    text: tagged,
+    test: true
+  }).catch(function (err) {
+    return { ok: false, error: String(err && err.message || err || "send failed") };
+  });
+}
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null && text !== "") n.textContent = text;
+  return n;
+}
+function statusPill(status) {
+  var n = el("span", "status " + status, statusLabel(status));
+  return n;
+}
+
+(function () {
+  var PREFS_KEY = window.PREFS_KEY;
+  var ASKS_KEY = window.ASKS_KEY;
+  var FALLBACK = window.PREVENT_DATA;
+  var data = FALLBACK;
+  var clientId = "B";
+  var loadedFromFile = false;
+
+  function $(id) { return document.getElementById(id); }
+
+  function currentClient() {
+    var list = data.clients || [];
+    var found = null;
+    list.forEach(function (c) { if (c.id === clientId) found = c; });
+    return found || list[1] || list[0];
+  }
+
+  function renderUpdated() {
+    var line = $("updatedLine");
+    if (!line) return;
+    var when = data.updatedAt ? fmtWhen(data.updatedAt) : "";
+    line.textContent = when
+      ? ("Last updated " + when + (loadedFromFile ? ", from the data file." : ", from the copy built into this page."))
+      : "Last updated time is not in the data file yet.";
+  }
+
+  function prefsFields(mount, prefix, prefs) {
+    mount.innerHTML = "";
+    var p = prefs || { channels: [], bestTimes: "", consentAi: false, consentHuman: false, consentReminders: false };
+    var ch = p.channels || [];
+    function check(name, value, label, on) {
+      var lab = el("label", "check");
+      var inp = document.createElement("input");
+      inp.type = "checkbox";
+      inp.name = prefix + name;
+      inp.value = value;
+      inp.checked = !!on;
+      lab.appendChild(inp);
+      lab.appendChild(el("span", "", label));
+      return lab;
+    }
+    mount.appendChild(el("label", "field", "How should we reach you?"));
+    var group = el("div", "checks");
+    group.appendChild(check("ch", "email", "Email", ch.indexOf("email") !== -1));
+    group.appendChild(check("ch", "phone", "Phone call", ch.indexOf("phone") !== -1));
+    group.appendChild(check("ch", "text", "Text", ch.indexOf("text") !== -1));
+    mount.appendChild(group);
+    mount.appendChild(el("label", "field", "Best times"));
+    var times = document.createElement("input");
+    times.type = "text";
+    times.id = prefix + "times";
+    times.maxLength = 160;
+    times.placeholder = "For example: weekday mornings, before 11 AM";
+    times.value = p.bestTimes || "";
+    mount.appendChild(times);
+    mount.appendChild(el("label", "field", "Who may reach out?"));
+    var cons = el("div", "checks");
+    cons.appendChild(check("ai", "1", "An AI assistant", p.consentAi));
+    cons.appendChild(check("hu", "1", "A human team member", p.consentHuman));
+    cons.appendChild(check("rm", "1", "Automated reminders", p.consentReminders));
+    mount.appendChild(cons);
+  }
+
+  function readPrefsFields(mount, prefix) {
+    var channels = [];
+    mount.querySelectorAll("input[name='" + prefix + "ch']:checked").forEach(function (inp) {
+      channels.push(inp.value);
+    });
+    var times = mount.querySelector("#" + prefix + "times");
+    return {
+      channels: channels,
+      bestTimes: times ? String(times.value || "").trim().slice(0, 160) : "",
+      consentAi: !!(mount.querySelector("input[name='" + prefix + "ai']") && mount.querySelector("input[name='" + prefix + "ai']").checked),
+      consentHuman: !!(mount.querySelector("input[name='" + prefix + "hu']") && mount.querySelector("input[name='" + prefix + "hu']").checked),
+      consentReminders: !!(mount.querySelector("input[name='" + prefix + "rm']") && mount.querySelector("input[name='" + prefix + "rm']").checked)
+    };
+  }
+
+  function savePrefs(prefs, statusEl) {
+    var c = currentClient();
+    var map = loadPrefsMap();
+    map[c.id] = prefs;
+    savePrefsMap(map);
+    var summary = prefsSummary(prefs);
+    if (statusEl) {
+      statusEl.classList.remove("is-error");
+      statusEl.textContent = "Preferences saved on this device.";
+    }
+    logTalk(c.name, "Contact preferences updated (demo test): " + summary);
+    return summary;
+  }
+
+  function showMain(show) {
+    $("appMain").hidden = !show;
+    $("prefsFirst").hidden = show;
+    $("swTalkOpen").hidden = !show;
+  }
+
+  function renderDash() {
+    var c = currentClient();
+    var pick = $("clientPick");
+    if (pick && !pick.options.length) {
+      (data.clients || []).forEach(function (item) {
+        var opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = item.name;
+        pick.appendChild(opt);
+      });
+    }
+    if (pick) pick.value = c.id;
+
+    var props = $("dashProps");
+    props.innerHTML = "";
+    function row(lbl, val, node) {
+      var r = el("div", "prop");
+      r.appendChild(el("span", "lbl", lbl));
+      if (node) r.appendChild(node);
+      else r.appendChild(el("span", "val", val));
+      props.appendChild(r);
+    }
+    row("Client", c.name);
+    row("Start date", fmtDate(c.start));
+    row("Program", c.program);
+    row("Balance owed", usd(c.balance));
+    row("Upcoming payment", c.upcoming);
+    var st = el("span", "val");
+    st.appendChild(statusPill(c.status));
+    row("Follow-up status", "", st);
+
+    var payBlock = $("payBlock");
+    payBlock.innerHTML = "";
+    if (c.balance > 0) {
+      var btn = el("button", "btn secondary", "Pay balance (placeholder)");
+      btn.type = "button";
+      var note = el("p", "lead", "The Pay balance button is a placeholder. It does not take payment.");
+      note.style.marginTop = "12px";
+      btn.addEventListener("click", function () {
+        note.textContent = "Nothing was charged. This is a placeholder, and the demo does not collect card details or process a payment.";
+      });
+      payBlock.appendChild(btn);
+      payBlock.appendChild(note);
+    } else {
+      payBlock.appendChild(el("p", "lead", "No balance is due on this sample account."));
+    }
+
+    var items = $("itemRows");
+    items.innerHTML = "";
+    c.services.forEach(function (name) {
+      var tr = document.createElement("tr");
+      tr.appendChild(el("td", "", name));
+      tr.appendChild(el("td", "", "Service"));
+      items.appendChild(tr);
+    });
+    c.items.forEach(function (name) {
+      var tr = document.createElement("tr");
+      tr.appendChild(el("td", "", name));
+      tr.appendChild(el("td", "", "Order"));
+      items.appendChild(tr);
+    });
+
+    var payRows = $("payRows");
+    payRows.innerHTML = "";
+    c.payments.forEach(function (p) {
+      var tr = document.createElement("tr");
+      tr.appendChild(el("td", "", fmtDate(p.date)));
+      var amt = el("td", "num", usd(p.amount));
+      tr.appendChild(amt);
+      tr.appendChild(el("td", "", p.method));
+      payRows.appendChild(tr);
+    });
+    $("paySummary").textContent = "Paid so far: " + usd(c.paid) + " of " + usd(c.billed) + " billed. Balance owed: " + usd(c.balance) + ".";
+
+    var spoke = $("spokeList");
+    spoke.innerHTML = "";
+    c.spoke.forEach(function (d) { spoke.appendChild(el("li", "", fmtDate(d))); });
+
+    prefsFields($("prefsEditFields"), "edit_", effectivePrefs(c));
+  }
+
+  function enterForClient() {
+    var c = currentClient();
+    if (hasLocalPrefs(c.id)) {
+      showMain(true);
+      renderDash();
+    } else {
+      showMain(false);
+      prefsFields($("prefsFirstFields"), "first_", effectivePrefs(c));
+      $("prefsFirstStatus").textContent = "";
+    }
+  }
+
+  function addBubble(kind, text) {
+    var box = el("div", "bubble " + kind);
+    box.appendChild(el("div", "who-lbl", kind === "you" ? "You" : "SuperWho"));
+    box.appendChild(el("div", "", text));
+    $("thread").appendChild(box);
+    box.scrollIntoView({ block: "nearest" });
+  }
+
+  function classifyAsk(q) {
+    var s = norm(q);
+    if (isMedicalQuestion(q)) return "Medical (routed to the team)";
+    if (/\b(owe|balance|payment|paid|due)\b/.test(s)) return "Payments";
+    if (/\b(reschedule|appointment|visit date|schedule)\b/.test(s)) return "Reschedule a visit";
+    if (/\b(payment plan|spread out|split)\b/.test(s)) return "Payment plans";
+    return "Asked in this demo";
+  }
+
+  function ask(text) {
+    var q = String(text || "").trim();
+    var status = $("swAskStatus");
+    var send = $("swAskSend");
+    if (!q) {
+      status.textContent = "Type a short question first.";
+      status.classList.add("is-error");
+      $("swAskInput").focus();
+      return;
+    }
+    var c = currentClient();
+    var reply = answerClient(q, c);
+    addBubble("you", q);
+    addBubble("who", reply);
+    $("swAskInput").value = "";
+    status.classList.remove("is-error");
+    status.textContent = "Logged as a demo test.";
+    send.disabled = true;
+    send.textContent = "Sending…";
+    pushLocalAsk({
+      clientId: c.id,
+      client: c.name,
+      about: classifyAsk(q),
+      detail: q,
+      at: new Date().toISOString(),
+      source: "this-browser"
+    });
+    logTalk(c.name, q).then(function (res) {
+      send.disabled = false;
+      send.textContent = "Send";
+      if (res && res.skipped) {
+        status.textContent = "Answered on this page. The log path was not ready, so this question was not sent to the test log.";
+      } else if (res && res.ok === false) {
+        status.textContent = "Answered on this page. The test log did not go through, but nobody was pinged.";
+        status.classList.add("is-error");
+      } else {
+        status.textContent = "Answered from this sample account, and logged as a demo test. Nobody was pinged.";
+      }
+    });
+  }
+
+  function bind() {
+    $("clientPick").addEventListener("change", function () {
+      clientId = $("clientPick").value;
+      $("thread").innerHTML = "";
+      $("swAskStatus").textContent = "";
+      enterForClient();
+    });
+    $("prefsFirstSave").addEventListener("click", function () {
+      var prefs = readPrefsFields($("prefsFirstFields"), "first_");
+      if (!prefs.channels.length) {
+        $("prefsFirstStatus").textContent = "Choose at least one way to be reached: email, phone call, or text.";
+        $("prefsFirstStatus").classList.add("is-error");
+        return;
+      }
+      $("prefsFirstStatus").classList.remove("is-error");
+      savePrefs(prefs, $("prefsFirstStatus"));
+      showMain(true);
+      renderDash();
+    });
+    $("prefsEditSave").addEventListener("click", function () {
+      var prefs = readPrefsFields($("prefsEditFields"), "edit_");
+      if (!prefs.channels.length) {
+        $("prefsEditStatus").textContent = "Choose at least one way to be reached: email, phone call, or text.";
+        $("prefsEditStatus").classList.add("is-error");
+        return;
+      }
+      $("prefsEditStatus").classList.remove("is-error");
+      savePrefs(prefs, $("prefsEditStatus"));
+    });
+    var suggestions = [
+      "What do I still owe?",
+      "When is my next payment?",
+      "What services have I received?",
+      "When did I last speak with the clinic?",
+      "What does my lab panel mean?"
+    ];
+    var chips = $("suggest");
+    suggestions.forEach(function (q) {
+      var b = el("button", "chip", q);
+      b.type = "button";
+      b.addEventListener("click", function () { ask(q); });
+      chips.appendChild(b);
+    });
+    $("swAskSend").addEventListener("click", function () { ask($("swAskInput").value); });
+    $("swAskInput").addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" && !ev.shiftKey) {
+        ev.preventDefault();
+        ask($("swAskInput").value);
+      }
+    });
+    $("swTalkOpen").addEventListener("click", function () {
+      $("talk").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () { $("swAskInput").focus(); }, 300);
+    });
+  }
+
+  function boot(nextData, fromFile) {
+    if (nextData && Array.isArray(nextData.clients) && nextData.clients.length) {
+      data = nextData;
+      loadedFromFile = !!fromFile;
+    }
+    renderUpdated();
+    bind();
+    enterForClient();
+  }
+
+  fetch("data.json?t=" + Date.now(), { cache: "no-store", credentials: "omit" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { boot(j || FALLBACK, !!j); })
+    .catch(function () { boot(FALLBACK, false); });
+})();
+
+</script>
+</body>
+</html>
