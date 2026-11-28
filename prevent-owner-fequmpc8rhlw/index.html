@@ -2226,28 +2226,28 @@ function swSpeakWalk(steps, hooks) {
   swCancelWalk();
   var my = SW_WALK_GEN;
   var v = window.PreventVoice;
+  steps = steps || [];
   function finish(status) { if (my === SW_WALK_GEN) swClearHints(); return status; }
-  function next(i) {
-    if (my !== SW_WALK_GEN) return Promise.resolve("canceled");
-    if (!steps || i >= steps.length) return Promise.resolve(finish("done"));
+  function show(i) {
+    if (my !== SW_WALK_GEN) return;
     var step = steps[i];
+    if (!step) return;
     swSetHints(step.chips || []);
-    if (hooks.buildCard && !swIsShowAll()) {
-      swShowFocusCard(hooks.buildCard(step));
-    }
+    if (hooks.buildCard && !swIsShowAll()) swShowFocusCard(hooks.buildCard(step));
     if (hooks.addBubble && step.display) hooks.addBubble("who", step.display);
-    var text = step.speech || step.display || "";
-    var last = i === steps.length - 1;
-    if (!v) return next(i + 1);
-    if (last && hooks.thenListen) {
-      return v.speakThenListen(text, hooks.thenListen).then(finish);
-    }
-    return v.speak(text).then(function (status) {
-      if (status !== "done" || my !== SW_WALK_GEN) return "canceled";
-      return next(i + 1);
-    });
   }
-  return next(0);
+  if (!steps.length) return Promise.resolve(finish("done"));
+  if (!v || !v.speakTimeline) { steps.forEach(function (st, i) { show(i); }); return Promise.resolve(finish("done")); }
+  var texts = steps.map(function (st) { return st.speech || st.display || ""; });
+  show(0);
+  var onStep = function (i) { if (i > 0) show(i); };
+  var p = hooks.thenListen
+    ? v.speakTimelineThenListen(texts, onStep, hooks.thenListen)
+    : v.speakTimeline(texts, onStep);
+  return p.then(function (status) {
+    if (status !== "done" || my !== SW_WALK_GEN) return "canceled";
+    return finish("done");
+  });
 }
 
 /* One status line under the orb. Tap the orb and talk. */
@@ -2309,13 +2309,9 @@ function swMicInit(cfg) {
   if (!v) return;
   v.onMic(swMicEvent);
   if (!v.canListen()) swStatus(swIdleText());
-  var once = function () {
-    try { v.unlockAudio(); } catch (err) {}
-    document.removeEventListener("touchend", once, true);
-    document.removeEventListener("click", once, true);
-  };
-  document.addEventListener("touchend", once, true);
-  document.addEventListener("click", once, true);
+  var unlock = function () { try { v.unlockAudio(); } catch (err) {} };
+  document.addEventListener("touchend", unlock, true);
+  document.addEventListener("click", unlock, true);
 }
 function swMicTap(cfg) {
   var v = window.PreventVoice;
@@ -2428,7 +2424,7 @@ window.PreventVoice = (function () {
 
   var audioEl = null;
   var audioUnlocked = false;
-  var SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+  var SILENT_WAV = "data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
   function getAudioEl() {
     if (!audioEl) {
       audioEl = new Audio();
@@ -2437,18 +2433,32 @@ window.PreventVoice = (function () {
     }
     return audioEl;
   }
+  var unlockPending = false;
   function unlockAudio() {
-    if (audioUnlocked) return;
-    audioUnlocked = true;
+    if (audioUnlocked || unlockPending || ttsPlaying) return;
     try {
       var a = getAudioEl();
-      if (!ttsPlaying) {
-        a.src = SILENT_WAV;
-        var pr = a.play();
-        if (pr && pr.catch) pr.catch(function () { audioUnlocked = false; });
-      }
-    } catch (err) { audioUnlocked = false; }
+      a.src = SILENT_WAV;
+      a.muted = false;
+      var pr = a.play();
+      unlockPending = true;
+      if (pr && pr.then) {
+        pr.then(function () { audioUnlocked = true; unlockPending = false; })
+          .catch(function (e) { unlockPending = false; if (e && e.name === "AbortError") audioUnlocked = true; });
+      } else { audioUnlocked = true; unlockPending = false; }
+    } catch (err) { unlockPending = false; }
   }
+  function releaseAudio() {
+    /* Fully let go of the speaker so iOS can hand the audio session to the mic. */
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
+    if (audioEl) {
+      try { audioEl.onended = audioEl.onerror = audioEl.onplay = audioEl.ontimeupdate = null; } catch (err) {}
+      try { audioEl.pause(); } catch (err) {}
+      try { audioEl.removeAttribute("src"); audioEl.load(); } catch (err) {}
+    }
+    unlockPending = false;
+  }
+
   function stopTtsAudio() {
     ttsPlaying = false;
     if (ttsAudio) {
@@ -2456,6 +2466,7 @@ window.PreventVoice = (function () {
         ttsAudio.onended = null;
         ttsAudio.onerror = null;
         ttsAudio.onplay = null;
+        ttsAudio.ontimeupdate = null;
         ttsAudio.pause();
       } catch (err) {}
     }
@@ -2472,6 +2483,7 @@ window.PreventVoice = (function () {
     speakQueue = [];
     thinking = false;
     clearListenTimer();
+    if (typeof clearMarkTimers === "function") clearMarkTimers();
     stopTtsAudio();
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
     settleSpeak(old, "cancelled");
@@ -2561,8 +2573,27 @@ window.PreventVoice = (function () {
     }, 150);
   }
 
-  function speakDeviceChunks(chunks, gen) {
-    speakQueue = chunks.slice();
+  /* Marks let one audio clip reveal several cards in sync. */
+  var curMarks = null;
+  var markFired = {};
+  var markTimers = [];
+  function clearMarkTimers() { markTimers.forEach(function (x) { clearTimeout(x); }); markTimers = []; }
+  function fireMark(gen, m) {
+    if (gen !== speakGen || !curMarks || markFired[m.step]) return;
+    markFired[m.step] = true;
+    try { curMarks.cb(m.step); } catch (err) {}
+  }
+  function marksFor(gen, index) {
+    if (!curMarks || curMarks.gen !== gen) return [];
+    return curMarks.byChunk[index] || [];
+  }
+  function fireMarksUpTo(gen, index, frac) {
+    marksFor(gen, index).forEach(function (m) { if (m.frac <= frac) fireMark(gen, m); });
+  }
+
+  function speakDeviceChunks(chunks, gen, base) {
+    base = base || 0;
+    speakQueue = chunks.map(function (c, k) { return { t: c, i: base + k }; });
     whenVoicesReady(function (voices) {
       if (gen !== speakGen) return;
       pickedVoice = pickVoice(voices);
@@ -2575,55 +2606,158 @@ window.PreventVoice = (function () {
   function speakDeviceNext(gen) {
     if (gen !== speakGen) { settleSpeak(gen, "cancelled"); return; }
     if (!speakQueue.length) { settleSpeak(gen, "done"); return; }
-    var sentence = speakQueue.shift();
+    var item = speakQueue.shift();
+    var sentence = item.t;
     try {
       var u = new SpeechSynthesisUtterance(sentence);
       if (pickedVoice) u.voice = pickedVoice;
       u.lang = (pickedVoice && pickedVoice.lang) || "en-US";
       u.rate = 0.96;
       u.pitch = 1.0;
-      u.onstart = function () { thinking = false; emit(); };
-      u.onend = function () { speakDeviceNext(gen); };
-      u.onerror = function () { speakDeviceNext(gen); };
+      u.onstart = function () {
+        thinking = false; emit();
+        clearMarkTimers();
+        var secs = sentence.length / 15;
+        marksFor(gen, item.i).forEach(function (m) {
+          markTimers.push(setTimeout(function () { fireMark(gen, m); }, Math.max(0, m.frac * secs * 1000)));
+        });
+      };
+      u.onend = function () { fireMarksUpTo(gen, item.i, 1); speakDeviceNext(gen); };
+      u.onerror = function () { fireMarksUpTo(gen, item.i, 1); speakDeviceNext(gen); };
       speechSynthesis.speak(u);
       emit();
-    } catch (err) { speakDeviceNext(gen); }
+    } catch (err) { fireMarksUpTo(gen, item.i, 1); speakDeviceNext(gen); }
+  }
+
+  /* Audio cache: replays never re-request. Memory first, then IndexedDB. */
+  var memCache = {};
+  var lastTts = { status: "none" };
+  var LIMIT_KEY = "sw_tts_limited_until";
+  function cacheKey(arm, text) { return arm + "|" + text; }
+  var idbP = null;
+  function idb() {
+    if (idbP) return idbP;
+    idbP = new Promise(function (resolve) {
+      try {
+        if (!window.indexedDB) { resolve(null); return; }
+        var rq = indexedDB.open("sw-prevent-tts", 1);
+        rq.onupgradeneeded = function () { try { rq.result.createObjectStore("clips"); } catch (err) {} };
+        rq.onsuccess = function () { resolve(rq.result); };
+        rq.onerror = function () { resolve(null); };
+        rq.onblocked = function () { resolve(null); };
+        setTimeout(function () { resolve(null); }, 1500);
+      } catch (err) { resolve(null); }
+    });
+    return idbP;
+  }
+  function idbGet(key) {
+    return idb().then(function (db) {
+      if (!db) return null;
+      return new Promise(function (resolve) {
+        try {
+          var rq = db.transaction("clips", "readonly").objectStore("clips").get(key);
+          rq.onsuccess = function () {
+            var v = rq.result;
+            if (v && v.buf) resolve(new Blob([v.buf], { type: v.type || "audio/mpeg" }));
+            else resolve(null);
+          };
+          rq.onerror = function () { resolve(null); };
+        } catch (err) { resolve(null); }
+      });
+    }).catch(function () { return null; });
+  }
+  function idbPut(key, blob) {
+    try {
+      blob.arrayBuffer().then(function (buf) {
+        idb().then(function (db) {
+          if (!db) return;
+          try { db.transaction("clips", "readwrite").objectStore("clips").put({ buf: buf, type: blob.type || "audio/mpeg", at: Date.now() }, key); } catch (err) {}
+        });
+      }).catch(function () {});
+    } catch (err) {}
+  }
+  function limitedUntil() {
+    try { return Number(localStorage.getItem(LIMIT_KEY) || 0); } catch (err) { return 0; }
+  }
+  function noteLimit(kind) {
+    var until;
+    if (kind === "daily_limit" || kind === "busy") {
+      var d = new Date();
+      until = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, 0, 0, 5);
+    } else {
+      until = Date.now() + 61000;
+    }
+    try { localStorage.setItem(LIMIT_KEY, String(until)); } catch (err) {}
+  }
+  function fetchClip(text) {
+    var arm = getVoiceArm();
+    var key = cacheKey(arm, text);
+    if (memCache[key]) { lastTts = { status: "cache" }; return Promise.resolve(memCache[key]); }
+    return idbGet(key).then(function (hit) {
+      if (hit && hit.size > 64) { memCache[key] = hit; lastTts = { status: "cache-db" }; return hit; }
+      if (Date.now() < limitedUntil()) { lastTts = { status: "limited-skip" }; throw new Error("limited"); }
+      return fetch(TTS_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text, sessionId: sid, voice: arm })
+      }).then(function (r) {
+        if (!r.ok) {
+          lastTts = { status: r.status };
+          if (r.status === 429) {
+            return r.json().catch(function () { return {}; }).then(function (j) {
+              lastTts.error = j && j.error;
+              noteLimit(j && j.error);
+              throw new Error("tts-429");
+            });
+          }
+          throw new Error("tts");
+        }
+        rememberVoiceArm(r.headers.get("X-SW-Voice-Arm"));
+        return r.blob().then(function (blob) {
+          if (!blob || blob.size < 64) throw new Error("empty");
+          var typ = (blob.type || "").toLowerCase();
+          if (typ && typ.indexOf("audio") !== 0 && typ.indexOf("octet-stream") === -1) throw new Error("not-audio");
+          lastTts = { status: 200 };
+          var k2 = cacheKey(r.headers.get("X-SW-Voice-Arm") || arm, text);
+          memCache[k2] = blob;
+          idbPut(k2, blob);
+          return blob;
+        });
+      });
+    });
   }
 
   function playElevenChunk(chunks, index, gen) {
     if (gen !== speakGen) { settleSpeak(gen, "cancelled"); return; }
     if (index >= chunks.length) { settleSpeak(gen, "done"); return; }
     var text = chunks[index];
-    fetch(TTS_API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: text, sessionId: sid, voice: getVoiceArm() })
-    }).then(function (r) {
-      if (!r.ok) throw new Error("tts");
-      rememberVoiceArm(r.headers.get("X-SW-Voice-Arm"));
-      return r.blob();
-    }).then(function (blob) {
+    fetchClip(text).then(function (blob) {
       if (gen !== speakGen) return;
-      if (!blob || blob.size < 64) throw new Error("empty");
-      var typ = (blob.type || "").toLowerCase();
-      if (typ && typ.indexOf("audio") !== 0 && typ.indexOf("octet-stream") === -1) throw new Error("not-audio");
       stopTtsAudio();
       ttsUrl = URL.createObjectURL(blob);
       ttsAudio = getAudioEl();
       ttsAudio.src = ttsUrl;
-      ttsAudio.onplay = function () { thinking = false; ttsPlaying = true; emit(); };
+      ttsAudio.onplay = function () { thinking = false; ttsPlaying = true; emit(); fireMarksUpTo(gen, index, 0); };
+      ttsAudio.ontimeupdate = function () {
+        var a = ttsAudio;
+        if (a && a.duration && isFinite(a.duration)) fireMarksUpTo(gen, index, (a.currentTime + 0.15) / a.duration);
+      };
       ttsAudio.onended = function () {
         ttsPlaying = false;
+        fireMarksUpTo(gen, index, 1);
         playElevenChunk(chunks, index + 1, gen);
       };
       ttsAudio.onerror = function () {
         ttsPlaying = false;
-        speakDeviceChunks(chunks.slice(index), gen);
+        lastTts = { status: "play-error" };
+        speakDeviceChunks(chunks.slice(index), gen, index);
       };
       var p = ttsAudio.play();
       if (p && p.then) {
-        p.then(function () { thinking = false; ttsPlaying = true; emit(); }).catch(function () {
-          speakDeviceChunks(chunks.slice(index), gen);
+        p.then(function () { thinking = false; ttsPlaying = true; emit(); }).catch(function (e) {
+          if (gen !== speakGen) return;
+          lastTts = { status: "play-blocked", error: String(e && e.name) };
+          speakDeviceChunks(chunks.slice(index), gen, index);
         });
       } else {
         thinking = false;
@@ -2632,32 +2766,69 @@ window.PreventVoice = (function () {
       }
     }).catch(function () {
       if (gen !== speakGen) return;
-      speakDeviceChunks(chunks.slice(index), gen);
+      speakDeviceChunks(chunks.slice(index), gen, index);
     });
   }
 
-  function speak(text) {
-    var cleaned = typeof normalizeForSpeech === "function"
+  function cleanForSpeech(text) {
+    return typeof normalizeForSpeech === "function"
       ? normalizeForSpeech(stripForSpeech(text))
       : stripForSpeech(text);
+  }
+  function speakChunks(chunks, marks) {
     stopListening({ silent: true });
     var old = speakGen;
     speakGen += 1;
     var gen = speakGen;
     speakQueue = [];
     clearListenTimer();
+    clearMarkTimers();
     stopTtsAudio();
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
     settleSpeak(old, "cancelled");
-    thinking = !!cleaned;
+    curMarks = marks ? { gen: gen, cb: marks.cb, byChunk: marks.byChunk } : null;
+    markFired = {};
+    var any = chunks.length && chunks.join("").trim();
+    thinking = !!any;
     emit();
     return new Promise(function (resolve) {
       afterSpeak = { gen: gen, resolve: resolve };
-      if (!cleaned) { settleSpeak(gen, "cancelled"); return; }
-      var chunks = chunkText(cleaned, MAX_CHARS);
+      if (!any) { settleSpeak(gen, "cancelled"); return; }
       playElevenChunk(chunks, 0, gen);
     });
   }
+  function speak(text) {
+    var cleaned = cleanForSpeech(text);
+    return speakChunks(cleaned ? chunkText(cleaned, MAX_CHARS) : [], null);
+  }
+  /* Speak several steps as one clip (fewer requests); onStep(i) fires as each step's words start. */
+  function speakTimeline(texts, onStep) {
+    var chunks = [];
+    var byChunk = {};
+    var buf = "";
+    var pend = [];
+    function flush() {
+      if (!buf) return;
+      var idx = chunks.length;
+      chunks.push(buf);
+      byChunk[idx] = pend.map(function (m) { return { step: m.step, frac: buf.length ? m.off / buf.length : 0 }; });
+      buf = ""; pend = [];
+    }
+    (texts || []).forEach(function (raw, i) {
+      var s = cleanForSpeech(raw || "");
+      if (!s) { pend.push({ step: i, off: buf.length }); return; }
+      var parts = s.length > MAX_CHARS ? chunkText(s, MAX_CHARS) : [s];
+      parts.forEach(function (part, k) {
+        if (buf && buf.length + 1 + part.length > MAX_CHARS) flush();
+        var off = buf ? buf.length + 1 : 0;
+        if (k === 0) pend.push({ step: i, off: off });
+        buf = buf ? buf + " " + part : part;
+      });
+    });
+    flush();
+    return speakChunks(chunks, { cb: onStep || function () {}, byChunk: byChunk });
+  }
+
 
   var micCb = null;
   var recSeq = 0;
@@ -2680,6 +2851,7 @@ window.PreventVoice = (function () {
   }
   function micMessage(code) {
     if (code === "no-speech") return "I didn't hear anything. Tap to try again.";
+    if (code === "missed") return "Sorry, I missed that. Tap to try again.";
     return "Type your question";
   }
   function clearSessTimers(s) {
@@ -2691,6 +2863,7 @@ window.PreventVoice = (function () {
     recOpen = false;
     emit();
   }
+  var prevEnd = Promise.resolve();
   function killRec() {
     recSeq += 1;
     var s = sess;
@@ -2699,9 +2872,16 @@ window.PreventVoice = (function () {
     var r = rec;
     rec = null;
     if (r) {
-      try { r.onstart = r.onresult = r.onend = r.onerror = r.onspeechstart = r.onspeechend = r.onaudiostart = r.onaudioend = r.onnomatch = null; } catch (err) {}
-      try { r.abort(); } catch (err2) {}
+      prevEnd = new Promise(function (resolve) {
+        var done = false;
+        function fin() { if (!done) { done = true; resolve(); } }
+        try { r.onstart = r.onresult = r.onerror = r.onspeechstart = r.onspeechend = r.onaudiostart = r.onaudioend = r.onnomatch = null; } catch (err) {}
+        try { r.onend = fin; } catch (err) {}
+        try { r.abort(); } catch (err2) { fin(); }
+        setTimeout(fin, 700);
+      });
     }
+    return prevEnd;
   }
   function stopListening(opts) {
     opts = opts || {};
@@ -2740,21 +2920,24 @@ window.PreventVoice = (function () {
       micEmit({ type: "unsupported", code: "unsupported", message: micMessage("unsupported") });
       return false;
     }
-    var hadAudio = audioActive();
     onTranscript = cb;
     cancel();
-    killRec();
-    if (ONE_SHOT && hadAudio) {
-      /* iOS: let the speaker release the audio session before the mic opens. */
-      listening = true;
-      recOpen = true;
-      emit();
-      micEmit({ type: "starting" });
-      var waitSeq = recSeq;
-      setTimeout(function () { if (waitSeq === recSeq) openRec(opts); }, 350);
+    var ended = killRec();
+    if (!unlockPending) releaseAudio();
+    var seq = recSeq;
+    listening = true;
+    recOpen = true;
+    emit();
+    micEmit({ type: "starting" });
+    if (!ONE_SHOT) {
+      ended.then(function () { if (seq === recSeq) openRec(opts); });
       return true;
     }
-    return openRec(opts);
+    /* iOS: wait for the old mic to close and the speaker to let go, then a fresh recognizer. */
+    ended.then(function () {
+      setTimeout(function () { if (seq === recSeq) openRec(opts); }, 500);
+    });
+    return true;
   }
   function openRec(opts) {
     var r;
@@ -2766,7 +2949,7 @@ window.PreventVoice = (function () {
     }
     rec = r;
     var seq = recSeq;
-    var s = { text: "", delivered: false, started: false, errored: false };
+    var s = { text: "", delivered: false, started: false, errored: false, heard: false };
     sess = s;
     r.lang = "en-US";
     r.interimResults = true;
@@ -2790,7 +2973,8 @@ window.PreventVoice = (function () {
       killRec();
       resetMicUi();
       var c = code || "no-speech";
-      micEmit({ type: c === "no-speech" ? "nospeech" : "error", code: c, message: micMessage(c) });
+      if (s.heard && c === "no-speech") c = "missed";
+      micEmit({ type: (c === "no-speech" || c === "missed") ? "nospeech" : "error", code: c, message: micMessage(c) });
       micEmit({ type: "end" });
     };
     function armSilence() {
@@ -2812,6 +2996,7 @@ window.PreventVoice = (function () {
     r.onresult = function (ev) {
       if (!live()) return;
       markStarted();
+      s.heard = true;
       var finalText = "";
       var interim = "";
       for (var i = ev.resultIndex || 0; i < ev.results.length; i++) {
@@ -2914,6 +3099,14 @@ window.PreventVoice = (function () {
     isIOS: function () { return IS_IOS; },
     oneShot: function () { return ONE_SHOT; },
     unlockAudio: unlockAudio,
+    speakTimeline: speakTimeline,
+    speakTimelineThenListen: function (texts, onStep, onHeard) {
+      return speakTimeline(texts, onStep).then(function (status) {
+        if (status === "done") listenAfterSpeak(onHeard, 280);
+        return status;
+      });
+    },
+    lastTts: function () { return lastTts; },
     feedHeard: feedHeard,
     isSpeaking: isSpeaking,
     isListening: function () { return !!(listening || recOpen); },
