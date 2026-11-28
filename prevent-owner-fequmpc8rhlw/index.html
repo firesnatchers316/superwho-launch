@@ -1436,7 +1436,6 @@ window.PreventVoice = (function () {
     box.appendChild(el("div", "who-lbl", kind === "you" ? "You" : "Client Follow-Up Agent"));
     box.appendChild(el("div", "", text));
     $("thread").appendChild(box);
-    box.scrollIntoView({ block: "nearest" });
   }
 
   function ask(text) {
@@ -1524,6 +1523,17 @@ window.PreventVoice = (function () {
       if (box) { $("talk").scrollIntoView({ behavior: "smooth", block: "start" }); box.focus(); }
     }
   }
+
+  function syncFloat() {
+    var flt = $("swOrbFloat");
+    var card = $("orbCard");
+    var main = $("appMain");
+    if (!flt || !card) return;
+    if (main && main.hidden) { flt.hidden = true; return; }
+    var r = card.getBoundingClientRect();
+    var vis = r.bottom > 60 && r.top < (window.innerHeight - 60);
+    flt.hidden = !!vis;
+  }
   function bindOrb() {
     var v = window.PreventVoice;
     if (v) v.onState(syncOrbUi);
@@ -1531,13 +1541,9 @@ window.PreventVoice = (function () {
       var b = $(id);
       if (b) b.addEventListener("click", handleOrbTap);
     });
-    if ("IntersectionObserver" in window && $("orbCard") && $("swOrbFloat")) {
-      var io = new IntersectionObserver(function (entries) {
-        var vis = entries[0] && entries[0].isIntersecting;
-        $("swOrbFloat").hidden = !!vis;
-      }, { threshold: 0.35 });
-      io.observe($("orbCard"));
-    }
+    window.addEventListener("scroll", syncFloat, { passive: true });
+    window.addEventListener("resize", syncFloat);
+    syncFloat();
   }
   function bindTalk() {
     var suggestions = [

@@ -1480,6 +1480,17 @@ window.PreventVoice = (function () {
       if (box) { $("talk").scrollIntoView({ behavior: "smooth", block: "start" }); box.focus(); }
     }
   }
+
+  function syncFloat() {
+    var flt = $("swOrbFloat");
+    var card = $("orbCard");
+    var main = $("appMain");
+    if (!flt || !card) return;
+    if (main && main.hidden) { flt.hidden = true; return; }
+    var r = card.getBoundingClientRect();
+    var vis = r.bottom > 60 && r.top < (window.innerHeight - 60);
+    flt.hidden = !!vis;
+  }
   function bindOrb() {
     var v = window.PreventVoice;
     if (v) v.onState(syncOrbUi);
@@ -1487,14 +1498,9 @@ window.PreventVoice = (function () {
       var b = $(id);
       if (b) b.addEventListener("click", handleOrbTap);
     });
-    if ("IntersectionObserver" in window && $("orbCard") && $("swOrbFloat")) {
-      var io = new IntersectionObserver(function (entries) {
-        if ($("appMain").hidden) { $("swOrbFloat").hidden = true; return; }
-        var vis = entries[0] && entries[0].isIntersecting;
-        $("swOrbFloat").hidden = !!vis;
-      }, { threshold: 0.35 });
-      io.observe($("orbCard"));
-    }
+    window.addEventListener("scroll", syncFloat, { passive: true });
+    window.addEventListener("resize", syncFloat);
+    syncFloat();
     var modal = $("payModal");
     var close = $("payModalClose");
     if (close) close.addEventListener("click", function () { modal.hidden = true; });
@@ -1601,7 +1607,6 @@ window.PreventVoice = (function () {
     box.appendChild(el("div", "who-lbl", kind === "you" ? "You" : "Dr. Gina's Care Concierge"));
     box.appendChild(el("div", "", text));
     $("thread").appendChild(box);
-    box.scrollIntoView({ block: "nearest" });
   }
 
   function classifyAsk(q) {
@@ -1662,6 +1667,7 @@ window.PreventVoice = (function () {
       $("swAskStatus").textContent = "";
       if (window.PreventVoice) window.PreventVoice.cancel();
       enterForClient();
+      syncFloat();
       syncOrbUi(window.PreventVoice ? window.PreventVoice.state() : "idle");
     });
     $("prefsFirstSave").addEventListener("click", function () {
@@ -1675,6 +1681,7 @@ window.PreventVoice = (function () {
       savePrefs(prefs, $("prefsFirstStatus"));
       showMain(true);
       renderDash();
+      syncFloat();
       playWelcome();
     });
     $("prefsEditSave").addEventListener("click", function () {
