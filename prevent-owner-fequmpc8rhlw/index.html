@@ -757,6 +757,115 @@ body.is-guided:not(.is-show-all).is-focusing .guided-updated {
   opacity: 0.28;
 }
 
+/* Talk panel: mic, live transcript, type box */
+.guided-talk { max-width: 520px; margin: 4px auto 6px; text-align: center; }
+.mic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 28px;
+  border: 2px solid var(--burgundy);
+  background: var(--burgundy);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(152, 0, 40, 0.25);
+  touch-action: manipulation;
+}
+.mic-btn:hover { background: #7A001F; }
+.mic-btn .mic-ico { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; position: relative; }
+.mic-btn.is-starting { background: #5A6570; border-color: #5A6570; box-shadow: none; }
+.mic-btn.is-busy { background: #fff; color: var(--burgundy); }
+.mic-btn.is-unsupported { background: #fff; color: var(--muted); border-color: var(--line); box-shadow: none; }
+.mic-btn.is-listening { background: #1853B9; border-color: #1853B9; box-shadow: 0 0 0 0 rgba(24, 83, 185, 0.5); animation: mic-pulse 1.4s ease-out infinite; }
+.mic-btn.is-listening .mic-ico::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #E5484D;
+  box-shadow: 0 0 0 2px #fff;
+}
+@keyframes mic-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(24, 83, 185, 0.5); }
+  100% { box-shadow: 0 0 0 16px rgba(24, 83, 185, 0); }
+}
+.heard-line { min-height: 1.5em; margin: 10px 0 0; font-size: 16px; color: var(--ink); font-weight: 600; }
+.heard-line.is-interim { color: var(--muted); font-style: italic; font-weight: 400; }
+.mic-note { min-height: 0; margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.mic-note:empty { display: none; }
+.mic-note.is-error { color: #8A1C12; background: #FFF1F0; border: 1px solid #F2B8B3; border-radius: 10px; padding: 8px 12px; text-align: left; }
+.type-row { display: flex; gap: 8px; margin: 12px 0 0; }
+.type-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 14px;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+.type-row input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.type-row .sw-ask-btn { flex: 0 0 auto; min-height: 46px; padding: 0 20px; }
+.guided-talk .sw-ask-status { margin: 6px 0 0; font-size: 12px; }
+.guided-talk .sw-ask-status:empty { display: none; }
+
+.chip.is-hint, .show-all-btn.is-hint {
+  border-color: var(--burgundy);
+  color: var(--burgundy);
+  box-shadow: 0 0 0 3px rgba(152, 0, 40, 0.18);
+  animation: hint-pulse 1.2s ease-in-out infinite;
+}
+.show-all-btn.is-hint { background: #FBEAEE; border-radius: 8px; }
+@keyframes hint-pulse { 50% { box-shadow: 0 0 0 6px rgba(152, 0, 40, 0.08); } }
+body.is-guided:not(.is-show-all).is-focusing .guided-chips .chip { opacity: 0.5; transition: opacity 0.3s ease; }
+body.is-guided:not(.is-show-all).is-focusing .guided-chips .chip.is-hint { opacity: 1; }
+body.is-guided:not(.is-show-all).is-focusing .guided-tools { opacity: 1; }
+body.is-guided:not(.is-show-all).is-focusing .guided-updated { opacity: 0.35; }
+
+.focus-q { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.focus-pill {
+  display: inline-block;
+  padding: 10px 18px;
+  margin: 2px 0 10px;
+  border: 2px solid var(--burgundy);
+  border-radius: 999px;
+  color: var(--burgundy);
+  background: #FBEAEE;
+  font-size: 20px;
+  font-weight: 700;
+}
+.focus-menu { display: grid; gap: 8px; margin: 8px 0 0; }
+.focus-menu button {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 16px;
+}
+.focus-menu button strong { color: var(--burgundy); }
+.focus-menu button span { color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .mic-btn.is-listening, .chip.is-hint, .show-all-btn.is-hint { animation: none; }
+}
+@media (max-width: 480px) {
+  .mic-btn { width: 100%; max-width: 360px; }
+}
+.type-row input[type="text"] { width: auto; margin: 0; flex: 1 1 0; padding: 0 14px; border-radius: 10px; font-size: 16px; }
+.type-row .sw-ask-btn { width: auto; margin: 0; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; }
+
 </style>
 </head>
 <body>
@@ -769,7 +878,7 @@ body.is-guided:not(.is-show-all).is-focusing .guided-updated {
 <div class="wrap wide" id="pageWrap">
   <div class="guided-shell" id="guidedShell">
   <section class="card orb-card" id="orbCard">
-    <button type="button" class="sw-orb-btn" id="swOrbBtn" aria-label="Tap to talk with the Client Follow-Up Agent">
+    <button type="button" class="sw-orb-btn" id="swOrbBtn" aria-label="Tap to talk with the Client Care Specialist">
   <span class="sw-orb" aria-hidden="true">
     <svg class="sw-ring sw-ring-a" viewBox="0 0 80 80" width="80" height="80">
       <defs>
@@ -848,10 +957,24 @@ body.is-guided:not(.is-show-all).is-focusing .guided-updated {
     </span>
   </span>
 </button>
-    <h2 class="orb-name">Client Follow-Up Agent</h2>
-    <p class="orb-hint">Dr. Gina's executive agent. Tap the orb to start a voice conversation. After I greet you, I keep listening so we can talk back and forth. You can also type below.</p>
+    <h2 class="orb-name">Client Care Specialist</h2>
+    <p class="orb-hint">Dr. Gina's Client Care Specialist. Tap the orb or Tap to talk, or type below.</p>
     <p class="orb-status" id="orbStatus" aria-live="polite">Tap the orb to start talking</p>
   </section>
+
+  <div class="guided-talk" id="guidedTalk">
+    <button type="button" class="mic-btn" id="micBtn" aria-live="polite">
+      <span class="mic-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0"/><path d="M12 18.5V22"/></svg></span>
+      <span class="mic-label" id="micLabel">Tap to talk</span>
+    </button>
+    <p class="heard-line" id="heardLine" aria-live="polite"></p>
+    <p class="mic-note" id="micNote" role="status" aria-live="polite"></p>
+    <div class="type-row">
+      <input type="text" id="swAskInput" maxlength="300" placeholder="Or type your question here" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-label="Type your question">
+      <button type="button" class="sw-ask-btn" id="swAskSend">Ask</button>
+    </div>
+    <p class="sw-ask-status" id="swAskStatus" role="status" aria-live="polite"></p>
+  </div>
 
   <div class="guided-tools">
     <div class="chips guided-chips" id="guideChips"></div>
@@ -905,14 +1028,10 @@ body.is-guided:not(.is-show-all).is-focusing .guided-updated {
   </section>
 
   <section class="card" id="talk">
-    <h2>Talk with the Client Follow-Up Agent</h2>
+    <h2>Talk with the Client Care Specialist</h2>
     <p class="lead">Ask about this sample roster. Answers come from the information on this page. Questions are logged as a demo test, and nobody is pinged.</p>
     <div class="chips" id="suggest"></div>
     <div class="thread" id="thread"></div>
-    <label class="field" for="swAskInput">Your question</label>
-    <textarea id="swAskInput" maxlength="4000" placeholder="Try: Who is overdue more than 30 days?"></textarea>
-    <button type="button" class="sw-ask-btn" id="swAskSend">Send</button>
-    <p class="sw-ask-status" id="swAskStatus" role="status" aria-live="polite"></p>
   </section>
 
   <section class="card">
@@ -920,18 +1039,18 @@ body.is-guided:not(.is-show-all).is-focusing .guided-updated {
     <ol class="steps">
       <li><strong>Each client sees only their own information</strong><span>A client gets a private login and a dashboard of their billing, services, orders, and the dates they spoke with the clinic.</span></li>
       <li><strong>Dr. Gina sees everyone</strong><span>This view lists every client, what has been billed, paid, and still owed, who needs a follow-up, and each client's contact preferences.</span></li>
-      <li><strong>The Client Follow-Up Agent keeps the numbers current</strong><span>It reads exports from Zelle, the bank, and other processors, plus the client list, matches payments, and refreshes the data file these pages load, on a schedule.</span></li>
+      <li><strong>The Client Care Specialist keeps the numbers current</strong><span>It reads exports from Zelle, the bank, and other processors, plus the client list, matches payments, and refreshes the data file these pages load, on a schedule.</span></li>
       <li><strong>Reminders wait for your OK</strong><span>Follow-up messages go out only after you approve them, and only in the ways each client agreed to: email, phone call, or text, and whether they said yes to an AI assistant, a human team member, or automated reminders.</span></li>
       <li><strong>The agent stays in its lane</strong><span>It answers billing and scheduling questions only. Anything medical is passed to your team. You also get a daily summary of what clients raised.</span></li>
       <li><strong>Real data needs a real login</strong><span>A live version for real clients would need a proper secure login, not just a private link, because this is health-adjacent information. Medical notes would stay off these pages until that kind of login is in place.</span></li>
     </ol>
   </section>
 
-  <footer>Example data, not real clients. Client Follow-Up Agent demo for The Prevent Clinic. This owner view is on its own private path.</footer>
+  <footer>Example data, not real clients. Client Care Specialist demo for The Prevent Clinic. This owner view is on its own private path.</footer>
   </div>
 </div>
 
-<div class="sw-orb-float" id="swOrbFloat" hidden><button type="button" class="sw-orb-btn" id="swOrbFloatBtn" aria-label="Tap to talk with the Client Follow-Up Agent">
+<div class="sw-orb-float" id="swOrbFloat" hidden><button type="button" class="sw-orb-btn" id="swOrbFloatBtn" aria-label="Tap to talk with the Client Care Specialist">
   <span class="sw-orb" aria-hidden="true">
     <svg class="sw-ring sw-ring-a" viewBox="0 0 80 80" width="80" height="80">
       <defs>
@@ -1519,169 +1638,461 @@ if (typeof module !== "undefined" && module.exports) {
   };
 }
 
+function swLev(a, b) {
+  if (a === b) return 0;
+  var al = a.length, bl = b.length;
+  if (Math.abs(al - bl) > 2) return 3;
+  var prev = [], cur = [], i, j;
+  for (j = 0; j <= bl; j++) prev[j] = j;
+  for (i = 1; i <= al; i++) {
+    cur = [i];
+    for (j = 1; j <= bl; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[bl];
+}
+
+function swFixLetters(q) {
+  var s = String(q || "");
+  var map = { a: "a", ay: "a", eh: "a", b: "b", be: "b", bee: "b", c: "c", see: "c", sea: "c", d: "d", dee: "d", e: "e", ee: "e", f: "f", ef: "f", eff: "f", g: "g", gee: "g", h: "h", aitch: "h", age: "h", i: "i", eye: "i", j: "j", jay: "j" };
+  return s.replace(/\b(sample\s+)?client\s+(ay|eh|bee|be|see|sea|dee|ee|eff|ef|gee|aitch|age|eye|jay|[a-j])\b/gi, function (m, pre, l) {
+    return "sample client " + map[String(l).toLowerCase()].toUpperCase();
+  });
+}
+
+function swTokens(q) {
+  var s = norm(swFixLetters(q));
+  s = s.replace(/\bwho s\b/g, "who is").replace(/\bwhat s\b/g, "what is").replace(/\bover due\b/g, "overdue")
+    .replace(/\bfollow up\b/g, "followup").replace(/\bfollowups\b/g, "followup")
+    .replace(/\bwhat do i owe\b/g, "what do i owe owe").replace(/\bhow it works\b/g, "how works explain")
+    .replace(/\bpay now\b/g, "paynow").replace(/\bpast due\b/g, "pastdue")
+    .replace(/\bshow everything\b/g, "showall").replace(/\bshow all\b/g, "showall").replace(/\ball at once\b/g, "showall")
+    .replace(/\bguide me\b/g, "guideme").replace(/\bgo back\b/g, "guideme");
+  return s ? s.split(" ") : [];
+}
+
+function swScore(tokens, table) {
+  var score = 0, k, word, w, t, i, d, hit;
+  for (word in table) {
+    if (!Object.prototype.hasOwnProperty.call(table, word)) continue;
+    w = table[word];
+    hit = false;
+    for (i = 0; i < tokens.length; i++) {
+      t = tokens[i];
+      if (t === word) { hit = true; break; }
+      if (word.length >= 6 && t.length >= 5) {
+        d = swLev(t, word);
+        if (d <= (word.length >= 9 ? 2 : 1)) { hit = true; break; }
+      }
+      if (word.length >= 6 && t.length > word.length && t.indexOf(word) === 0) { hit = true; break; }
+    }
+    if (hit) score += w;
+  }
+  return score;
+}
+
+var SW_CLIENT_INTENTS = {
+  owe: { owe: 3, owed: 3, owing: 3, balance: 3, remaining: 2, outstanding: 2, left: 1, much: 1, total: 1, money: 1, bill: 1, cost: 1, charges: 1, amount: 2, debt: 2 },
+  nextpay: { next: 2, upcoming: 3, due: 2, pastdue: 3, installment: 2, schedule: 1, when: 1, payment: 1, date: 1 },
+  pay: { paynow: 5, pay: 3, checkout: 2, settle: 2, card: 1, square: 2, online: 1 },
+  payments: { payments: 3, paid: 3, history: 2, receipts: 2, transactions: 2, made: 1, last: 1 },
+  services: { services: 3, service: 3, program: 2, received: 2, visits: 1, care: 1, included: 1, covers: 1 },
+  orders: { order: 3, orders: 3, lab: 2, labs: 2, supplement: 3, supplements: 3, items: 2, ordered: 3 },
+  spoke: { spoke: 3, spoken: 3, talked: 3, talk: 3, speak: 3, appointment: 3, appointments: 3, visit: 3, visits: 2, dates: 2, contacted: 1, call: 1, last: 1, seen: 1 },
+  prefs: { contact: 3, preferences: 3, preference: 3, reach: 3, email: 2, text: 2, phone: 2, reminders: 2, notify: 2, notifications: 2, texting: 2 },
+  overview: { overview: 5, summary: 4, everything: 2, account: 1, tell: 1, about: 1, status: 1, review: 2 },
+  status: { status: 3, overdue: 3, followup: 2, current: 2, behind: 3, late: 2, standing: 2 },
+  start: { start: 3, started: 3, begin: 2, began: 2, joined: 2, enrolled: 2 },
+  greeting: { hello: 3, hi: 3, hey: 3, morning: 2, afternoon: 2, evening: 2 },
+  thanks: { thanks: 4, thank: 4, appreciate: 3, great: 1, perfect: 1 },
+  help: { help: 3, options: 2, can: 1, do: 1, what: 1, you: 1 },
+  showall: { showall: 6, dashboard: 3, full: 1, everything: 2 },
+  guide: { guideme: 6, guided: 3 }
+};
+
+var SW_OWNER_INTENTS = {
+  overdue: { overdue: 4, late: 3, behind: 2, pastdue: 3, delinquent: 3, unpaid: 2, attention: 2, who: 1 },
+  followup: { followup: 4, reminder: 2, reminders: 2, attention: 1, needs: 2, contact: 1, outreach: 2, reach: 1 },
+  recv: { receivables: 5, receivable: 5, owed: 3, owes: 3, owe: 2, collected: 2, billed: 2, total: 2, money: 2, outstanding: 3, revenue: 2, much: 2, picture: 1, finances: 2, payments: 3, balances: 2 },
+  asks: { asking: 3, asked: 3, questions: 3, summary: 2, daily: 2, raised: 2, question: 2, ask: 1, clients: 1 },
+  how: { works: 3, work: 2, explain: 2, process: 2, overview: 3, intro: 2, introduce: 2, how: 1, work: 1, does: 1 },
+  greeting: { hello: 3, hi: 3, hey: 3, morning: 2, afternoon: 2, evening: 2 },
+  thanks: { thanks: 4, thank: 4, appreciate: 3, great: 1, perfect: 1 },
+  help: { help: 3, options: 2, can: 1, do: 1, what: 1, you: 1 },
+  showall: { showall: 6, dashboard: 3, full: 1, everything: 2 },
+  guide: { guideme: 6, guided: 3 }
+};
+
+function swPickIntent(tokens, table, order, min) {
+  var best = null, bestScore = 0, i, id, sc;
+  for (i = 0; i < order.length; i++) {
+    id = order[i];
+    sc = swScore(tokens, table[id]);
+    if (sc > bestScore) { best = id; bestScore = sc; }
+  }
+  return bestScore >= (min || 3) ? best : null;
+}
+
+function swMedical(q) {
+  return isMedicalQuestion(q) || /\b(diagnos|symptom|prescri|medicat|dosage|side effects?|disease|my pain|am i sick|treatment)/i.test(norm(q));
+}
+
+function swIntentClient(q) {
+  var tokens = swTokens(q);
+  if (!tokens.length) return null;
+  if (swMedical(q)) return "medical";
+  if (tokens.length <= 4) {
+    var g = swScore(tokens, SW_CLIENT_INTENTS.greeting);
+    if (g >= 3 && tokens.length <= 3) return "greeting";
+    var th = swScore(tokens, SW_CLIENT_INTENTS.thanks);
+    if (th >= 4) return "thanks";
+  }
+  if (/\b(what can you do|how can you help|what do you do|help me)\b/.test(norm(q))) return "help";
+  var order = ["showall", "guide", "pay", "overview", "owe", "nextpay", "payments", "services", "orders", "spoke", "prefs", "status", "start", "thanks", "help"];
+  return swPickIntent(tokens, SW_CLIENT_INTENTS, order, 3);
+}
+
+function swIntentOwner(q, clients) {
+  var tokens = swTokens(q);
+  if (!tokens.length) return null;
+  if (swMedical(q)) return "medical";
+  if (findClientByMention(swFixLetters(q), clients || [])) return "client";
+  if (tokens.length <= 3) {
+    if (swScore(tokens, SW_OWNER_INTENTS.greeting) >= 3) return "greeting";
+    if (swScore(tokens, SW_OWNER_INTENTS.thanks) >= 4) return "thanks";
+  }
+  if (/\b(what can you do|how can you help|what do you do|help me)\b/.test(norm(q))) return "help";
+  var order = ["showall", "guide", "overdue", "followup", "recv", "asks", "how", "thanks", "help"];
+  return swPickIntent(tokens, SW_OWNER_INTENTS, order, 3);
+}
+
+var SW_CLIENT_FALLBACK = "I didn't catch that. You can ask about your balance, payments, visit dates or contact preferences.";
+var SW_OWNER_FALLBACK = "I didn't catch that. You can ask about balances, overdue clients, payments or contact preferences.";
+
 function speechUpcomingLine(c) {
   var u = String((c && c.upcoming) || "");
   var money = /\$\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?/g;
   var then = u.match(/then\s+([A-Za-z]{3,9}\.? \d{1,2}, \d{4}),\s*(\$\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?)/i);
   var amounts = u.match(money) || [];
   if (/past due/i.test(u) && then) {
-    return "There's " + (amounts[0] || then[2]) + " past due, and " + then[2] + " due " + then[1] + ".";
+    return "You have " + (amounts[0] || then[2]) + " past due, and then " + then[2] + " is due on " + then[1] + ".";
   }
   if (/past due/i.test(u) && amounts[0]) {
-    return "There's " + amounts[0] + " past due.";
+    return "You have " + amounts[0] + " past due.";
   }
+  if (/^none/i.test(u)) return "You don't have an upcoming payment. This balance is all paid.";
+  var dated = u.match(/([A-Za-z]{3,9}\.? \d{1,2}, \d{4}),\s*(\$\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?)/);
+  if (dated) return "Your next payment is " + dated[2] + ", due on " + dated[1] + ".";
   return u || "There's no upcoming payment on file.";
 }
 
-function speechClientName(c) {
-  return (c && c.name) || "this sample account";
+function swNameOf(c) { return (c && c.name) || "this sample account"; }
+function swLower(list) { return (list || []).map(function (x) { return String(x).toLowerCase(); }); }
+
+var SW_CLIENT_CANON = {
+  owe: "What do I still owe?",
+  nextpay: "When is my next payment?",
+  payments: "What payments have I made?",
+  services: "What services have I received?",
+  orders: "What orders are on file?",
+  spoke: "When did I last speak with the clinic?",
+  prefs: "What are my contact preferences?",
+  status: "What is my follow-up status?",
+  start: "When did I start?"
+};
+var SW_CLIENT_CARD = { owe: "balance", nextpay: "nextpay", payments: "payments", services: "services", orders: "orders", spoke: "spoke", prefs: "prefs", status: "status", start: "program" };
+
+function swClientSpeech(kind, c) {
+  if (kind === "owe") {
+    return "Sure. You have " + usd(c.balance) + " left on your balance. You've paid " + usd(c.paid) + " so far, out of " + usd(c.billed) + ". Want to hear about your next payment, or tap Pay now to take care of it?";
+  }
+  if (kind === "nextpay") {
+    return speechUpcomingLine(c) + (c.balance > 0 ? " If you'd like to take care of it, tap Pay now. Anything else I can help with?" : " Anything else I can help with?");
+  }
+  if (kind === "payments") {
+    var pays = c.payments || [];
+    var p = pays.length ? pays[pays.length - 1] : null;
+    var last = p ? " Your most recent one was " + usd(p.amount) + " on " + fmtDate(p.date) + ", by " + String(p.method).toLowerCase() + "." : "";
+    return "Here's your payment picture. You've made " + pays.length + " payments, adding up to " + usd(c.paid) + "." + last + " Want me to go over what's left?";
+  }
+  if (kind === "services") {
+    return "You're in the " + c.program + ", and you started on " + fmtDate(c.start) + ". So far you've had " + joinList(swLower(c.services)) + ". Want to hear about your orders, or the balance?";
+  }
+  if (kind === "orders") {
+    return "On file I see " + joinList(swLower(c.items)) + ". Those are just item names, with no medical notes. What else can I look up for you?";
+  }
+  if (kind === "spoke") {
+    var lastV = c.spoke && c.spoke.length ? fmtDate(c.spoke[c.spoke.length - 1]) : "";
+    return lastV
+      ? "You last spoke with the clinic on " + lastV + ". I only have dates, not notes from those visits. Anything else I can look up?"
+      : "I don't have any visit dates on file yet. Anything else I can look up?";
+  }
+  if (kind === "prefs") {
+    var pf = effectivePrefs(c) || {};
+    var ways = joinList((pf.channels || []).map(function (ch) { return channelLabel(ch).toLowerCase(); }));
+    var times = pf.bestTimes ? String(pf.bestTimes).charAt(0).toLowerCase() + String(pf.bestTimes).slice(1) : "";
+    var setup = ways ? ("by " + ways + (times ? ", best " + times : "")) : "with no contact method chosen yet";
+    return "Here's how we have you set up: " + setup + ". You can change that anytime under Contact preferences. Anything else I can help with?";
+  }
+  if (kind === "status") {
+    if (c.status === "overdue") return "Right now your account shows as overdue, by " + c.daysOverdue + " days. The quickest way to catch up is Pay now. Want me to go over the balance?";
+    if (c.status === "reminder") return "Your account is in good shape, and a payment reminder is coming up. Want me to go over the balance?";
+    return "Good news, your account is current. Anything else I can help with?";
+  }
+  if (kind === "start") {
+    return "You started on " + fmtDate(c.start) + ", in the " + c.program + ". Want a quick look at your services or the balance?";
+  }
+  return SW_CLIENT_FALLBACK;
 }
 
-function speechClient(q, client) {
-  var s = norm(q);
-  if (!s) return "What would you like to know about this sample account? I can help with the balance, the next payment, services, or visit dates.";
-  if (isMedicalQuestion(q)) return "I'll pass that to Dr. Gina's team. I can help with billing and scheduling. Is there a billing question I can take?";
-  if (/\b(hello|hi|hey|good morning|good afternoon)\b/.test(s) && s.split(" ").length < 5) {
-    return "Hi. I can help with billing and scheduling for " + speechClientName(client) + ". What would you like to know?";
-  }
-  if (/\b(owe|owed|balance|still due|how much do i|what do i still|remaining balance)\b/.test(s)) {
-    return "You have " + usd(client.balance) + " left on your balance. Of " + usd(client.billed) + " billed, " + usd(client.paid) + " has been paid. Would you like to hear about your next payment?";
-  }
-  if (/\b(next payment|upcoming payment|when is my (next )?payment|when do i pay|due date|past due)\b/.test(s)) {
-    return speechUpcomingLine(client) + " You can use Pay now on this page if you'd like to take care of it. Anything else I can help with?";
-  }
-  if (/\b(payments?|paid|payment history|what have i paid|last payment)\b/.test(s)) {
-    var last = client.lastPaymentDate ? (" The last payment was " + usd(client.lastPayment) + " on " + fmtDate(client.lastPaymentDate) + (client.lastPaymentMethod ? " by " + client.lastPaymentMethod : "") + ".") : "";
-    if (!client.lastPayment && client.payments && client.payments.length) {
-      var p = client.payments[client.payments.length - 1];
-      last = " The last payment was " + usd(p.amount) + " on " + fmtDate(p.date) + (p.method ? " by " + p.method : "") + ".";
-    }
-    return "There are " + intToWords(client.payments.length) + " sample payments on this account, totaling " + usd(client.paid) + "." + last + " Want me to go over the balance too?";
-  }
-  if (/\b(services?|what have i (received|used|done)|program|visits? so far|care (so far|received))\b/.test(s)) {
-    return "You're in the " + client.program + ", which started " + fmtDate(client.start) + ". Services so far include " + joinList((client.services || []).map(function (x) { return String(x).toLowerCase(); })) + ". Want to hear about recent orders, or the balance?";
-  }
-  if (/\b(orders?|lab panel|labs|supplement|items? (ordered|on file)|what (did i|have i) order)\b/.test(s)) {
-    return "Recent orders on file are " + joinList((client.items || []).map(function (x) { return String(x).toLowerCase(); })) + ". These are generic item names only, with no medical notes. What else can I help with?";
-  }
-  if (/\b(spoke|spoken|talked|call dates|when did i .{0,24}(speak|talk|call|visit)|last (speak|spoke|talk|call|visit)|visit dates|appointments?|dates (they|i) spoke)\b/.test(s)) {
-    var lastVisit = client.spoke && client.spoke.length ? fmtDate(client.spoke[client.spoke.length - 1]) : "not on file";
-    return "You last spoke with the clinic on " + lastVisit + ". I only have dates, not notes from those visits. Anything else you'd like to know?";
-  }
-  if (/\b(start date|when did i start|started)\b/.test(s)) {
-    return "This sample account started on " + fmtDate(client.start) + " in the " + client.program + ". Want a quick look at services or the balance?";
-  }
-  if (/\b(contact|reach|preferences|email|text|phone|reminders|how should you (reach|contact))\b/.test(s)) {
-    return "Here's how you've asked to be reached. " + prefsSummary(effectivePrefs(client)) + ". You can change that here anytime. Need anything else?";
-  }
-  if (/\b(status|overdue|follow[- ]?up|current)\b/.test(s)) {
-    var extra = client.daysOverdue > 0 ? " It's " + client.daysOverdue + " days overdue." : "";
-    return "Follow-up status on this sample account is " + statusLabel(client.status).toLowerCase() + "." + extra + " Want me to go over the balance?";
-  }
-  return "I can help with the balance, payments, the next payment, services, orders, visit dates, or contact preferences. For anything medical, I'll pass that to Dr. Gina's team. What would you like to know?";
+function swClientDisplay(kind, q, c) {
+  if (SW_CLIENT_CANON[kind]) return answerClient(SW_CLIENT_CANON[kind], c);
+  return "";
 }
 
-function speechOwner(q, data) {
+function routeClient(q, c) {
   var s = norm(q);
+  var kind = swIntentClient(q);
+  var r = { kind: kind || "fallback", q: q };
+  if (!s) {
+    r.display = "Type or say a short question about this sample account, such as what is still owed, the next payment, services, or visit dates.";
+    r.speech = "What would you like to know? You can ask about your balance, payments, visit dates or contact preferences.";
+    r.card = { display: r.display };
+    return r;
+  }
+  if (kind === "medical") {
+    r.display = medicalReply();
+    r.speech = "That's one for Dr. Gina's team, and I'll pass it along. I can help with billing and scheduling, though. Is there something about your account I can look up?";
+    r.card = { display: r.display };
+    return r;
+  }
+  if (kind === "overview") { r.action = "overview"; return r; }
+  if (kind === "pay") { r.action = "pay"; return r; }
+  if (kind === "showall") {
+    r.action = "showall"; r.display = "Here's everything on this sample account."; r.speech = "Okay, here's everything on your account. Tap Guide me to go back to the simple view.";
+    return r;
+  }
+  if (kind === "guide") {
+    r.action = "guide"; r.display = "Back to the guided view."; r.speech = "Okay, back to the simple view. What would you like to look at?";
+    return r;
+  }
+  if (kind === "greeting") {
+    r.display = "Hi! What can I help with?"; r.speech = "Hi! Good to hear from you. What can I help with? You can ask about your balance, payments, visit dates or contact preferences.";
+    r.card = { display: r.display };
+    return r;
+  }
+  if (kind === "thanks") {
+    r.display = "You're welcome!"; r.speech = "You're welcome! Anything else I can help with?";
+    r.card = { display: r.display };
+    return r;
+  }
+  if (kind === "help") {
+    r.display = "I can help with your balance, next payment, payments made, services and orders, visit dates, and contact preferences. For anything medical, I'll pass that to Dr. Gina's team.";
+    r.speech = "I can help with your balance, your next payment, payments you've made, services and orders, visit dates, and contact preferences. For anything medical, I'll pass that to Dr. Gina's team. What would you like to know?";
+    r.card = { display: r.display };
+    return r;
+  }
+  if (!kind || !SW_CLIENT_CANON[kind]) {
+    r.kind = "fallback";
+    r.display = SW_CLIENT_FALLBACK; r.speech = SW_CLIENT_FALLBACK;
+    r.card = { display: SW_CLIENT_FALLBACK, card: "fallback" };
+    return r;
+  }
+  r.display = swClientDisplay(kind, q, c);
+  r.speech = swClientSpeech(kind, c);
+  r.card = { card: SW_CLIENT_CARD[kind], client: c, display: r.display };
+  return r;
+}
+
+function swOverdueList(data) {
+  return (data.clients || []).filter(function (c) { return c.daysOverdue > 30; }).slice().sort(function (a, b) { return b.daysOverdue - a.daysOverdue; });
+}
+
+function routeOwner(q, data) {
   var clients = data.clients || [];
+  var s = norm(q);
+  var kind = swIntentOwner(q, clients);
+  var r = { kind: kind || "fallback", q: q };
   var t = totals(clients);
-  if (!s) return "What would you like to know? I can tell you who's overdue, who needs follow-up, or how much is still owed.";
-  if (isMedicalQuestion(q)) return "I'll pass that to Dr. Gina's team. I can help with billing and follow-up. What else can I look up?";
-  var mentioned = findClientByMention(q, clients);
-  if (mentioned && /\b(owe|owed|balance|paid|billed|status|overdue|payment|prefs|preference|contact|reach)\b/.test(s)) {
-    var overdue = mentioned.daysOverdue > 0 ? " It's " + mentioned.daysOverdue + " days overdue." : "";
-    return speechClientName(mentioned) + " is in the " + mentioned.program + ", which started " + fmtDate(mentioned.start) + ". " + usd(mentioned.billed) + " was billed, " + usd(mentioned.paid) + " has been paid, and " + usd(mentioned.balance) + " is still owed." + overdue + " " + speechUpcomingLine(mentioned) + " Want me to look at someone else?";
+  if (!s) {
+    r.display = "Ask about the sample roster, such as who is overdue, who needs follow-up, totals, or what clients are asking.";
+    r.speech = "What would you like to know? You can ask who's overdue, about receivables, or about any client.";
+    r.card = { display: r.display };
+    return r;
   }
-  if (/\b(overdue (more than|over|past) 30|more than 30 days|over 30 days|30\+\s*days|who is overdue|who's overdue|whos overdue)\b/.test(s) || (/\boverdue\b/.test(s) && !mentioned)) {
-    var late = clients.filter(function (c) { return c.daysOverdue > 30; }).slice().sort(function (a, b) { return b.daysOverdue - a.daysOverdue; });
-    if (!late.length) return "No sample clients are overdue more than thirty days. Want me to show who still needs a follow-up?";
-    var sum = late.reduce(function (n, c) { return n + c.balance; }, 0);
-    var bits = late.map(function (c) {
-      return speechClientName(c) + " owes " + usd(c.balance) + " and is " + c.daysOverdue + " days overdue, last contact " + fmtDate(c.lastContact);
-    });
-    return intToWords(late.length) + " sample clients are overdue more than thirty days, with " + usd(sum) + " still owed. " + joinList(bits) + ". Would you like me to go through any of them?";
+  if (kind === "medical") {
+    r.display = medicalReply();
+    r.speech = "That one belongs with your clinical team, so I'll pass it along. I can help with billing and follow-up, though. What else can I look up?";
+    r.card = { display: r.display };
+    return r;
   }
-  if (/\b(need(s)? follow[- ]?up|who needs|reminder due|follow[- ]?up list)\b/.test(s)) {
+  if (kind === "overdue") { r.action = "overdue"; return r; }
+  if (kind === "how") { r.action = "how"; return r; }
+  if (kind === "showall") { r.action = "showall"; r.display = "Here's everything."; r.speech = "Okay, here's everything. Tap Guide me to go back to the simple view."; return r; }
+  if (kind === "guide") { r.action = "guide"; r.display = "Back to the guided view."; r.speech = "Okay, back to the simple view. What would you like to look at?"; return r; }
+  if (kind === "greeting") {
+    r.display = "Hi Dr. Gina! What can I help with?"; r.speech = "Hi Dr. Gina! What can I help you with? You can ask who's overdue, about receivables, or about any client.";
+    r.card = { display: r.display };
+    return r;
+  }
+  if (kind === "thanks") { r.display = "You're welcome!"; r.speech = "You're welcome! Anything else you'd like to see?"; r.card = { display: r.display }; return r; }
+  if (kind === "help") {
+    r.display = "I can show who's overdue, who needs follow-up, the receivables picture, what clients are asking, and details on any sample client.";
+    r.speech = "I can show you who's overdue, who needs follow-up, the receivables picture, and what clients are asking. You can also ask about any client by name. What would you like to see?";
+    r.card = { display: r.display };
+    return r;
+  }
+  if (kind === "client") {
+    var m = findClientByMention(swFixLetters(q), clients);
+    r.client = m;
+    r.display = answerOwner("What does " + m.name + " owe?", data);
+    var late = m.daysOverdue > 0 ? " They're " + m.daysOverdue + " days overdue." : " They're all caught up.";
+    r.speech = "Sure. " + m.name + " is in the " + m.program + ", started on " + fmtDate(m.start) + ". They've been billed " + usd(m.billed) + ", paid " + usd(m.paid) + ", and still owe " + usd(m.balance) + "." + late + " Want me to look at someone else?";
+    r.card = { card: "overdue-one", client: m, display: r.display };
+    return r;
+  }
+  if (kind === "followup") {
     var need = clients.filter(needsFollowup).slice().sort(function (a, b) { return b.daysOverdue - a.daysOverdue; });
-    var list = need.map(function (c) {
-      return speechClientName(c) + ", " + statusLabel(c.status).toLowerCase() + ", " + usd(c.balance) + " owed";
-    });
-    return intToWords(need.length) + " of " + intToWords(clients.length) + " sample clients need follow-up. " + joinList(list) + ". Want me to start with who's overdue?";
+    var top = need.slice(0, 3).map(function (c) { return c.name + ", who owes " + usd(c.balance); });
+    var more = need.length > 3 ? ", plus " + (need.length - 3) + " more" : "";
+    r.display = answerOwner("Who needs follow-up?", data);
+    r.speech = need.length + " of your " + clients.length + " sample clients need a follow-up. The ones to look at first are " + joinList(top) + more + ". Want me to start with who's overdue?";
+    r.card = { display: r.display };
+    return r;
   }
-  if (/\b(asking|asked about|what (are )?clients (are )?ask|questions? (raised|asked)|daily summary)\b/.test(s)) {
-    return summarizeAsks(data) + " Want me to look at receivables, or who's overdue?";
+  if (kind === "recv") {
+    r.display = answerOwner("How much is still owed?", data);
+    r.speech = "Here's the money picture. Across " + t.count + " sample clients, you've billed " + usd(t.billed) + " and collected " + usd(t.paid) + ", which leaves " + usd(t.owed) + " still owed. " + t.follow + " clients need a follow-up. Want me to show you who's overdue?";
+    r.card = { card: "totals", totals: t, display: r.display };
+    return r;
   }
-  if (/\b(total|receivable|still owed|collected|how much|billed|outstanding)\b/.test(s)) {
-    return "Across " + intToWords(t.count) + " sample clients, " + usd(t.billed) + " has been billed, " + usd(t.paid) + " has been collected, and " + usd(t.owed) + " is still owed. " + intToWords(t.follow) + " need follow-up. Want me to show who's overdue?";
+  if (kind === "asks") {
+    r.display = summarizeAsks(data);
+    r.speech = summarizeAsks(data) + " Want to look at receivables, or who's overdue?";
+    r.card = { card: "asks", display: r.display };
+    return r;
   }
-  if (mentioned) {
-    return speechClientName(mentioned) + " has " + usd(mentioned.balance) + " still owed, with a status of " + statusLabel(mentioned.status).toLowerCase() + ". Want the details?";
-  }
-  return "I can tell you who's overdue, who needs follow-up, what's been billed and owed, or what clients are asking. For anything medical, I'll pass that to Dr. Gina's team. What would you like to see first?";
+  r.kind = "fallback";
+  r.display = SW_OWNER_FALLBACK; r.speech = SW_OWNER_FALLBACK;
+  r.card = { display: SW_OWNER_FALLBACK, card: "fallback" };
+  return r;
 }
 
-function clientOfferSpeech(c) {
-  return "Hi " + speechClientName(c) + ", welcome back. Would you like an overview of your account?";
+/* Greetings and walkthrough steps */
+
+function clientGreetingSteps(c) {
+  return [
+    {
+      card: "welcome",
+      display: "Hi " + swNameOf(c) + ", welcome back! I'm here to help you with your account so nothing slips through the cracks.",
+      speech: "Hi " + swNameOf(c) + ", welcome back! I'm here to help you with your account so nothing slips through the cracks."
+    },
+    {
+      card: "menu",
+      chips: ["Account overview", "What do I owe?", "Pay now", "Contact preferences"],
+      display: "Tap Account overview, What do I owe, Pay now, or Contact preferences, or just ask me anything about your account.",
+      speech: "You can tap Account overview, What do I owe, Pay now, or Contact preferences. Or just ask me anything about your account."
+    }
+  ];
 }
 
-function ownerOfferSpeech() {
-  return "Hi Dr. Gina, would you like a quick overview of how I keep your clients and payments on track?";
+function ownerGreetingSteps(data) {
+  var t = totals(data.clients || []);
+  var late = swOverdueList(data);
+  var lateSum = late.reduce(function (n, c) { return n + c.balance; }, 0);
+  return [
+    {
+      card: "welcome",
+      display: "Hi Dr. Gina, welcome! I'm your Client Care Specialist. I help you keep track of every payment and make sure things keep moving.",
+      speech: "Hi Dr. Gina, welcome! I'm your Client Care Specialist. I'm here to help you keep track of every payment and make sure things keep moving. I can even reach out to your clients, keep them informed, and help them pay."
+    },
+    {
+      card: "hint", chips: ["Who's overdue?"], label: "Who's overdue?",
+      blurb: "I'll show you who needs attention.",
+      teaser: late.length + " clients, " + usd(lateSum) + " owed",
+      display: "Tap Who's overdue? and I'll show you who needs attention.",
+      speech: "Here's what you can do. Tap Who's overdue, and I'll show you who needs attention."
+    },
+    {
+      card: "hint", chips: ["Receivables"], label: "Receivables",
+      blurb: "The full money picture.",
+      teaser: usd(t.owed) + " still owed across " + t.count + " clients",
+      display: "Tap Receivables for the full money picture.",
+      speech: "Tap Receivables for the full money picture."
+    },
+    {
+      card: "hint", chips: ["How it works"], label: "How it works",
+      blurb: "See how I follow up.",
+      teaser: "Records, reminders, and a daily summary",
+      display: "Tap How it works to see how I follow up.",
+      speech: "Tap How it works to see how I follow up."
+    },
+    {
+      card: "hint", chips: ["__showall"], label: "Show everything",
+      blurb: "See it all at once. And you can ask me about any client.",
+      teaser: "Or just say or type a client's name",
+      display: "Or tap Show everything to see it all at once. And anything you want to know about any client, just ask me.",
+      speech: "Or tap Show everything to see it all at once. And anything you want to know about any client, just ask me."
+    }
+  ];
 }
 
 function clientOverviewSteps(c) {
-  var lastVisit = c.spoke && c.spoke.length ? fmtDate(c.spoke[c.spoke.length - 1]) : "not on file";
-  var services = joinList((c.services || []).map(function (x) { return String(x).toLowerCase(); }));
-  var items = joinList((c.items || []).map(function (x) { return String(x).toLowerCase(); }));
-  var steps = [
+  var lastVisit = c.spoke && c.spoke.length ? fmtDate(c.spoke[c.spoke.length - 1]) : "";
+  var services = joinList(swLower(c.services));
+  var items = joinList(swLower(c.items));
+  var visitBit = lastVisit ? " and you last spoke with the clinic on " + lastVisit : "";
+  return [
     {
       card: "program",
       display: "You're in the " + c.program + ", which started " + fmtDate(c.start) + ".",
-      speech: "You're in the " + c.program + ", which started " + fmtDate(c.start) + "."
+      speech: "Sure, let's take a look together. You're in the " + c.program + ", and you started on " + fmtDate(c.start) + "."
     },
     {
       card: "services",
-      display: "Services so far include " + services + ". Recent orders on file are " + items + ". You last spoke with the clinic on " + lastVisit + ".",
-      speech: "So far you've had " + services + ". Recent orders on file are " + items + ", and you last spoke with the clinic on " + lastVisit + "."
+      display: "Services so far include " + services + ". Recent orders on file are " + items + ".",
+      speech: "So far you've had " + services + ". I also see " + items + " on file" + visitBit + "."
     },
     {
       card: "balance",
       display: "You've paid " + usd(c.paid) + " of " + usd(c.billed) + " billed, so the balance is " + usd(c.balance) + ".",
-      speech: "You've paid " + usd(c.paid) + " of " + usd(c.billed) + " billed, so you have " + usd(c.balance) + " left on your balance."
+      speech: c.balance > 0
+        ? "Now the money side. You've paid " + usd(c.paid) + " out of " + usd(c.billed) + ", so you have " + usd(c.balance) + " left."
+        : "Now the money side. You've paid " + usd(c.paid) + " out of " + usd(c.billed) + ", so you're all paid up."
     },
     {
       card: "nextpay",
       display: "Upcoming payment: " + c.upcoming,
-      speech: speechUpcomingLine(c) + (c.balance > 0
-        ? " I can help with billing and scheduling, and Pay now on this page is there if you'd like to take care of the balance. For anything medical, I'll pass that to Dr. Gina's team. What can I help with first?"
-        : " I can help with billing and scheduling. For anything medical, I'll pass that to Dr. Gina's team. What can I help with first?")
+      speech: speechUpcomingLine(c) + (c.balance > 0 ? " When you're ready, tap Pay now. " : " ") + "Is there anything else I can help with?"
     }
   ];
-  return steps;
 }
 
 function ownerOverviewSteps(data) {
   return [
     {
       card: "how",
-      display: "I keep clients informed, keep records up to date, and send you a daily summary.",
-      speech: "I keep clients informed about their accounts, keep records up to date from your payment exports, and keep you informed with a daily summary of what people raise."
+      display: "I keep your records current by matching payments from Zelle, the bank, and your other processors with your client list.",
+      speech: "Here's how I work. I keep your records current by matching payments from Zelle, the bank, and your other processors against your client list."
     },
     {
       card: "follow",
-      display: "I follow up so balances don't go overdue and slip through the cracks.",
-      speech: "I follow up so balances don't go overdue and slip through the cracks, so you don't have to start every follow-up conversation yourself."
+      display: "I follow up on balances so nothing goes overdue and slips through the cracks. Reminders go out only after you approve them.",
+      speech: "Then I follow up on balances so nothing goes overdue and slips through the cracks. Reminders only go out after you approve them, and only in the ways each client agreed to."
     },
     {
       card: "call",
-      display: "On a call, you can say: Let's look at where you are. I also see your account shows a balance. How would you like to handle that?",
-      speech: "When you're on a call, you can use it like this. Let's look at where you are. I also see your account shows a balance. How would you like to handle that? Want me to start with who's overdue?"
+      display: "You also get a short daily summary of what clients raised. Anything medical goes to your team.",
+      speech: "And every day I'll give you a short summary of what clients raised. Anything medical goes straight to your team. Want me to start with who's overdue?"
     }
   ];
 }
 
 function ownerOverdueSteps(data) {
   var clients = data.clients || [];
-  var late = clients.filter(function (c) { return c.daysOverdue > 30; }).slice().sort(function (a, b) { return b.daysOverdue - a.daysOverdue; });
+  var late = swOverdueList(data);
   var sum = late.reduce(function (n, c) { return n + c.balance; }, 0);
   var steps = [
     {
@@ -1689,16 +2100,18 @@ function ownerOverdueSteps(data) {
       late: late,
       sum: sum,
       display: late.length + " sample clients are overdue more than 30 days, totaling " + usd(sum) + " still owed.",
-      speech: intToWords(late.length) + " sample clients are overdue more than thirty days, with " + usd(sum) + " still owed."
+      speech: "Okay, here's who needs attention. " + intToWords(late.length) + " sample clients are more than thirty days overdue, and together they owe " + usd(sum) + "."
     }
   ];
+  var lead = ["First up is ", "Next is ", "And then "];
   late.forEach(function (c, i) {
     var last = i === late.length - 1;
+    var opener = last && late.length > 1 ? "And last is " : (lead[i] || "Next is ");
     steps.push({
       card: "overdue-one",
       client: c,
       display: c.name + ", " + usd(c.balance) + " owed, " + c.daysOverdue + " days overdue, last contact " + fmtDate(c.lastContact) + ".",
-      speech: speechClientName(c) + " owes " + usd(c.balance) + " and is " + c.daysOverdue + " days overdue, last contact " + fmtDate(c.lastContact) + "." + (last ? " Would you like me to go through any of them?" : "")
+      speech: opener + swNameOf(c) + ". They owe " + usd(c.balance) + " and they're " + c.daysOverdue + " days overdue. Your last contact was " + fmtDate(c.lastContact) + "." + (last ? " Would you like details on any of them?" : "")
     });
   });
   return steps;
@@ -1774,15 +2187,46 @@ function swShowFocusCard(html) {
   return card;
 }
 
+function swClearHints() {
+  document.querySelectorAll(".is-hint").forEach(function (n) { n.classList.remove("is-hint"); });
+}
+function swSetHints(labels) {
+  swClearHints();
+  (labels || []).forEach(function (label) {
+    if (label === "__showall") {
+      var s = document.getElementById("showAllBtn");
+      if (s) s.classList.add("is-hint");
+      return;
+    }
+    document.querySelectorAll(".guided-chips .chip").forEach(function (c) {
+      if (c.textContent.trim() === label) c.classList.add("is-hint");
+    });
+  });
+}
+function swClickChip(label) {
+  if (label === "__showall") {
+    var s = document.getElementById("showAllBtn");
+    if (s) s.click();
+    return;
+  }
+  var found = null;
+  document.querySelectorAll(".guided-chips .chip").forEach(function (c) {
+    if (c.textContent.trim() === label) found = c;
+  });
+  if (found) found.click();
+}
+
 function swSpeakWalk(steps, hooks) {
   hooks = hooks || {};
   swCancelWalk();
   var my = SW_WALK_GEN;
   var v = window.PreventVoice;
+  function finish(status) { if (my === SW_WALK_GEN) swClearHints(); return status; }
   function next(i) {
     if (my !== SW_WALK_GEN) return Promise.resolve("canceled");
-    if (!steps || i >= steps.length) return Promise.resolve("done");
+    if (!steps || i >= steps.length) return Promise.resolve(finish("done"));
     var step = steps[i];
+    swSetHints(step.chips || []);
     if (hooks.buildCard && !swIsShowAll()) {
       swShowFocusCard(hooks.buildCard(step));
     }
@@ -1791,11 +2235,132 @@ function swSpeakWalk(steps, hooks) {
     var last = i === steps.length - 1;
     if (!v) return next(i + 1);
     if (last && hooks.thenListen) {
-      return v.speakThenListen(text, hooks.thenListen);
+      return v.speakThenListen(text, hooks.thenListen).then(finish);
     }
-    return v.speak(text).then(function () { return next(i + 1); });
+    return v.speak(text).then(function (status) {
+      if (status !== "done" || my !== SW_WALK_GEN) return "canceled";
+      return next(i + 1);
+    });
   }
   return next(0);
+}
+
+/* Mic panel: visible listening state, live transcript, tap to talk */
+var SW_MIC_BUSY = false;
+function swMicEls() {
+  return {
+    btn: document.getElementById("micBtn"),
+    label: document.getElementById("micLabel"),
+    heard: document.getElementById("heardLine"),
+    note: document.getElementById("micNote"),
+    panel: document.getElementById("guidedTalk")
+  };
+}
+function swMicLabel(text, cls) {
+  var e = swMicEls();
+  if (!e.btn) return;
+  e.btn.classList.remove("is-listening", "is-starting", "is-busy");
+  if (cls) e.btn.classList.add(cls);
+  if (e.label) e.label.textContent = text;
+}
+function swMicNote(text, isError) {
+  var e = swMicEls();
+  if (!e.note) return;
+  e.note.textContent = text || "";
+  e.note.classList.toggle("is-error", !!(text && isError));
+}
+function swHeard(text, interim) {
+  var e = swMicEls();
+  if (!e.heard) return;
+  if (!text) { e.heard.textContent = ""; e.heard.classList.remove("is-interim"); return; }
+  e.heard.textContent = interim ? ("Hearing: \u201C" + text + "\u201D") : ("You said: \u201C" + text + "\u201D");
+  e.heard.classList.toggle("is-interim", !!interim);
+}
+function swMicIdleLabel() {
+  var v = window.PreventVoice;
+  if (v && !v.canListen()) return "Voice not available";
+  return "Tap to talk";
+}
+function swMicSync(state) {
+  var v = window.PreventVoice;
+  if (state === "listening") return;
+  if (state === "speaking" || state === "thinking") swMicLabel("Speaking. Tap to talk", "is-busy");
+  else swMicLabel(swMicIdleLabel());
+}
+function swMicEvent(ev) {
+  if (!ev) return;
+  var t = ev.type;
+  if (t === "starting") {
+    swMicLabel("Starting microphone\u2026", "is-starting");
+    swMicNote("If your browser asks, choose Allow.", false);
+    swHeard("");
+  } else if (t === "start") {
+    swMicLabel("Listening\u2026 go ahead", "is-listening");
+    swMicNote("", false);
+    swHeard("");
+    var e = swMicEls();
+    if (e.heard) e.heard.textContent = "Listening\u2026";
+  } else if (t === "speech") {
+    var e2 = swMicEls();
+    if (e2.heard && /^Listening/.test(e2.heard.textContent)) e2.heard.textContent = "Hearing you\u2026";
+  } else if (t === "interim") {
+    if (ev.text) swHeard(ev.text, true);
+  } else if (t === "final") {
+    swHeard(ev.text, false);
+    swMicNote("", false);
+    swMicLabel("Thinking\u2026", "is-busy");
+  } else if (t === "nospeech") {
+    swHeard("");
+    swMicLabel(swMicIdleLabel());
+    swMicNote("I didn't hear anything. Tap Tap to talk when you're ready, or type below.", false);
+  } else if (t === "error" || t === "unsupported") {
+    swHeard("");
+    swMicLabel(swMicIdleLabel());
+    swMicNote(ev.message || "Voice input had a problem. You can type below.", true);
+  } else if (t === "end") {
+    var v = window.PreventVoice;
+    if (v && !v.isListening() && !v.isSpeaking()) {
+      var cur = swMicEls();
+      if (cur.btn && !cur.btn.classList.contains("is-busy")) swMicLabel(swMicIdleLabel());
+    }
+  }
+}
+function swMicInit(cfg) {
+  var v = window.PreventVoice;
+  var e = swMicEls();
+  if (!v || !e.btn) return;
+  v.onMic(swMicEvent);
+  if (!v.canListen()) {
+    swMicLabel("Voice not available");
+    swMicNote(v.micMessage("unsupported"), true);
+    e.btn.classList.add("is-unsupported");
+  } else {
+    swMicLabel("Tap to talk");
+    if (v.isSafari && v.isSafari()) {
+      swMicNote("On Safari, tap Tap to talk each time you want to speak.", false);
+    }
+  }
+  e.btn.addEventListener("click", function () { swMicTap(cfg); });
+}
+function swMicTap(cfg) {
+  var v = window.PreventVoice;
+  if (!v) return;
+  swCancelWalk();
+  swClearHints();
+  if (!v.canListen()) {
+    swMicNote(v.micMessage("unsupported"), true);
+    var box = document.getElementById("swAskInput");
+    if (box) box.focus();
+    return;
+  }
+  if (v.isListening()) {
+    if (!v.finishListening()) v.stopListening();
+    return;
+  }
+  cfg.setConversation(true);
+  if (v.isSpeaking()) v.cancel();
+  swMicNote("", false);
+  v.startListening(cfg.onHeard);
 }
 
 function swBindShowAll() {
@@ -2107,79 +2672,196 @@ window.PreventVoice = (function () {
     });
   }
 
+  var micCb = null;
+  var recSeq = 0;
+  var watchTimer = null;
+  var micPrimed = "";
+  var IS_SAFARI = false;
+  try { IS_SAFARI = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent || ""); } catch (err) {}
+
+  function micEmit(ev) {
+    if (!micCb) return;
+    try { micCb(ev); } catch (err) {}
+  }
+  function micMessage(code) {
+    if (code === "not-allowed" || code === "service-not-allowed") {
+      return "The microphone is blocked for this page. Click the lock icon in the address bar, allow the microphone, then tap Tap to talk. Or type below.";
+    }
+    if (code === "no-speech") return "I didn't hear anything. Tap Tap to talk and try again, or type below.";
+    if (code === "audio-capture") return "I can't find a microphone on this device. You can type below.";
+    if (code === "network") return "Voice recognition couldn't connect. Check your internet, or type below.";
+    if (code === "language-not-supported") return "This browser doesn't support voice recognition in English. You can type below.";
+    if (code === "no-start") return "The microphone didn't start. Tap Tap to talk to try again, or type below.";
+    if (code === "unsupported") return "This browser can't listen. Chrome or Edge work best. You can type below, and I'll still talk back.";
+    return "Voice input hit a problem. You can type below.";
+  }
+  function clearWatch() {
+    if (watchTimer) { clearTimeout(watchTimer); watchTimer = null; }
+  }
   function resetMicUi() {
+    clearWatch();
     listening = false;
     recOpen = false;
     emit();
   }
+  function killRec() {
+    recSeq += 1;
+    clearWatch();
+    var r = rec;
+    rec = null;
+    if (r) {
+      try { r.onstart = r.onresult = r.onend = r.onerror = r.onspeechstart = r.onaudiostart = null; } catch (err) {}
+      try { r.abort(); } catch (err2) {}
+    }
+  }
   function stopListening(opts) {
     opts = opts || {};
+    var was = listening || recOpen;
     listening = false;
-    if (rec && recOpen) {
-      try { rec.stop(); } catch (err) {}
-    }
-    if (!opts.silent) resetMicUi();
+    killRec();
+    recOpen = false;
+    if (!opts.silent) { emit(); if (was) micEmit({ type: "end" }); }
   }
-  function startListening(cb) {
-    if (!SR) return false;
-    onTranscript = cb;
-    if (!rec) {
-      rec = new SR();
-      rec.lang = "en-US";
-      rec.interimResults = true;
-      rec.continuous = false;
-      rec.onresult = function (ev) {
-        var finalText = "";
-        var interim = "";
-        for (var i = ev.resultIndex; i < ev.results.length; i++) {
-          var piece = ev.results[i][0] && ev.results[i][0].transcript ? ev.results[i][0].transcript : "";
-          if (ev.results[i].isFinal) finalText += piece;
-          else interim += piece;
-        }
-        lastInterim = (finalText || interim || "").trim();
-        if (finalText && onTranscript) {
-          var said = finalText.trim();
-          lastInterim = "";
-          recOpen = false;
-          listening = false;
-          emit();
-          onTranscript(said);
-        }
-      };
-      rec.onend = function () {
-        recOpen = false;
-        var leftover = lastInterim;
-        lastInterim = "";
-        listening = false;
-        emit();
-        if (leftover && onTranscript) onTranscript(leftover);
-      };
-      rec.onerror = function (ev) {
-        recOpen = false;
-        var err = ev && ev.error;
-        if (err === "aborted" || err === "no-speech") {
-          resetMicUi();
-          return;
-        }
-        resetMicUi();
-      };
+  function finishListening() {
+    if (rec && recOpen) {
+      try { rec.stop(); return true; } catch (err) {}
     }
+    return false;
+  }
+  function primeMic() {
+    if (micPrimed === "granted") return Promise.resolve("granted");
+    if (IS_SAFARI) return Promise.resolve("skipped");
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve("unavailable");
+      return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        try { stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (err) {}
+        micPrimed = "granted";
+        return "granted";
+      }).catch(function (err) {
+        var name = err && err.name;
+        if (name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError") {
+          micEmit({ type: "error", code: "not-allowed", message: micMessage("not-allowed") });
+          return "denied";
+        }
+        if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+          micEmit({ type: "error", code: "audio-capture", message: micMessage("audio-capture") });
+          return "missing";
+        }
+        return "unavailable";
+      });
+    } catch (err) { return Promise.resolve("unavailable"); }
+  }
+  function startListening(cb, opts) {
+    opts = opts || {};
+    if (!SR) {
+      micEmit({ type: "unsupported", code: "unsupported", message: micMessage("unsupported") });
+      return false;
+    }
+    onTranscript = cb;
     cancel();
+    killRec();
+    var r;
+    try { r = new SR(); }
+    catch (err) {
+      micEmit({ type: "error", code: "no-start", message: micMessage("no-start") });
+      return false;
+    }
+    rec = r;
+    var seq = recSeq;
+    var delivered = false;
+    var started = false;
+    var errored = false;
+    var leftover = "";
+    r.lang = "en-US";
+    r.interimResults = true;
+    r.continuous = false;
+    try { r.maxAlternatives = 1; } catch (err2) {}
+    function deliver(text) {
+      if (delivered) return;
+      var said = String(text || "").trim();
+      if (!said) return;
+      delivered = true;
+      listening = false;
+      recOpen = false;
+      clearWatch();
+      emit();
+      micEmit({ type: "final", text: said });
+      if (onTranscript) onTranscript(said);
+    }
+    r.onstart = function () {
+      if (seq !== recSeq) return;
+      started = true;
+      clearWatch();
+      listening = true;
+      recOpen = true;
+      emit();
+      micEmit({ type: "start" });
+    };
+    r.onaudiostart = function () { if (seq === recSeq && !started) { started = true; clearWatch(); } };
+    r.onspeechstart = function () { if (seq === recSeq) micEmit({ type: "speech" }); };
+    r.onresult = function (ev) {
+      if (seq !== recSeq) return;
+      var finalText = "";
+      var interim = "";
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var piece = ev.results[i][0] && ev.results[i][0].transcript ? ev.results[i][0].transcript : "";
+        if (ev.results[i].isFinal) finalText += piece;
+        else interim += piece;
+      }
+      var now = (finalText || interim || "").trim();
+      if (now) leftover = now;
+      if (!finalText) micEmit({ type: "interim", text: interim.trim() });
+      if (finalText && finalText.trim()) deliver(finalText);
+    };
+    r.onerror = function (ev) {
+      if (seq !== recSeq) return;
+      var code = (ev && ev.error) || "error";
+      if (code === "aborted") { resetMicUi(); return; }
+      errored = true;
+      resetMicUi();
+      if (code === "no-speech") micEmit({ type: "nospeech", code: code, message: micMessage(code) });
+      else micEmit({ type: "error", code: code, message: micMessage(code) });
+    };
+    r.onend = function () {
+      if (seq !== recSeq) return;
+      var wasOpen = recOpen || listening;
+      resetMicUi();
+      if (!delivered && leftover) { deliver(leftover); }
+      else if (!delivered && !errored) {
+        micEmit({ type: started ? "nospeech" : "error", code: started ? "no-speech" : "no-start", message: micMessage(started ? "no-speech" : "no-start") });
+      }
+      if (wasOpen) micEmit({ type: "end" });
+    };
     listening = true;
     recOpen = true;
-    lastInterim = "";
     emit();
-    try { rec.start(); return true; }
-    catch (err) { recOpen = false; resetMicUi(); return false; }
+    micEmit({ type: "starting", auto: !!opts.auto });
+    watchTimer = setTimeout(function () {
+      watchTimer = null;
+      if (seq !== recSeq || started) return;
+      killRec();
+      resetMicUi();
+      micEmit({ type: "error", code: "no-start", message: micMessage("no-start") });
+    }, 4500);
+    try { r.start(); return true; }
+    catch (err3) {
+      killRec();
+      resetMicUi();
+      micEmit({ type: "error", code: "no-start", message: micMessage("no-start") });
+      return false;
+    }
   }
 
+  function audioBusy() {
+    return !!(ttsPlaying || thinking);
+  }
   function listenAfterSpeak(onHeard, delayMs) {
     clearListenTimer();
     listenTimer = setTimeout(function () {
       listenTimer = null;
-      if (isSpeaking()) return;
-      if (!SR) return;
-      startListening(onHeard);
+      if (audioBusy()) return;
+      if (!SR) { micEmit({ type: "unsupported", code: "unsupported", message: micMessage("unsupported") }); return; }
+      startListening(onHeard, { auto: true });
     }, typeof delayMs === "number" ? delayMs : 280);
   }
 
@@ -2193,9 +2875,9 @@ window.PreventVoice = (function () {
   function feedHeard(text) {
     var said = String(text || "").trim();
     if (!said || !onTranscript) return false;
-    lastInterim = "";
     stopListening({ silent: true });
     resetMicUi();
+    micEmit({ type: "final", text: said });
     onTranscript(said);
     return true;
   }
@@ -2208,6 +2890,11 @@ window.PreventVoice = (function () {
     cancel: cancel,
     startListening: startListening,
     stopListening: stopListening,
+    finishListening: finishListening,
+    primeMic: primeMic,
+    onMic: function (cb) { micCb = cb; },
+    micMessage: micMessage,
+    isSafari: function () { return IS_SAFARI; },
     feedHeard: feedHeard,
     isSpeaking: isSpeaking,
     isListening: function () { return !!(listening || recOpen); },
@@ -2364,85 +3051,29 @@ window.PreventVoice = (function () {
 
   function addBubble(kind, text) {
     var box = el("div", "bubble " + kind);
-    box.appendChild(el("div", "who-lbl", kind === "you" ? "You" : "Client Follow-Up Agent"));
+    box.appendChild(el("div", "who-lbl", kind === "you" ? "You" : "Client Care Specialist"));
     box.appendChild(el("div", "", text));
     $("thread").appendChild(box);
   }
 
-  function ask(text, opts) {
-    var q = String(text || "").trim();
-    if (!(opts && opts.skipYou)) {
-      if (awaitingOverview) { onHeard(q); return; }
-      if (conversationOn && isStop(q)) { onHeard(q); return; }
-    }
-    var status = $("swAskStatus");
-    var send = $("swAskSend");
-    if (!q) {
-      status.textContent = "Type a short question first.";
-      status.classList.add("is-error");
-      $("swAskInput").focus();
-      return;
-    }
-    addBubble("you", q);
-    if (!swIsShowAll() && isOverdueQuestion(q)) {
-      playOwnerOverdue();
-    } else {
-      var reply = answerOwner(q, data);
-      var speech = speechOwner(q, data);
-      addBubble("who", reply);
-      focusForQuestion(q);
-      speakReply(speech);
-    }
-    $("swAskInput").value = "";
-    status.classList.remove("is-error");
-    status.textContent = "Logged as a demo test.";
-    send.disabled = true;
-    send.textContent = "Sending…";
-    logTalk("Dr. Gina demo view", q).then(function (res) {
-      send.disabled = false;
-      send.textContent = "Send";
-      if (res && res.skipped) {
-        status.textContent = "Answered on this page. The log path was not ready, so this question was not sent to the test log.";
-      } else if (res && res.ok === false) {
-        status.textContent = "Answered on this page. The test log did not go through, but nobody was pinged.";
-        status.classList.add("is-error");
-      } else {
-        status.textContent = "Answered from the sample roster, and logged as a demo test. Nobody was pinged.";
-      }
-    });
-  }
-
-
-
   var conversationOn = false;
-  var awaitingOverview = false;
+  var pendingYes = null;
+  var OWNER_CANON = {
+    overdue: "Who is overdue more than 30 days?",
+    recv: "How much is still owed?",
+    followup: "Who needs follow-up?",
+    asks: "What are clients asking about?"
+  };
 
-  function firstKey() { return "sw-prevent-owner-overview-offered-v1"; }
-  function hasOfferedOverview() {
-    try { return localStorage.getItem(firstKey()) === "1"; } catch (err) { return false; }
-  }
-  function markOverviewOffered() {
-    try { localStorage.setItem(firstKey(), "1"); } catch (err) {}
-  }
   function hasHeard() {
     try { return sessionStorage.getItem("sw-prevent-owner-heard") === "1"; } catch (err) { return false; }
   }
   function markHeard() {
     try { sessionStorage.setItem("sw-prevent-owner-heard", "1"); } catch (err) {}
   }
-  function ownerOffer() {
-    return "Hi Dr. Gina, would you like a quick overview of how I keep your clients and payments on track?";
-  }
-  function ownerOverview() {
-    return "I keep clients informed about their accounts, keep records up to date from your payment exports, "
-      + "and keep you informed with a daily summary of what people raise. "
-      + "I follow up so balances don't go overdue and slip through the cracks, so you don't have to start every follow-up conversation yourself. "
-      + "When you're on a call, you can use it like this. Let's look at where you are. I also see your account shows a balance. How would you like to handle that? "
-      + "Ask me who is overdue, who needs follow-up, or what clients are asking, and I'll answer from this sample roster.";
-  }
   function isYes(s) {
     var t = String(s || "").toLowerCase().trim();
-    return /^(yes|yeah|yep|yup|sure|please|ok|okay|you bet|i would|sounds good|go ahead|do it|yes please|please do)\b/.test(t);
+    return /^(yes|yeah|yep|yup|sure|please|ok|okay|you bet|i would|sounds good|go ahead|do it|yes please|please do|uh huh)\b/.test(t);
   }
   function isNo(s) {
     var t = String(s || "").toLowerCase().trim();
@@ -2467,15 +3098,9 @@ window.PreventVoice = (function () {
     if (state === "speaking") setOrbStatus("Speaking");
     else if (state === "thinking") setOrbStatus("One moment");
     else if (state === "listening") setOrbStatus("Listening. Go ahead.");
-    else if (conversationOn) setOrbStatus("Tap the orb when you want to talk again");
+    else if (conversationOn) setOrbStatus("Tap the orb or Tap to talk");
     else setOrbStatus("Tap the orb to start talking");
-  }
-  function listenFailed() {
-    setOrbStatus("Voice input is not available in this browser. You can use the prompts below, or show everything and type a question.");
-    if (swIsShowAll()) {
-      var box = $("swAskInput");
-      if (box) { $("talk").scrollIntoView({ behavior: "smooth", block: "start" }); box.focus(); }
-    }
+    swMicSync(state);
   }
   function speakReply(text) {
     var v = window.PreventVoice;
@@ -2485,42 +3110,45 @@ window.PreventVoice = (function () {
   }
   function cardHtml(step) {
     var kind = step.card || "";
+    var q = step.q ? '<p class="focus-q">You asked: \u201C' + swEsc(step.q) + '\u201D</p>' : "";
     if (kind === "welcome") {
-      return '<p class="kicker">Client Follow-Up Agent</p><h3>Hi Dr. Gina</h3><p>Would you like a quick overview of how I keep your clients and payments on track?</p><div class="focus-actions"><button type="button" class="btn" data-focus-act="yes">Yes, please</button><button type="button" class="btn secondary" data-focus-act="no">Not now</button></div>';
+      return '<p class="kicker">Client Care Specialist</p><h3>Hi Dr. Gina, welcome!</h3><p>I\'m here to help you keep track of every payment and make sure things keep moving. I can reach out to your clients, keep them informed, and help them pay.</p>';
+    }
+    if (kind === "hint") {
+      return '<p class="kicker">Tap this</p>' + '<span class="focus-pill">' + swEsc(step.label) + '</span><p>' + swEsc(step.blurb) + '</p><p class="lead">' + swEsc(step.teaser || "") + '</p><div class="focus-actions"><button type="button" class="btn secondary" data-chip="' + swEsc(step.chips && step.chips[0] || "") + '">Try it</button></div>';
     }
     if (kind === "how") {
-      return '<p class="kicker">How I help</p><h3>Clients, records, and a daily summary</h3><p>' + swEsc(step.display) + '</p>';
+      return '<p class="kicker">How I help</p><h3>Records that stay current</h3><p>' + swEsc(step.display) + '</p>';
     }
     if (kind === "follow") {
       return '<p class="kicker">Follow-up</p><h3>So nothing slips through</h3><p>' + swEsc(step.display) + '</p>';
     }
     if (kind === "call") {
-      return '<p class="kicker">On a call</p><h3>A simple way to start</h3><p>' + swEsc(step.display) + '</p>';
+      return '<p class="kicker">Every day</p><h3>A short summary for you</h3><p>' + swEsc(step.display) + '</p>';
     }
     if (kind === "overdue-total") {
-      return '<p class="kicker">Overdue</p><div class="focus-amount">' + swEsc(usd(step.sum || 0)) + '</div><p>' + swEsc(step.display) + '</p>';
+      return q + '<p class="kicker">Overdue</p><div class="focus-amount">' + swEsc(usd(step.sum || 0)) + '</div><p>' + swEsc(step.display) + '</p>';
     }
     if (kind === "overdue-one") {
       var c = step.client;
-      return '<p class="kicker">Overdue client</p><h3>' + swEsc(c.name) + '</h3><div class="focus-amount">' + swEsc(usd(c.balance)) + '</div><div class="focus-rows"><div class="focus-row"><span>Days overdue</span><span>' + swEsc(String(c.daysOverdue)) + '</span></div><div class="focus-row"><span>Last contact</span><span>' + swEsc(fmtDate(c.lastContact)) + '</span></div></div>';
+      return q + '<p class="kicker">' + (c.daysOverdue > 30 ? 'Overdue client' : 'Client') + '</p><h3>' + swEsc(c.name) + '</h3><div class="focus-amount">' + swEsc(usd(c.balance)) + '</div><div class="focus-rows"><div class="focus-row"><span>Days overdue</span><span>' + swEsc(String(c.daysOverdue)) + '</span></div><div class="focus-row"><span>Last contact</span><span>' + swEsc(fmtDate(c.lastContact)) + '</span></div></div>';
     }
     if (kind === "totals") {
       var t = step.totals;
-      return '<p class="kicker">Receivables</p><div class="focus-amount">' + swEsc(usd(t.owed)) + '</div><p>still owed across ' + swEsc(String(t.count)) + ' sample clients.</p><div class="focus-rows"><div class="focus-row"><span>Billed</span><span>' + swEsc(usd(t.billed)) + '</span></div><div class="focus-row"><span>Collected</span><span>' + swEsc(usd(t.paid)) + '</span></div><div class="focus-row"><span>Need follow-up</span><span>' + swEsc(String(t.follow)) + '</span></div></div>';
+      return q + '<p class="kicker">Receivables</p><div class="focus-amount">' + swEsc(usd(t.owed)) + '</div><p>still owed across ' + swEsc(String(t.count)) + ' sample clients.</p><div class="focus-rows"><div class="focus-row"><span>Billed</span><span>' + swEsc(usd(t.billed)) + '</span></div><div class="focus-row"><span>Collected</span><span>' + swEsc(usd(t.paid)) + '</span></div><div class="focus-row"><span>Need follow-up</span><span>' + swEsc(String(t.follow)) + '</span></div></div>';
     }
     if (kind === "asks") {
-      return '<p class="kicker">What clients are asking</p><h3>A daily summary</h3><p>' + swEsc(step.display) + '</p>';
+      return q + '<p class="kicker">What clients are asking</p><h3>A daily summary</h3><p>' + swEsc(step.display) + '</p>';
     }
-    return '<p>' + swEsc(step.display || "") + '</p>';
+    if (kind === "fallback") {
+      return q + '<p class="kicker">I didn\'t catch that</p><h3>Try one of these</h3><p>You can ask about balances, overdue clients, payments or contact preferences.</p><div class="focus-menu">' + ["Who's overdue?", "Receivables", "How it works"].map(function (l) { return '<button type="button" data-chip="' + swEsc(l) + '"><strong>' + swEsc(l) + '</strong></button>'; }).join("") + '</div>';
+    }
+    return q + '<p>' + swEsc(step.display || "") + '</p>';
   }
   function bindFocusActions(card) {
     if (!card) return;
-    card.querySelectorAll("[data-focus-act]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var act = b.getAttribute("data-focus-act");
-        if (act === "yes") onHeard("yes");
-        else if (act === "no") onHeard("no");
-      });
+    card.querySelectorAll("[data-chip]").forEach(function (b) {
+      b.addEventListener("click", function () { swClickChip(b.getAttribute("data-chip")); });
     });
   }
   function showStepCard(step) {
@@ -2528,82 +3156,99 @@ window.PreventVoice = (function () {
     bindFocusActions(card);
     return card;
   }
-  function afterCard() {
-    var stage = $("focusStage");
-    if (stage) bindFocusActions(stage.querySelector(".focus-card"));
-  }
-  function playOwnerOverview() {
-    return swSpeakWalk(ownerOverviewSteps(data), {
-      buildCard: function (step) { var html = cardHtml(step); setTimeout(afterCard, 0); return html; },
+  function playSteps(steps) {
+    return swSpeakWalk(steps, {
+      buildCard: function (step) {
+        var html = cardHtml(step);
+        setTimeout(function () {
+          var stage = $("focusStage");
+          if (stage) bindFocusActions(stage.querySelector(".focus-card"));
+        }, 0);
+        return html;
+      },
       addBubble: addBubble,
       thenListen: conversationOn ? onHeard : null
     });
   }
-  function playOwnerOverdue() {
-    return swSpeakWalk(ownerOverdueSteps(data), {
-      buildCard: function (step) { var html = cardHtml(step); setTimeout(afterCard, 0); return html; },
-      addBubble: addBubble,
-      thenListen: conversationOn ? onHeard : null
+  function playOwnerGreeting() { pendingYes = null; return playSteps(ownerGreetingSteps(data)); }
+  function playOwnerOverview() { pendingYes = "overdue"; return playSteps(ownerOverviewSteps(data)); }
+  function playOwnerOverdue() { pendingYes = null; return playSteps(ownerOverdueSteps(data)); }
+
+  function handleRoute(q) {
+    var r = routeOwner(q, data);
+    swCancelWalk();
+    pendingYes = null;
+    addBubble("you", q);
+    if (r.action === "overdue") {
+      if (swIsShowAll()) { swSetShowAll(false); }
+      playOwnerOverdue();
+      return r;
+    }
+    if (r.action === "how") {
+      if (swIsShowAll()) { swSetShowAll(false); }
+      playOwnerOverview();
+      return r;
+    }
+    if (r.action === "showall") swSetShowAll(true);
+    if (r.action === "guide") swSetShowAll(false);
+    addBubble("who", r.display);
+    if (r.card && !swIsShowAll()) { r.card.q = q; showStepCard(r.card); }
+    if (r.kind === "followup" || r.kind === "recv") pendingYes = "overdue";
+    else if (r.kind === "asks") pendingYes = "recv";
+    speakReply(r.speech);
+    return r;
+  }
+
+  function ask(text, opts) {
+    var q = String(text || "").trim();
+    var status = $("swAskStatus");
+    var send = $("swAskSend");
+    if (!q) {
+      status.textContent = "Type a short question first.";
+      status.classList.add("is-error");
+      $("swAskInput").focus();
+      return;
+    }
+    if (conversationOn && isStop(q)) { onHeard(q); return; }
+    swHeard(q, false);
+    var routed = q;
+    if (pendingYes && isYes(q)) routed = OWNER_CANON[pendingYes] || q;
+    else if (pendingYes && isNo(q)) {
+      pendingYes = null;
+      swCancelWalk();
+      addBubble("you", q);
+      addBubble("who", "Okay. Anything else I can help with?");
+      speakReply("Okay, no problem. Anything else I can help with?");
+      $("swAskInput").value = "";
+      return;
+    }
+    handleRoute(routed);
+    $("swAskInput").value = "";
+    status.classList.remove("is-error");
+    status.textContent = "Logged as a demo test.";
+    send.disabled = true;
+    send.textContent = "Sending\u2026";
+    logTalk("Dr. Gina demo view", q).then(function (res) {
+      send.disabled = false;
+      send.textContent = "Ask";
+      if (res && res.skipped) {
+        status.textContent = "Answered on this page. The log path was not ready, so this question was not sent to the test log.";
+      } else if (res && res.ok === false) {
+        status.textContent = "Answered on this page. The test log did not go through, but nobody was pinged.";
+        status.classList.add("is-error");
+      } else {
+        status.textContent = "Answered from the sample roster, and logged as a demo test. Nobody was pinged.";
+      }
     });
   }
-  function isOverdueQuestion(q) {
-    var s = norm(q);
-    var mentioned = findClientByMention(q, data.clients || []);
-    return /\b(overdue (more than|over|past) 30|more than 30 days|over 30 days|30\+\s*days|who is overdue|who's overdue|whos overdue)\b/.test(s) || (/\boverdue\b/.test(s) && !mentioned);
-  }
-  function focusForQuestion(q) {
-    var s = norm(q);
-    if (isOverdueQuestion(q)) return;
-    if (/\b(total|receivable|still owed|collected|how much|billed|outstanding)\b/.test(s)) {
-      showStepCard({ card: "totals", totals: totals(data.clients || []), display: answerOwner(q, data) });
-      return;
-    }
-    if (/\b(asking|asked about|what (are )?clients (are )?ask|questions? (raised|asked)|daily summary)\b/.test(s)) {
-      showStepCard({ card: "asks", display: summarizeAsks(data) });
-      return;
-    }
-    if (/\b(need(s)? follow[- ]?up|who needs|reminder due|follow[- ]?up list)\b/.test(s)) {
-      showStepCard({ display: answerOwner(q, data) });
-      return;
-    }
-    var mentioned = findClientByMention(q, data.clients || []);
-    if (mentioned) {
-      showStepCard({ card: "overdue-one", client: mentioned, display: answerOwner(q, data) });
-      return;
-    }
-    if (!swIsShowAll()) showStepCard({ display: answerOwner(q, data) });
-  }
+
   function onHeard(said) {
     var q = String(said || "").trim();
-    if (!q) {
-      if (conversationOn && window.PreventVoice && window.PreventVoice.canListen()) {
-        window.PreventVoice.startListening(onHeard);
-      }
-      return;
-    }
-    if (awaitingOverview) {
-      awaitingOverview = false;
-      addBubble("you", q);
-      if (isYes(q)) {
-        markHeard();
-        logTalk("Dr. Gina demo view", q);
-        playOwnerOverview();
-        return;
-      }
-      if (isNo(q)) {
-        var no = "Okay. Ask me who is overdue, who needs follow-up, or what clients are asking.";
-        addBubble("who", no);
-        markHeard();
-        logTalk("Dr. Gina demo view", q);
-        speakReply(no);
-        return;
-      }
-      ask(q, { skipYou: true });
-      return;
-    }
+    if (!q) return;
     if (isStop(q)) {
+      swCancelWalk();
       addBubble("you", q);
-      var bye = "Okay. Tap the orb when you want to talk again.";
+      var bye = "Okay. Tap Tap to talk whenever you need me.";
       addBubble("who", bye);
       conversationOn = false;
       if (window.PreventVoice) window.PreventVoice.speak(bye);
@@ -2611,42 +3256,28 @@ window.PreventVoice = (function () {
     }
     ask(q);
   }
+  function startMic() {
+    var v = window.PreventVoice;
+    if (!v) return;
+    conversationOn = true;
+    v.startListening(onHeard);
+  }
   function startVoiceSession() {
     var v = window.PreventVoice;
     conversationOn = true;
     if (!v) return;
-    if (!hasOfferedOverview()) {
-      var offer = ownerOfferSpeech();
-      awaitingOverview = true;
-      markOverviewOffered();
-      markHeard();
-      addBubble("who", ownerOffer());
-      showStepCard({ card: "welcome" });
-      speakReply(offer);
-      return;
-    }
-    if (!hasHeard()) {
-      var hi = "Hi Dr. Gina. I'm here if you have a question about the sample roster.";
-      markHeard();
-      addBubble("who", hi);
-      speakReply(hi);
-      return;
-    }
-    if (v.canListen()) {
-      var ok = v.startListening(onHeard);
-      if (!ok) listenFailed();
-    } else {
-      listenFailed();
-    }
-  }
-  function handleOrbTap() {
-    var v = window.PreventVoice;
-    if (!v) return;
     swCancelWalk();
-    if (v.isSpeaking()) { conversationOn = false; v.cancel(); return; }
-    if (v.isListening()) { conversationOn = false; v.stopListening(); return; }
-    startVoiceSession();
+    if (v.isListening()) { if (!v.finishListening()) v.stopListening(); return; }
+    if (v.isSpeaking()) { v.cancel(); startMic(); return; }
+    if (!hasHeard()) {
+      markHeard();
+      v.primeMic();
+      playOwnerGreeting();
+      return;
+    }
+    startMic();
   }
+  function handleOrbTap() { startVoiceSession(); }
 
   function syncFloat() {
     var flt = $("swOrbFloat");
@@ -2699,15 +3330,13 @@ window.PreventVoice = (function () {
         b.type = "button";
         b.addEventListener("click", function () {
           conversationOn = true;
+          markHeard();
+          swCancelWalk();
+          var v = window.PreventVoice;
+          if (v) v.primeMic();
           if (item.act === "overdue") { ask("Who is overdue more than 30 days?"); return; }
           if (item.act === "recv") { ask("How much is still owed?"); return; }
-          if (item.act === "how") {
-            awaitingOverview = false;
-            markOverviewOffered();
-            markHeard();
-            addBubble("you", "How it works");
-            playOwnerOverview();
-          }
+          if (item.act === "how") { addBubble("you", "How it works"); playOwnerOverview(); }
         });
         guide.appendChild(b);
       });
@@ -2719,6 +3348,7 @@ window.PreventVoice = (function () {
         ask($("swAskInput").value);
       }
     });
+    swMicInit({ onHeard: onHeard, setConversation: function (on) { conversationOn = on; } });
     bindOrb();
   }
 
