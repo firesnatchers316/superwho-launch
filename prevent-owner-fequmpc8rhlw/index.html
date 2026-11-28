@@ -334,8 +334,8 @@ footer {
   min-height: 1.2em;
 }
 .sw-orb-btn {
-  width: 96px;
-  height: 96px;
+  width: 112px;
+  height: 112px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -351,24 +351,61 @@ footer {
   margin: 0 auto;
 }
 .sw-orb-btn * { pointer-events: none; }
-.sw-orb { position: relative; display: block; width: 96px; height: 96px; }
+.sw-orb {
+  position: relative;
+  display: block;
+  width: 112px;
+  height: 112px;
+  --orbit-r: 50px;
+  --orbit-r2: 40px;
+  perspective: 180px;
+}
 .sw-ring {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 96px;
-  height: 96px;
-  margin: -48px 0 0 -48px;
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
   overflow: visible;
+  transform-origin: 50% 50%;
 }
-.sw-ring-a { animation: sw-spin 16s linear infinite; }
-.sw-ring-b { animation: sw-spin-rev 18s linear infinite; }
+.sw-ring-a { animation: sw-spin 14s linear infinite; }
+.sw-ring-b { animation: sw-spin-rev 11s linear infinite; }
+.sw-ring-c { animation: sw-spin-tilt 18s linear infinite; }
+.sw-orbit {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+.sw-orbit-slow { animation: sw-spin 8s linear infinite; }
+.sw-orbit-fast { animation: sw-spin-rev 5.5s linear infinite; }
+.sw-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FFFDF2, #FFE27A 45%, #E09010 100%);
+  box-shadow: 0 0 8px rgba(240, 192, 64, 0.9);
+  transform: rotate(var(--ang)) translateY(calc(-1 * var(--orbit-r)));
+}
+.sw-dot-sm {
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  opacity: 0.85;
+  transform: rotate(var(--ang)) translateY(calc(-1 * var(--orbit-r2)));
+}
 .sw-orb-core {
   position: absolute;
-  left: 14px;
-  top: 14px;
+  left: 50%;
+  top: 50%;
   width: 68px;
   height: 68px;
+  margin: -34px 0 0 -34px;
   border-radius: 50%;
   background: radial-gradient(circle at 34% 28%, #FFF6C2 0%, #F0C040 44%, #E09010 78%, #8A4E00 100%);
   box-shadow: 0 0 0 1px rgba(240,192,64,.45), 0 8px 22px rgba(0,0,0,.45), 0 0 16px rgba(240,192,64,.42);
@@ -395,12 +432,37 @@ footer {
 .sw-orb-btn.is-listening .sw-orb-core {
   animation: sw-listen-glow 1.6s ease-in-out infinite;
 }
+.sw-orb-btn.is-speaking .sw-ring-a,
+.sw-orb-btn.is-thinking .sw-ring-a,
+.sw-orb-btn.is-listening .sw-ring-a { animation-duration: 5s; }
+.sw-orb-btn.is-speaking .sw-ring-b,
+.sw-orb-btn.is-thinking .sw-ring-b,
+.sw-orb-btn.is-listening .sw-ring-b { animation-duration: 4s; }
+.sw-orb-btn.is-speaking .sw-ring-c,
+.sw-orb-btn.is-thinking .sw-ring-c,
+.sw-orb-btn.is-listening .sw-ring-c { animation-duration: 6s; }
+.sw-orb-btn.is-speaking .sw-orbit-slow,
+.sw-orb-btn.is-thinking .sw-orbit-slow,
+.sw-orb-btn.is-listening .sw-orbit-slow { animation-duration: 3.2s; }
+.sw-orb-btn.is-speaking .sw-orbit-fast,
+.sw-orb-btn.is-thinking .sw-orbit-fast,
+.sw-orb-btn.is-listening .sw-orbit-fast { animation-duration: 2.4s; }
+.sw-orb-btn.is-speaking .sw-dot,
+.sw-orb-btn.is-thinking .sw-dot,
+.sw-orb-btn.is-listening .sw-dot {
+  box-shadow: 0 0 12px rgba(255, 226, 122, 1);
+  filter: brightness(1.25);
+}
 .sw-brain { transform-origin: center center; animation: sw-brain-idle 8s ease-in-out infinite; }
 .sw-orb-btn.is-speaking .sw-brain,
 .sw-orb-btn.is-thinking .sw-brain,
 .sw-orb-btn.is-listening .sw-brain { animation: sw-brain-active 3.2s ease-in-out infinite; }
 @keyframes sw-spin { to { transform: rotate(360deg); } }
 @keyframes sw-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes sw-spin-tilt {
+  0% { transform: rotateX(62deg) rotateZ(0deg); }
+  100% { transform: rotateX(62deg) rotateZ(360deg); }
+}
 @keyframes sw-brain-idle {
   0%, 100% { transform: translateY(1px) scale(1); filter: brightness(1); }
   50% { transform: translateY(-1.5px) scale(1.03); filter: brightness(1.12); }
@@ -421,8 +483,13 @@ footer {
   0%, 100% { box-shadow: 0 0 0 2px rgba(34,211,238,.45), 0 8px 22px rgba(0,0,0,.45), 0 0 18px rgba(34,211,238,.4); }
   50% { box-shadow: 0 0 0 3px rgba(34,211,238,.8), 0 8px 22px rgba(0,0,0,.45), 0 0 30px rgba(34,211,238,.7); }
 }
+@media (max-width: 480px) {
+  .sw-orbit-fast .sw-dot-sm:nth-child(n+3) { display: none; }
+  .sw-dot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; box-shadow: 0 0 5px rgba(240, 192, 64, 0.75); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .sw-ring-a, .sw-ring-b, .sw-orb-core, .sw-brain { animation: none !important; filter: none; transform: none; }
+  .sw-ring-a, .sw-ring-b, .sw-ring-c, .sw-orbit, .sw-orb-core, .sw-brain { animation: none !important; filter: none; transform: none; }
+  .sw-ring-c { transform: rotateX(62deg); }
 }
 
 .sw-orb-float {
@@ -430,15 +497,16 @@ footer {
   right: 10px;
   bottom: calc(12px + var(--safe-b));
   z-index: 45;
-  width: 80px;
-  height: 80px;
+  width: 88px;
+  height: 88px;
 }
 .sw-orb-float .sw-orb-btn,
 .sw-orb-float .sw-orb,
-.sw-orb-float .sw-ring { width: 80px; height: 80px; }
-.sw-orb-float .sw-ring { margin: -40px 0 0 -40px; }
-.sw-orb-float .sw-orb-core { left: 10px; top: 10px; width: 60px; height: 60px; }
-.sw-orb-float .sw-brain { width: 32px; height: 32px; }
+.sw-orb-float .sw-ring { width: 88px; height: 88px; }
+.sw-orb-float .sw-orb { --orbit-r: 39px; --orbit-r2: 31px; }
+.sw-orb-float .sw-ring { margin: -44px 0 0 -44px; }
+.sw-orb-float .sw-orb-core { width: 54px; height: 54px; margin: -27px 0 0 -27px; }
+.sw-orb-float .sw-brain { width: 28px; height: 28px; }
 
 .pay-modal {
   position: fixed;
@@ -472,7 +540,7 @@ footer {
   <p class="note">This page loads its information from a data file (data.json). A SuperWho agent can refresh that file on a schedule so the numbers stay current. In a live version, the agent would also fold in contact preferences and questions from each client's page. Nothing here is a real patient record.</p>
 
   <section class="card orb-card" id="orbCard">
-    <button type="button" class="sw-orb-btn" id="swOrbBtn" aria-label="Tap to hear the Client Follow-Up Agent, or ask a question by voice">
+    <button type="button" class="sw-orb-btn" id="swOrbBtn" aria-label="Tap to talk with the Client Follow-Up Agent">
   <span class="sw-orb" aria-hidden="true">
     <svg class="sw-ring sw-ring-a" viewBox="0 0 80 80" width="80" height="80">
       <defs>
@@ -495,6 +563,30 @@ footer {
       </defs>
       <ellipse cx="40" cy="40" rx="31" ry="17" transform="rotate(32 40 40)" fill="none" stroke="url(#follow-ring-b)" stroke-width="1.15" stroke-dasharray="2.5 5.5"/>
     </svg>
+    <svg class="sw-ring sw-ring-c" viewBox="0 0 80 80" width="80" height="80">
+      <defs>
+        <linearGradient id="follow-ring-c" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#FFF4B8" stop-opacity="0.1"/>
+          <stop offset="45%" stop-color="#FFE27A" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#E09010" stop-opacity="0.25"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="40" cy="40" rx="36" ry="11" transform="rotate(78 40 40)" fill="none" stroke="url(#follow-ring-c)" stroke-width="1.05"/>
+    </svg>
+    <span class="sw-orbit sw-orbit-slow">
+      <span class="sw-dot" style="--ang:0deg"></span>
+      <span class="sw-dot" style="--ang:60deg"></span>
+      <span class="sw-dot" style="--ang:120deg"></span>
+      <span class="sw-dot" style="--ang:180deg"></span>
+      <span class="sw-dot" style="--ang:240deg"></span>
+      <span class="sw-dot" style="--ang:300deg"></span>
+    </span>
+    <span class="sw-orbit sw-orbit-fast">
+      <span class="sw-dot sw-dot-sm" style="--ang:30deg"></span>
+      <span class="sw-dot sw-dot-sm" style="--ang:120deg"></span>
+      <span class="sw-dot sw-dot-sm" style="--ang:210deg"></span>
+      <span class="sw-dot sw-dot-sm" style="--ang:300deg"></span>
+    </span>
     <span class="sw-orb-core">
       <svg class="sw-brain" viewBox="0 0 64 64" width="36" height="36">
         <defs>
@@ -528,8 +620,8 @@ footer {
   </span>
 </button>
     <h2 class="orb-name">Client Follow-Up Agent</h2>
-    <p class="orb-hint">Dr. Gina's executive agent. Tap the orb to hear what this is and how you can use it on a call, or to ask a question by voice. You can also type below.</p>
-    <p class="orb-status" id="orbStatus" aria-live="polite">Tap to hear the introduction</p>
+    <p class="orb-hint">Dr. Gina's executive agent. Tap the orb to start a voice conversation. After I greet you, I keep listening so we can talk back and forth. You can also type below.</p>
+    <p class="orb-status" id="orbStatus" aria-live="polite">Tap the orb to start talking</p>
   </section>
 
   <section class="card">
@@ -619,6 +711,30 @@ footer {
       </defs>
       <ellipse cx="40" cy="40" rx="31" ry="17" transform="rotate(32 40 40)" fill="none" stroke="url(#followfloat-ring-b)" stroke-width="1.15" stroke-dasharray="2.5 5.5"/>
     </svg>
+    <svg class="sw-ring sw-ring-c" viewBox="0 0 80 80" width="80" height="80">
+      <defs>
+        <linearGradient id="followfloat-ring-c" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#FFF4B8" stop-opacity="0.1"/>
+          <stop offset="45%" stop-color="#FFE27A" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#E09010" stop-opacity="0.25"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="40" cy="40" rx="36" ry="11" transform="rotate(78 40 40)" fill="none" stroke="url(#followfloat-ring-c)" stroke-width="1.05"/>
+    </svg>
+    <span class="sw-orbit sw-orbit-slow">
+      <span class="sw-dot" style="--ang:0deg"></span>
+      <span class="sw-dot" style="--ang:60deg"></span>
+      <span class="sw-dot" style="--ang:120deg"></span>
+      <span class="sw-dot" style="--ang:180deg"></span>
+      <span class="sw-dot" style="--ang:240deg"></span>
+      <span class="sw-dot" style="--ang:300deg"></span>
+    </span>
+    <span class="sw-orbit sw-orbit-fast">
+      <span class="sw-dot sw-dot-sm" style="--ang:30deg"></span>
+      <span class="sw-dot sw-dot-sm" style="--ang:120deg"></span>
+      <span class="sw-dot sw-dot-sm" style="--ang:210deg"></span>
+      <span class="sw-dot sw-dot-sm" style="--ang:300deg"></span>
+    </span>
     <span class="sw-orb-core">
       <svg class="sw-brain" viewBox="0 0 64 64" width="36" height="36">
         <defs>
@@ -960,12 +1076,15 @@ window.PreventVoice = (function () {
   var ttsAudio = null;
   var ttsUrl = null;
   var ttsPlaying = false;
+  var thinking = false;
   var rec = null;
   var listening = false;
   var recOpen = false;
   var onTranscript = null;
   var stateCb = null;
   var lastInterim = "";
+  var afterSpeak = null;
+  var listenTimer = null;
 
   function canSpeak() {
     try { return !!(window.speechSynthesis && window.SpeechSynthesisUtterance); } catch (err) { return false; }
@@ -980,6 +1099,7 @@ window.PreventVoice = (function () {
   }
   function currentState() {
     if (listening || recOpen) return "listening";
+    if (thinking && !isSpeaking()) return "thinking";
     if (isSpeaking()) return "speaking";
     return "idle";
   }
@@ -987,6 +1107,15 @@ window.PreventVoice = (function () {
     if (stateCb) {
       try { stateCb(currentState()); } catch (err) {}
     }
+  }
+
+  function settleSpeak(gen, status) {
+    thinking = false;
+    emit();
+    if (!afterSpeak || afterSpeak.gen !== gen) return;
+    var resolve = afterSpeak.resolve;
+    afterSpeak = null;
+    try { resolve(status); } catch (err) {}
   }
 
   function stopTtsAudio() {
@@ -1005,12 +1134,19 @@ window.PreventVoice = (function () {
     if (ttsUrl) { try { URL.revokeObjectURL(ttsUrl); } catch (err) {} ttsUrl = null; }
   }
 
+  function clearListenTimer() {
+    if (listenTimer) { clearTimeout(listenTimer); listenTimer = null; }
+  }
+
   function cancel() {
+    var old = speakGen;
     speakGen += 1;
     speakQueue = [];
+    thinking = false;
+    clearListenTimer();
     stopTtsAudio();
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
-    emit();
+    settleSpeak(old, "cancelled");
   }
 
   function stripForSpeech(text) {
@@ -1028,34 +1164,27 @@ window.PreventVoice = (function () {
   }
 
   function splitSentences(text) {
-    var parts = [], buf = "";
-    for (var i = 0; i < text.length; i++) {
-      buf += text[i];
-      var end = /[.!?]/.test(text[i]) && (i === text.length - 1 || /\s/.test(text[i + 1]));
-      if (end || text[i] === "\n") {
-        var t = buf.replace(/\s+/g, " ").trim();
-        if (t) parts.push(t);
-        buf = "";
-      }
-    }
-    var t = buf.replace(/\s+/g, " ").trim();
-    if (t) parts.push(t);
-    return parts.length ? parts : [text];
+    var parts = String(text || "").match(/[^.!?]+[.!?]+|[^.!?]+$/g);
+    if (!parts) return [String(text || "").trim()].filter(Boolean);
+    return parts.map(function (p) { return p.replace(/\s+/g, " ").trim(); }).filter(Boolean);
   }
 
   function chunkText(cleaned, max) {
     var sentences = splitSentences(cleaned);
-    var chunks = [], buf = "";
+    var chunks = [];
+    var buf = "";
     sentences.forEach(function (s) {
-      var next = buf ? buf + " " + s : s;
-      if (next.length <= max) buf = next;
-      else {
-        if (buf) chunks.push(buf);
-        if (s.length <= max) buf = s;
-        else {
-          for (var i = 0; i < s.length; i += max) chunks.push(s.slice(i, i + max));
-          buf = "";
-        }
+      if (s.length > max) {
+        if (buf) { chunks.push(buf); buf = ""; }
+        var i = 0;
+        while (i < s.length) { chunks.push(s.slice(i, i + max)); i += max; }
+        return;
+      }
+      if (buf && (buf.length + 1 + s.length) > max) {
+        chunks.push(buf);
+        buf = s;
+      } else {
+        buf = buf ? (buf + " " + s) : s;
       }
     });
     if (buf) chunks.push(buf);
@@ -1063,55 +1192,33 @@ window.PreventVoice = (function () {
   }
 
   function scoreVoice(v) {
-    var name = ((v && v.name) || "") + " " + ((v && v.voiceURI) || "");
-    var lang = ((v && v.lang) || "").toLowerCase();
-    var isEn = /^en([-_]|$)/.test(lang) || /english/i.test(name);
-    if (!isEn) return -1;
+    var name = ((v && v.name) || "") + " " + ((v && v.lang) || "");
+    var n = name.toLowerCase();
     var s = 0;
-    if (/natural/i.test(name)) s += 100;
-    if (/neural/i.test(name)) s += 90;
-    if (/\benhanced\b/i.test(name)) s += 80;
-    if (/premium/i.test(name)) s += 80;
-    if (/\bsiri\b/i.test(name)) s += 85;
-    if (/google us english/i.test(name)) s += 70;
-    if (/samantha/i.test(name) && /enhanced/i.test(name)) s += 75;
-    if (/online\s*\(natural\)/i.test(name)) s += 100;
-    if (v.localService && /^en-us/i.test(lang)) s += 15;
-    if (/^en-us/i.test(lang)) s += 10;
-    if (/compact|eloquence|espeak|robot/i.test(name)) s -= 50;
+    if (/en[-_]?us/.test(n)) s += 8;
+    else if (/\ben\b/.test(n)) s += 4;
+    if (/natural|neural|enhanced|premium|siri|google us english|samantha|microsoft online/.test(n)) s += 10;
+    if (v && v.localService && /en[-_]?us/.test(n)) s += 3;
     return s;
   }
   function pickVoice(voices) {
-    var list = voices || [];
-    var ranked = [];
-    for (var i = 0; i < list.length; i++) {
-      var sc = scoreVoice(list[i]);
-      if (sc >= 0) ranked.push({ v: list[i], s: sc });
-    }
+    var ranked = (voices || []).map(function (v) { return { v: v, s: scoreVoice(v) }; });
     ranked.sort(function (a, b) { return b.s - a.s; });
-    if (ranked.length && ranked[0].s >= 70) return ranked[0].v;
-    for (i = 0; i < ranked.length; i++) {
-      if (ranked[i].v.localService && /^en-us/i.test(ranked[i].v.lang || "")) return ranked[i].v;
-    }
-    for (i = 0; i < ranked.length; i++) {
-      if (/^en-us/i.test(ranked[i].v.lang || "")) return ranked[i].v;
-    }
     return ranked.length ? ranked[0].v : null;
   }
   function whenVoicesReady(cb) {
-    var called = false;
+    var done = false;
     function finish(force) {
-      var vs = [];
-      try { vs = speechSynthesis.getVoices() || []; } catch (err) {}
-      if (!vs.length && !force) return false;
-      if (called) return true;
-      called = true;
-      cb(vs);
-      return true;
+      if (done) return;
+      var voices = [];
+      try { voices = speechSynthesis.getVoices() || []; } catch (err) {}
+      if (!voices.length && !force) return;
+      done = true;
+      cb(voices);
     }
-    try { speechSynthesis.getVoices(); } catch (err) {}
-    if (finish(false)) return;
     try {
+      var now = speechSynthesis.getVoices() || [];
+      if (now.length) { finish(true); return; }
       if (speechSynthesis.addEventListener) {
         speechSynthesis.addEventListener("voiceschanged", function () { finish(false); });
       } else {
@@ -1121,11 +1228,9 @@ window.PreventVoice = (function () {
     var n = 0;
     var timer = setInterval(function () {
       n += 1;
-      if (finish(false) || n >= 20) {
-        clearInterval(timer);
-        if (!called) finish(true);
-      }
-    }, 100);
+      if (n > 12) { clearInterval(timer); finish(true); }
+      else finish(false);
+    }, 150);
   }
 
   function speakDeviceChunks(chunks, gen) {
@@ -1140,8 +1245,8 @@ window.PreventVoice = (function () {
     });
   }
   function speakDeviceNext(gen) {
-    if (gen !== speakGen) { emit(); return; }
-    if (!speakQueue.length) { emit(); return; }
+    if (gen !== speakGen) { settleSpeak(gen, "cancelled"); return; }
+    if (!speakQueue.length) { settleSpeak(gen, "done"); return; }
     var sentence = speakQueue.shift();
     try {
       var u = new SpeechSynthesisUtterance(sentence);
@@ -1149,7 +1254,7 @@ window.PreventVoice = (function () {
       u.lang = (pickedVoice && pickedVoice.lang) || "en-US";
       u.rate = 0.96;
       u.pitch = 1.0;
-      u.onstart = emit;
+      u.onstart = function () { thinking = false; emit(); };
       u.onend = function () { speakDeviceNext(gen); };
       u.onerror = function () { speakDeviceNext(gen); };
       speechSynthesis.speak(u);
@@ -1158,8 +1263,8 @@ window.PreventVoice = (function () {
   }
 
   function playElevenChunk(chunks, index, gen) {
-    if (gen !== speakGen) { emit(); return; }
-    if (index >= chunks.length) { emit(); return; }
+    if (gen !== speakGen) { settleSpeak(gen, "cancelled"); return; }
+    if (index >= chunks.length) { settleSpeak(gen, "done"); return; }
     var text = chunks[index];
     fetch(TTS_API, {
       method: "POST",
@@ -1177,7 +1282,7 @@ window.PreventVoice = (function () {
       stopTtsAudio();
       ttsUrl = URL.createObjectURL(blob);
       ttsAudio = new Audio(ttsUrl);
-      ttsAudio.onplay = function () { ttsPlaying = true; emit(); };
+      ttsAudio.onplay = function () { thinking = false; ttsPlaying = true; emit(); };
       ttsAudio.onended = function () {
         ttsPlaying = false;
         playElevenChunk(chunks, index + 1, gen);
@@ -1188,10 +1293,11 @@ window.PreventVoice = (function () {
       };
       var p = ttsAudio.play();
       if (p && p.then) {
-        p.then(function () { ttsPlaying = true; emit(); }).catch(function () {
+        p.then(function () { thinking = false; ttsPlaying = true; emit(); }).catch(function () {
           speakDeviceChunks(chunks.slice(index), gen);
         });
       } else {
+        thinking = false;
         ttsPlaying = true;
         emit();
       }
@@ -1203,16 +1309,23 @@ window.PreventVoice = (function () {
 
   function speak(text) {
     var cleaned = stripForSpeech(text);
-    if (!cleaned) return;
     stopListening({ silent: true });
+    var old = speakGen;
     speakGen += 1;
     var gen = speakGen;
     speakQueue = [];
+    clearListenTimer();
     stopTtsAudio();
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
-    var chunks = chunkText(cleaned, MAX_CHARS);
+    settleSpeak(old, "cancelled");
+    thinking = !!cleaned;
     emit();
-    playElevenChunk(chunks, 0, gen);
+    return new Promise(function (resolve) {
+      afterSpeak = { gen: gen, resolve: resolve };
+      if (!cleaned) { settleSpeak(gen, "cancelled"); return; }
+      var chunks = chunkText(cleaned, MAX_CHARS);
+      playElevenChunk(chunks, 0, gen);
+    });
   }
 
   function resetMicUi() {
@@ -1262,7 +1375,15 @@ window.PreventVoice = (function () {
         emit();
         if (leftover && onTranscript) onTranscript(leftover);
       };
-      rec.onerror = function () { recOpen = false; resetMicUi(); };
+      rec.onerror = function (ev) {
+        recOpen = false;
+        var err = ev && ev.error;
+        if (err === "aborted" || err === "no-speech") {
+          resetMicUi();
+          return;
+        }
+        resetMicUi();
+      };
     }
     cancel();
     listening = true;
@@ -1273,11 +1394,41 @@ window.PreventVoice = (function () {
     catch (err) { recOpen = false; resetMicUi(); return false; }
   }
 
+  function listenAfterSpeak(onHeard, delayMs) {
+    clearListenTimer();
+    listenTimer = setTimeout(function () {
+      listenTimer = null;
+      if (isSpeaking()) return;
+      if (!SR) return;
+      startListening(onHeard);
+    }, typeof delayMs === "number" ? delayMs : 280);
+  }
+
+  function speakThenListen(text, onHeard) {
+    return speak(text).then(function (status) {
+      if (status === "done") listenAfterSpeak(onHeard, 280);
+      return status;
+    });
+  }
+
+  function feedHeard(text) {
+    var said = String(text || "").trim();
+    if (!said || !onTranscript) return false;
+    lastInterim = "";
+    stopListening({ silent: true });
+    resetMicUi();
+    onTranscript(said);
+    return true;
+  }
+
   return {
     speak: speak,
+    speakThenListen: speakThenListen,
+    listenAfterSpeak: listenAfterSpeak,
     cancel: cancel,
     startListening: startListening,
     stopListening: stopListening,
+    feedHeard: feedHeard,
     isSpeaking: isSpeaking,
     isListening: function () { return !!(listening || recOpen); },
     canListen: function () { return !!SR; },
@@ -1438,8 +1589,12 @@ window.PreventVoice = (function () {
     $("thread").appendChild(box);
   }
 
-  function ask(text) {
+  function ask(text, opts) {
     var q = String(text || "").trim();
+    if (!(opts && opts.skipYou)) {
+      if (awaitingOverview) { onHeard(q); return; }
+      if (conversationOn && isStop(q)) { onHeard(q); return; }
+    }
     var status = $("swAskStatus");
     var send = $("swAskSend");
     if (!q) {
@@ -1451,7 +1606,7 @@ window.PreventVoice = (function () {
     var reply = answerOwner(q, data);
     addBubble("you", q);
     addBubble("who", reply);
-    if (window.PreventVoice) window.PreventVoice.speak(reply);
+    speakReply(reply);
     $("swAskInput").value = "";
     status.classList.remove("is-error");
     status.textContent = "Logged as a demo test.";
@@ -1472,19 +1627,44 @@ window.PreventVoice = (function () {
   }
 
 
+
+  var conversationOn = false;
+  var awaitingOverview = false;
+
+  function firstKey() { return "sw-prevent-owner-overview-offered-v1"; }
+  function hasOfferedOverview() {
+    try { return localStorage.getItem(firstKey()) === "1"; } catch (err) { return false; }
+  }
+  function markOverviewOffered() {
+    try { localStorage.setItem(firstKey(), "1"); } catch (err) {}
+  }
   function hasHeard() {
     try { return sessionStorage.getItem("sw-prevent-owner-heard") === "1"; } catch (err) { return false; }
   }
   function markHeard() {
     try { sessionStorage.setItem("sw-prevent-owner-heard", "1"); } catch (err) {}
   }
-  function ownerIntro() {
-    return "Hello Dr. Gina. I'm your Client Follow-Up Agent, your executive agent for client billing and follow-up. "
-      + "I keep clients informed about their accounts, keep records up to date from your payment exports, "
+  function ownerOffer() {
+    return "Hi Dr. Gina, would you like a quick overview of how I keep your clients and payments on track?";
+  }
+  function ownerOverview() {
+    return "I keep clients informed about their accounts, keep records up to date from your payment exports, "
       + "and keep you informed with a daily summary of what people raise. "
       + "I follow up so balances don't go overdue and slip through the cracks, so you don't have to start every follow-up conversation yourself. "
       + "When you're on a call, you can use it like this. Let's look at where you are. I also see your account shows a balance. How would you like to handle that? "
       + "Ask me who is overdue, who needs follow-up, or what clients are asking, and I'll answer from this sample roster.";
+  }
+  function isYes(s) {
+    var t = String(s || "").toLowerCase().trim();
+    return /^(yes|yeah|yep|yup|sure|please|ok|okay|you bet|i would|sounds good|go ahead|do it|yes please|please do)\b/.test(t);
+  }
+  function isNo(s) {
+    var t = String(s || "").toLowerCase().trim();
+    return /^(no|nope|nah|not now|no thanks|no thank you|maybe later|skip|not today)\b/.test(t);
+  }
+  function isStop(s) {
+    var t = String(s || "").toLowerCase().trim();
+    return /^(stop|stop listening|goodbye|good bye|that's all|thats all|i'm done|im done|cancel|hang up|no more|never mind|nevermind)\b/.test(t);
   }
   function setOrbStatus(text) {
     var n = $("orbStatus");
@@ -1496,32 +1676,98 @@ window.PreventVoice = (function () {
       if (!b) return;
       b.classList.toggle("is-speaking", state === "speaking");
       b.classList.toggle("is-listening", state === "listening");
+      b.classList.toggle("is-thinking", state === "thinking");
     });
     if (state === "speaking") setOrbStatus("Speaking");
+    else if (state === "thinking") setOrbStatus("One moment");
     else if (state === "listening") setOrbStatus("Listening. Go ahead.");
-    else if (hasHeard()) setOrbStatus("Tap to ask a question, or to hear the introduction again");
-    else setOrbStatus("Tap to hear the introduction");
+    else if (conversationOn) setOrbStatus("Tap the orb when you want to talk again");
+    else setOrbStatus("Tap the orb to start talking");
   }
-  function playIntro() {
-    var text = ownerIntro();
-    addBubble("who", text);
-    markHeard();
-    if (window.PreventVoice) window.PreventVoice.speak(text);
+  function listenFailed() {
+    setOrbStatus("Voice input is not available in this browser. You can type a question below.");
+    var box = $("swAskInput");
+    if (box) { $("talk").scrollIntoView({ behavior: "smooth", block: "start" }); box.focus(); }
+  }
+  function speakReply(text) {
+    var v = window.PreventVoice;
+    if (!v) return;
+    if (conversationOn && v.canListen()) v.speakThenListen(text, onHeard);
+    else v.speak(text);
+  }
+  function onHeard(said) {
+    var q = String(said || "").trim();
+    if (!q) {
+      if (conversationOn && window.PreventVoice && window.PreventVoice.canListen()) {
+        window.PreventVoice.startListening(onHeard);
+      }
+      return;
+    }
+    if (awaitingOverview) {
+      awaitingOverview = false;
+      addBubble("you", q);
+      if (isYes(q)) {
+        var overview = ownerOverview();
+        addBubble("who", overview);
+        markHeard();
+        logTalk("Dr. Gina demo view", q);
+        speakReply(overview);
+        return;
+      }
+      if (isNo(q)) {
+        var no = "Okay. Ask me who is overdue, who needs follow-up, or what clients are asking.";
+        addBubble("who", no);
+        markHeard();
+        logTalk("Dr. Gina demo view", q);
+        speakReply(no);
+        return;
+      }
+      ask(q, { skipYou: true });
+      return;
+    }
+    if (isStop(q)) {
+      addBubble("you", q);
+      var bye = "Okay. Tap the orb when you want to talk again.";
+      addBubble("who", bye);
+      conversationOn = false;
+      if (window.PreventVoice) window.PreventVoice.speak(bye);
+      return;
+    }
+    ask(q);
+  }
+  function startVoiceSession() {
+    var v = window.PreventVoice;
+    conversationOn = true;
+    if (!v) return;
+    if (!hasOfferedOverview()) {
+      var offer = ownerOffer();
+      awaitingOverview = true;
+      markOverviewOffered();
+      markHeard();
+      addBubble("who", offer);
+      speakReply(offer);
+      return;
+    }
+    if (!hasHeard()) {
+      var hi = "Hi Dr. Gina. I'm here if you have a question about the sample roster.";
+      markHeard();
+      addBubble("who", hi);
+      speakReply(hi);
+      return;
+    }
+    if (v.canListen()) {
+      var ok = v.startListening(onHeard);
+      if (!ok) listenFailed();
+    } else {
+      listenFailed();
+    }
   }
   function handleOrbTap() {
     var v = window.PreventVoice;
     if (!v) return;
-    if (v.isSpeaking()) { v.cancel(); return; }
-    if (v.isListening()) { v.stopListening(); return; }
-    if (!hasHeard()) { playIntro(); return; }
-    if (v.canListen()) {
-      var ok = v.startListening(function (said) { if (said) ask(said); });
-      if (!ok) setOrbStatus("Voice input is not available in this browser. You can type a question below.");
-    } else {
-      setOrbStatus("Voice input is not available in this browser. You can type a question below.");
-      var box = $("swAskInput");
-      if (box) { $("talk").scrollIntoView({ behavior: "smooth", block: "start" }); box.focus(); }
-    }
+    if (v.isSpeaking()) { conversationOn = false; v.cancel(); return; }
+    if (v.isListening()) { conversationOn = false; v.stopListening(); return; }
+    startVoiceSession();
   }
 
   function syncFloat() {
