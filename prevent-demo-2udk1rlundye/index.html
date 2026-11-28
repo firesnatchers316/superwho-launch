@@ -865,6 +865,18 @@ body.is-guided:not(.is-show-all).is-focusing .guided-updated { opacity: 0.35; }
 }
 .type-row input[type="text"] { width: auto; margin: 0; flex: 1 1 0; padding: 0 14px; border-radius: 10px; font-size: 16px; }
 .type-row .sw-ask-btn { width: auto; margin: 0; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; }
+/* Simple mode: one status line, no extra hints */
+.guided-talk .sw-ask-status { display: none !important; }
+body.is-guided #orbCard .orb-status {
+  font-family: var(--sans);
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 6px;
+  min-height: 1.4em;
+}
 
 </style>
 </head>
@@ -972,19 +984,12 @@ body.is-guided:not(.is-show-all).is-focusing .guided-updated { opacity: 0.35; }
   </span>
 </button>
       <h2 class="orb-name">Dr. Gina's Care Concierge</h2>
-      <p class="orb-hint">Tap the orb or Tap to talk, or type below.</p>
-      <p class="orb-status" id="orbStatus" aria-live="polite">Tap the orb to start talking</p>
+      <p class="orb-status" id="orbStatus" aria-live="polite">Tap the orb and talk</p>
     </section>
 
     <div class="guided-talk" id="guidedTalk">
-      <button type="button" class="mic-btn" id="micBtn" aria-live="polite">
-        <span class="mic-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0"/><path d="M12 18.5V22"/></svg></span>
-        <span class="mic-label" id="micLabel">Tap to talk</span>
-      </button>
-      <p class="heard-line" id="heardLine" aria-live="polite"></p>
-      <p class="mic-note" id="micNote" role="status" aria-live="polite"></p>
       <div class="type-row">
-        <input type="text" id="swAskInput" maxlength="300" placeholder="Or type your question here" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-label="Type your question">
+        <input type="text" id="swAskInput" maxlength="300" placeholder="Type your question" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-label="Type your question">
         <button type="button" class="sw-ask-btn" id="swAskSend">Ask</button>
       </div>
       <p class="sw-ask-status" id="swAskStatus" role="status" aria-live="polite"></p>
@@ -2271,121 +2276,82 @@ function swSpeakWalk(steps, hooks) {
   return next(0);
 }
 
-/* Mic panel: visible listening state, live transcript, tap to talk */
-var SW_MIC_BUSY = false;
-function swMicEls() {
-  return {
-    btn: document.getElementById("micBtn"),
-    label: document.getElementById("micLabel"),
-    heard: document.getElementById("heardLine"),
-    note: document.getElementById("micNote"),
-    panel: document.getElementById("guidedTalk")
-  };
+/* One status line under the orb. Tap the orb and talk. */
+function swStatus(text) {
+  var n = document.getElementById("orbStatus");
+  if (n) n.textContent = text;
 }
-function swMicLabel(text, cls) {
-  var e = swMicEls();
-  if (!e.btn) return;
-  e.btn.classList.remove("is-listening", "is-starting", "is-busy");
-  if (cls) e.btn.classList.add(cls);
-  if (e.label) e.label.textContent = text;
+function swHeard(text) {
+  if (text) swStatus("\u201C" + text + "\u201D");
 }
-function swMicNote(text, isError) {
-  var e = swMicEls();
-  if (!e.note) return;
-  e.note.textContent = text || "";
-  e.note.classList.toggle("is-error", !!(text && isError));
-}
-function swHeard(text, interim) {
-  var e = swMicEls();
-  if (!e.heard) return;
-  if (!text) { e.heard.textContent = ""; e.heard.classList.remove("is-interim"); return; }
-  e.heard.textContent = interim ? ("Hearing: \u201C" + text + "\u201D") : ("You said: \u201C" + text + "\u201D");
-  e.heard.classList.toggle("is-interim", !!interim);
-}
-function swMicIdleLabel() {
+function swIdleText() {
   var v = window.PreventVoice;
-  if (v && !v.canListen()) return "Voice not available";
-  return "Tap to talk";
+  if (v && !v.canListen()) return "Type your question below";
+  return "Tap the orb and talk";
 }
+var SW_MIC_LOCK = false;
 function swMicSync(state) {
-  var v = window.PreventVoice;
-  if (state === "listening") return;
-  if (state === "speaking" || state === "thinking") swMicLabel("Speaking. Tap to talk", "is-busy");
-  else swMicLabel(swMicIdleLabel());
+  if (SW_MIC_LOCK) return;
+  if (state === "listening") swStatus("Listening\u2026");
+  else if (state === "speaking") swStatus("Speaking. Tap to interrupt");
+  else if (state === "thinking") swStatus("One moment\u2026");
+  else swStatus(swIdleText());
+}
+function swQuietType() {
+  var box = document.getElementById("swAskInput");
+  if (box) {
+    box.placeholder = "Type your question";
+    try { box.focus({ preventScroll: true }); } catch (err) { box.focus(); }
+  }
 }
 function swMicEvent(ev) {
   if (!ev) return;
   var t = ev.type;
-  if (t === "starting") {
-    swMicLabel("Starting microphone\u2026", "is-starting");
-    swMicNote("If your browser asks, choose Allow.", false);
-    swHeard("");
-  } else if (t === "start") {
-    swMicLabel("Listening\u2026 go ahead", "is-listening");
-    swMicNote("", false);
-    swHeard("");
-    var e = swMicEls();
-    if (e.heard) e.heard.textContent = "Listening\u2026";
-  } else if (t === "speech") {
-    var e2 = swMicEls();
-    if (e2.heard && /^Listening/.test(e2.heard.textContent)) e2.heard.textContent = "Hearing you\u2026";
+  if (t === "starting" || t === "start") {
+    SW_MIC_LOCK = false;
+    swStatus("Listening\u2026");
   } else if (t === "interim") {
-    if (ev.text) swHeard(ev.text, true);
+    if (ev.text) { SW_MIC_LOCK = true; swStatus("\u201C" + ev.text + "\u201D"); }
   } else if (t === "final") {
-    swHeard(ev.text, false);
-    swMicNote("", false);
-    swMicLabel("Thinking\u2026", "is-busy");
+    SW_MIC_LOCK = true;
+    swStatus("\u201C" + ev.text + "\u201D");
+    setTimeout(function () { SW_MIC_LOCK = false; }, 1200);
   } else if (t === "nospeech") {
-    swHeard("");
-    swMicLabel(swMicIdleLabel());
-    swMicNote("I didn't hear anything. Tap Tap to talk when you're ready, or type below.", false);
+    SW_MIC_LOCK = true;
+    swStatus("I didn't hear anything. Tap to try again.");
+    setTimeout(function () { SW_MIC_LOCK = false; }, 4000);
   } else if (t === "error" || t === "unsupported") {
-    swHeard("");
-    swMicLabel(swMicIdleLabel());
-    swMicNote(ev.message || "Voice input had a problem. You can type below.", true);
-  } else if (t === "end") {
+    SW_MIC_LOCK = true;
+    swStatus("Type your question below");
+    swQuietType();
+    setTimeout(function () { SW_MIC_LOCK = false; }, 4000);
+  } else if (t === "ready" || t === "end") {
     var v = window.PreventVoice;
-    if (v && !v.isListening() && !v.isSpeaking()) {
-      var cur = swMicEls();
-      if (cur.btn && !cur.btn.classList.contains("is-busy")) swMicLabel(swMicIdleLabel());
-    }
+    if (v && !v.isListening() && !v.isSpeaking() && !SW_MIC_LOCK) swStatus(swIdleText());
   }
 }
 function swMicInit(cfg) {
   var v = window.PreventVoice;
-  var e = swMicEls();
-  if (!v || !e.btn) return;
+  if (!v) return;
   v.onMic(swMicEvent);
-  if (!v.canListen()) {
-    swMicLabel("Voice not available");
-    swMicNote(v.micMessage("unsupported"), true);
-    e.btn.classList.add("is-unsupported");
-  } else {
-    swMicLabel("Tap to talk");
-    if (v.isSafari && v.isSafari()) {
-      swMicNote("On Safari, tap Tap to talk each time you want to speak.", false);
-    }
-  }
-  e.btn.addEventListener("click", function () { swMicTap(cfg); });
+  if (!v.canListen()) swStatus(swIdleText());
+  var once = function () {
+    try { v.unlockAudio(); } catch (err) {}
+    document.removeEventListener("touchend", once, true);
+    document.removeEventListener("click", once, true);
+  };
+  document.addEventListener("touchend", once, true);
+  document.addEventListener("click", once, true);
 }
 function swMicTap(cfg) {
   var v = window.PreventVoice;
   if (!v) return;
   swCancelWalk();
   swClearHints();
-  if (!v.canListen()) {
-    swMicNote(v.micMessage("unsupported"), true);
-    var box = document.getElementById("swAskInput");
-    if (box) box.focus();
-    return;
-  }
-  if (v.isListening()) {
-    if (!v.finishListening()) v.stopListening();
-    return;
-  }
+  if (!v.canListen()) { swStatus("Type your question below"); swQuietType(); return; }
+  if (v.isListening()) { if (!v.finishListening()) v.stopListening(); return; }
   cfg.setConversation(true);
   if (v.isSpeaking()) v.cancel();
-  swMicNote("", false);
   v.startListening(cfg.onHeard);
 }
 
@@ -2486,6 +2452,29 @@ window.PreventVoice = (function () {
     try { resolve(status); } catch (err) {}
   }
 
+  var audioEl = null;
+  var audioUnlocked = false;
+  var SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+  function getAudioEl() {
+    if (!audioEl) {
+      audioEl = new Audio();
+      audioEl.preload = "auto";
+      try { audioEl.setAttribute("playsinline", ""); } catch (err) {}
+    }
+    return audioEl;
+  }
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    try {
+      var a = getAudioEl();
+      if (!ttsPlaying) {
+        a.src = SILENT_WAV;
+        var pr = a.play();
+        if (pr && pr.catch) pr.catch(function () { audioUnlocked = false; });
+      }
+    } catch (err) { audioUnlocked = false; }
+  }
   function stopTtsAudio() {
     ttsPlaying = false;
     if (ttsAudio) {
@@ -2494,10 +2483,7 @@ window.PreventVoice = (function () {
         ttsAudio.onerror = null;
         ttsAudio.onplay = null;
         ttsAudio.pause();
-        ttsAudio.removeAttribute("src");
-        ttsAudio.load();
       } catch (err) {}
-      ttsAudio = null;
     }
     if (ttsUrl) { try { URL.revokeObjectURL(ttsUrl); } catch (err) {} ttsUrl = null; }
   }
@@ -2649,7 +2635,8 @@ window.PreventVoice = (function () {
       if (typ && typ.indexOf("audio") !== 0 && typ.indexOf("octet-stream") === -1) throw new Error("not-audio");
       stopTtsAudio();
       ttsUrl = URL.createObjectURL(blob);
-      ttsAudio = new Audio(ttsUrl);
+      ttsAudio = getAudioEl();
+      ttsAudio.src = ttsUrl;
       ttsAudio.onplay = function () { thinking = false; ttsPlaying = true; emit(); };
       ttsAudio.onended = function () {
         ttsPlaying = false;
@@ -2700,82 +2687,78 @@ window.PreventVoice = (function () {
 
   var micCb = null;
   var recSeq = 0;
-  var watchTimer = null;
+  var sess = null;
   var micPrimed = "";
+  var IS_IOS = false;
   var IS_SAFARI = false;
-  try { IS_SAFARI = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent || ""); } catch (err) {}
+  try {
+    var ua = navigator.userAgent || "";
+    IS_IOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    IS_SAFARI = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(ua);
+  } catch (err) {}
+  var ONE_SHOT = IS_IOS || IS_SAFARI;
+  var SILENCE_MS = 1500;
+  var HARD_MS = 8000;
 
   function micEmit(ev) {
     if (!micCb) return;
     try { micCb(ev); } catch (err) {}
   }
   function micMessage(code) {
-    if (code === "not-allowed" || code === "service-not-allowed") {
-      return "The microphone is blocked for this page. Click the lock icon in the address bar, allow the microphone, then tap Tap to talk. Or type below.";
-    }
-    if (code === "no-speech") return "I didn't hear anything. Tap Tap to talk and try again, or type below.";
-    if (code === "audio-capture") return "I can't find a microphone on this device. You can type below.";
-    if (code === "network") return "Voice recognition couldn't connect. Check your internet, or type below.";
-    if (code === "language-not-supported") return "This browser doesn't support voice recognition in English. You can type below.";
-    if (code === "no-start") return "The microphone didn't start. Tap Tap to talk to try again, or type below.";
-    if (code === "unsupported") return "This browser can't listen. Chrome or Edge work best. You can type below, and I'll still talk back.";
-    return "Voice input hit a problem. You can type below.";
+    if (code === "no-speech") return "I didn't hear anything. Tap to try again.";
+    return "Type your question";
   }
-  function clearWatch() {
-    if (watchTimer) { clearTimeout(watchTimer); watchTimer = null; }
+  function clearSessTimers(s) {
+    if (!s) return;
+    ["watch", "silence", "hard", "finish"].forEach(function (k) { if (s[k]) { clearTimeout(s[k]); s[k] = null; } });
   }
   function resetMicUi() {
-    clearWatch();
     listening = false;
     recOpen = false;
     emit();
   }
   function killRec() {
     recSeq += 1;
-    clearWatch();
+    var s = sess;
+    sess = null;
+    clearSessTimers(s);
     var r = rec;
     rec = null;
     if (r) {
-      try { r.onstart = r.onresult = r.onend = r.onerror = r.onspeechstart = r.onaudiostart = null; } catch (err) {}
+      try { r.onstart = r.onresult = r.onend = r.onerror = r.onspeechstart = r.onspeechend = r.onaudiostart = r.onaudioend = r.onnomatch = null; } catch (err) {}
       try { r.abort(); } catch (err2) {}
     }
   }
   function stopListening(opts) {
     opts = opts || {};
     var was = listening || recOpen;
-    listening = false;
     killRec();
-    recOpen = false;
-    if (!opts.silent) { emit(); if (was) micEmit({ type: "end" }); }
+    resetMicUi();
+    if (!opts.silent && was) micEmit({ type: "end" });
   }
   function finishListening() {
-    if (rec && recOpen) {
-      try { rec.stop(); return true; } catch (err) {}
-    }
-    return false;
+    var s = sess;
+    if (!s) return false;
+    if (s.text) { s.deliver(s.text); return true; }
+    try { if (rec) rec.stop(); } catch (err) {}
+    if (s.finish) clearTimeout(s.finish);
+    s.finish = setTimeout(function () { if (sess === s) s.giveUp(); }, 1200);
+    return true;
   }
   function primeMic() {
-    if (micPrimed === "granted") return Promise.resolve("granted");
-    if (IS_SAFARI) return Promise.resolve("skipped");
+    if (micPrimed === "granted" || ONE_SHOT) return Promise.resolve("skipped");
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve("unavailable");
       return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
         try { stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (err) {}
         micPrimed = "granted";
         return "granted";
-      }).catch(function (err) {
-        var name = err && err.name;
-        if (name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError") {
-          micEmit({ type: "error", code: "not-allowed", message: micMessage("not-allowed") });
-          return "denied";
-        }
-        if (name === "NotFoundError" || name === "DevicesNotFoundError") {
-          micEmit({ type: "error", code: "audio-capture", message: micMessage("audio-capture") });
-          return "missing";
-        }
-        return "unavailable";
-      });
+      }).catch(function () { return "denied"; });
     } catch (err) { return Promise.resolve("unavailable"); }
+  }
+  function audioActive() {
+    try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) return true; } catch (err) {}
+    return !!(ttsPlaying || thinking);
   }
   function startListening(cb, opts) {
     opts = opts || {};
@@ -2783,97 +2766,130 @@ window.PreventVoice = (function () {
       micEmit({ type: "unsupported", code: "unsupported", message: micMessage("unsupported") });
       return false;
     }
+    var hadAudio = audioActive();
     onTranscript = cb;
     cancel();
     killRec();
+    if (ONE_SHOT && hadAudio) {
+      /* iOS: let the speaker release the audio session before the mic opens. */
+      listening = true;
+      recOpen = true;
+      emit();
+      micEmit({ type: "starting" });
+      var waitSeq = recSeq;
+      setTimeout(function () { if (waitSeq === recSeq) openRec(opts); }, 350);
+      return true;
+    }
+    return openRec(opts);
+  }
+  function openRec(opts) {
     var r;
     try { r = new SR(); }
     catch (err) {
+      resetMicUi();
       micEmit({ type: "error", code: "no-start", message: micMessage("no-start") });
       return false;
     }
     rec = r;
     var seq = recSeq;
-    var delivered = false;
-    var started = false;
-    var errored = false;
-    var leftover = "";
+    var s = { text: "", delivered: false, started: false, errored: false };
+    sess = s;
     r.lang = "en-US";
     r.interimResults = true;
     r.continuous = false;
     try { r.maxAlternatives = 1; } catch (err2) {}
-    function deliver(text) {
-      if (delivered) return;
+    function live() { return seq === recSeq && sess === s && !s.delivered; }
+    s.deliver = function (text) {
+      if (!live()) return;
       var said = String(text || "").trim();
-      if (!said) return;
-      delivered = true;
-      listening = false;
-      recOpen = false;
-      clearWatch();
-      emit();
+      if (!said) { s.giveUp(); return; }
+      s.delivered = true;
+      killRec();
+      resetMicUi();
       micEmit({ type: "final", text: said });
       if (onTranscript) onTranscript(said);
+    };
+    s.giveUp = function (code) {
+      if (!live()) return;
+      if (s.text) { s.deliver(s.text); return; }
+      s.delivered = true;
+      killRec();
+      resetMicUi();
+      var c = code || "no-speech";
+      micEmit({ type: c === "no-speech" ? "nospeech" : "error", code: c, message: micMessage(c) });
+      micEmit({ type: "end" });
+    };
+    function armSilence() {
+      if (s.silence) clearTimeout(s.silence);
+      s.silence = setTimeout(function () { if (live() && s.text) s.deliver(s.text); }, SILENCE_MS);
     }
-    r.onstart = function () {
-      if (seq !== recSeq) return;
-      started = true;
-      clearWatch();
+    function markStarted() {
+      if (s.started) return;
+      s.started = true;
+      if (s.watch) { clearTimeout(s.watch); s.watch = null; }
       listening = true;
       recOpen = true;
       emit();
       micEmit({ type: "start" });
-    };
-    r.onaudiostart = function () { if (seq === recSeq && !started) { started = true; clearWatch(); } };
-    r.onspeechstart = function () { if (seq === recSeq) micEmit({ type: "speech" }); };
+    }
+    r.onstart = function () { if (live()) markStarted(); };
+    r.onaudiostart = function () { if (live()) markStarted(); };
+    r.onspeechstart = function () { if (live()) { markStarted(); micEmit({ type: "speech" }); } };
     r.onresult = function (ev) {
-      if (seq !== recSeq) return;
+      if (!live()) return;
+      markStarted();
       var finalText = "";
       var interim = "";
-      for (var i = ev.resultIndex; i < ev.results.length; i++) {
-        var piece = ev.results[i][0] && ev.results[i][0].transcript ? ev.results[i][0].transcript : "";
+      for (var i = ev.resultIndex || 0; i < ev.results.length; i++) {
+        var alt = ev.results[i] && ev.results[i][0];
+        var piece = alt && alt.transcript ? alt.transcript : "";
         if (ev.results[i].isFinal) finalText += piece;
         else interim += piece;
       }
-      var now = (finalText || interim || "").trim();
-      if (now) leftover = now;
-      if (!finalText) micEmit({ type: "interim", text: interim.trim() });
-      if (finalText && finalText.trim()) deliver(finalText);
+      if (finalText.trim()) { s.deliver(finalText); return; }
+      /* iOS often re-sends the whole phrase as interim and never marks it final. */
+      var all = "";
+      for (var j = 0; j < ev.results.length; j++) {
+        var a2 = ev.results[j] && ev.results[j][0];
+        all += a2 && a2.transcript ? a2.transcript : "";
+      }
+      var now = (all || interim).trim();
+      if (now) {
+        s.text = now;
+        micEmit({ type: "interim", text: now });
+        armSilence();
+      }
     };
+    r.onspeechend = function () { if (live() && s.text) s.deliver(s.text); };
+    r.onaudioend = function () {
+      if (!live()) return;
+      if (s.text) s.deliver(s.text);
+      else { if (s.finish) clearTimeout(s.finish); s.finish = setTimeout(function () { s.giveUp(); }, 1200); }
+    };
+    r.onnomatch = function () { if (live()) s.giveUp("no-speech"); };
     r.onerror = function (ev) {
-      if (seq !== recSeq) return;
+      if (!live()) return;
       var code = (ev && ev.error) || "error";
-      if (code === "aborted") { resetMicUi(); return; }
-      errored = true;
-      resetMicUi();
-      if (code === "no-speech") micEmit({ type: "nospeech", code: code, message: micMessage(code) });
-      else micEmit({ type: "error", code: code, message: micMessage(code) });
+      if (code === "aborted" && !s.text) return;
+      s.giveUp(code === "aborted" ? "no-speech" : code);
     };
     r.onend = function () {
-      if (seq !== recSeq) return;
-      var wasOpen = recOpen || listening;
-      resetMicUi();
-      if (!delivered && leftover) { deliver(leftover); }
-      else if (!delivered && !errored) {
-        micEmit({ type: started ? "nospeech" : "error", code: started ? "no-speech" : "no-start", message: micMessage(started ? "no-speech" : "no-start") });
-      }
-      if (wasOpen) micEmit({ type: "end" });
+      if (!live()) return;
+      s.giveUp("no-speech");
     };
     listening = true;
     recOpen = true;
     emit();
-    micEmit({ type: "starting", auto: !!opts.auto });
-    watchTimer = setTimeout(function () {
-      watchTimer = null;
-      if (seq !== recSeq || started) return;
-      killRec();
-      resetMicUi();
-      micEmit({ type: "error", code: "no-start", message: micMessage("no-start") });
-    }, 4500);
+    micEmit({ type: "starting", auto: !!(opts && opts.auto) });
+    s.watch = setTimeout(function () { if (live() && !s.started) s.giveUp("no-start"); }, 4500);
+    s.hard = setTimeout(function () {
+      if (!live()) return;
+      try { r.stop(); } catch (err) {}
+      s.giveUp("no-speech");
+    }, HARD_MS);
     try { r.start(); return true; }
     catch (err3) {
-      killRec();
-      resetMicUi();
-      micEmit({ type: "error", code: "no-start", message: micMessage("no-start") });
+      s.giveUp("no-start");
       return false;
     }
   }
@@ -2883,10 +2899,11 @@ window.PreventVoice = (function () {
   }
   function listenAfterSpeak(onHeard, delayMs) {
     clearListenTimer();
+    if (ONE_SHOT) { micEmit({ type: "ready" }); return; }
     listenTimer = setTimeout(function () {
       listenTimer = null;
       if (audioBusy()) return;
-      if (!SR) { micEmit({ type: "unsupported", code: "unsupported", message: micMessage("unsupported") }); return; }
+      if (!SR) return;
       startListening(onHeard, { auto: true });
     }, typeof delayMs === "number" ? delayMs : 280);
   }
@@ -2902,7 +2919,6 @@ window.PreventVoice = (function () {
     var said = String(text || "").trim();
     if (!said || !onTranscript) return false;
     stopListening({ silent: true });
-    resetMicUi();
     micEmit({ type: "final", text: said });
     onTranscript(said);
     return true;
@@ -2921,6 +2937,9 @@ window.PreventVoice = (function () {
     onMic: function (cb) { micCb = cb; },
     micMessage: micMessage,
     isSafari: function () { return IS_SAFARI; },
+    isIOS: function () { return IS_IOS; },
+    oneShot: function () { return ONE_SHOT; },
+    unlockAudio: unlockAudio,
     feedHeard: feedHeard,
     isSpeaking: isSpeaking,
     isListening: function () { return !!(listening || recOpen); },
@@ -3069,11 +3088,6 @@ window.PreventVoice = (function () {
       b.classList.toggle("is-listening", state === "listening");
       b.classList.toggle("is-thinking", state === "thinking");
     });
-    if (state === "speaking") setOrbStatus("Speaking");
-    else if (state === "thinking") setOrbStatus("One moment");
-    else if (state === "listening") setOrbStatus("Listening. Go ahead.");
-    else if (conversationOn) setOrbStatus("Tap the orb or Tap to talk");
-    else setOrbStatus("Tap the orb to start talking");
     swMicSync(state);
   }
   function speakReply(text) {
@@ -3237,6 +3251,7 @@ window.PreventVoice = (function () {
     swCancelWalk();
     if (v.isListening()) { if (!v.finishListening()) v.stopListening(); return; }
     if (v.isSpeaking()) { v.cancel(); startMic(); return; }
+    if (!v.canListen()) { if (!hasHeard()) { markHeard(); playGreetingNow(); } else { swStatus("Type your question below"); swQuietType(); } return; }
     if (!hasHeard()) {
       markHeard();
       v.primeMic();
@@ -3245,6 +3260,7 @@ window.PreventVoice = (function () {
     }
     startMic();
   }
+  function playGreetingNow() { playClientGreeting(); }
   function handleOrbTap() { startVoiceSession(); }
   function onMicTap() {}
 
@@ -3415,7 +3431,7 @@ window.PreventVoice = (function () {
     status.classList.remove("is-error");
     status.textContent = "Logged as a demo test.";
     send.disabled = true;
-    send.textContent = "Sending\u2026";
+
     pushLocalAsk({
       clientId: c.id,
       client: c.name,
