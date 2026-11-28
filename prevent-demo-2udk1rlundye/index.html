@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0B1A2E">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="description" content="Sample SuperWho billing dashboard for The Prevent Clinic. Example data, not real clients.">
+  <meta name="description" content="Sample billing dashboard for The Prevent Clinic. Example data, not real clients.">
   <title>Your billing, The Prevent Clinic</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -320,17 +320,156 @@ footer {
   padding: 8px 8px 12px;
 }
 
+/* Voice orb */
+.orb-card { text-align: center; }
+.orb-card .orb-name { font-size: 20px; margin: 10px 0 4px; }
+.orb-card .orb-hint { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.orb-status {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 8px 0 0;
+  min-height: 1.2em;
+}
+.sw-orb-btn {
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  overflow: visible;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  display: inline-grid;
+  place-items: center;
+  margin: 0 auto;
+}
+.sw-orb-btn * { pointer-events: none; }
+.sw-orb { position: relative; display: block; width: 96px; height: 96px; }
+.sw-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  overflow: visible;
+}
+.sw-ring-a { animation: sw-spin 16s linear infinite; }
+.sw-ring-b { animation: sw-spin-rev 18s linear infinite; }
+.sw-orb-core {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #FFF6C2 0%, #F0C040 44%, #E09010 78%, #8A4E00 100%);
+  box-shadow: 0 0 0 1px rgba(240,192,64,.45), 0 8px 22px rgba(0,0,0,.45), 0 0 16px rgba(240,192,64,.42);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  animation: sw-idle-glow 5.5s ease-in-out infinite;
+}
+.sw-orb-core::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 13px;
+  width: 24px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.42);
+  filter: blur(2px);
+}
+.sw-orb-btn.is-speaking .sw-orb-core,
+.sw-orb-btn.is-thinking .sw-orb-core {
+  animation: sw-active-glow 2.8s ease-in-out infinite;
+}
+.sw-orb-btn.is-listening .sw-orb-core {
+  animation: sw-listen-glow 1.6s ease-in-out infinite;
+}
+.sw-brain { transform-origin: center center; animation: sw-brain-idle 8s ease-in-out infinite; }
+.sw-orb-btn.is-speaking .sw-brain,
+.sw-orb-btn.is-thinking .sw-brain,
+.sw-orb-btn.is-listening .sw-brain { animation: sw-brain-active 3.2s ease-in-out infinite; }
+@keyframes sw-spin { to { transform: rotate(360deg); } }
+@keyframes sw-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes sw-brain-idle {
+  0%, 100% { transform: translateY(1px) scale(1); filter: brightness(1); }
+  50% { transform: translateY(-1.5px) scale(1.03); filter: brightness(1.12); }
+}
+@keyframes sw-brain-active {
+  0%, 100% { transform: translateY(1px) scale(1); filter: brightness(1.05); }
+  50% { transform: translateY(-2px) scale(1.05); filter: brightness(1.2); }
+}
+@keyframes sw-idle-glow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(240,192,64,.4), 0 8px 22px rgba(0,0,0,.45), 0 0 14px rgba(240,192,64,.35); }
+  50% { box-shadow: 0 0 0 1px rgba(255,226,122,.6), 0 8px 22px rgba(0,0,0,.45), 0 0 22px rgba(240,192,64,.58); }
+}
+@keyframes sw-active-glow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255,230,140,.55), 0 8px 22px rgba(0,0,0,.45), 0 0 16px rgba(240,192,64,.5), 0 0 34px rgba(240,192,64,.32); }
+  50% { box-shadow: 0 0 0 2px rgba(255,240,180,.8), 0 8px 22px rgba(0,0,0,.45), 0 0 28px rgba(255,210,80,.85), 0 0 52px rgba(240,192,64,.52); }
+}
+@keyframes sw-listen-glow {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(34,211,238,.45), 0 8px 22px rgba(0,0,0,.45), 0 0 18px rgba(34,211,238,.4); }
+  50% { box-shadow: 0 0 0 3px rgba(34,211,238,.8), 0 8px 22px rgba(0,0,0,.45), 0 0 30px rgba(34,211,238,.7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-ring-a, .sw-ring-b, .sw-orb-core, .sw-brain { animation: none !important; filter: none; transform: none; }
+}
+
+.sw-orb-float {
+  position: fixed;
+  right: 10px;
+  bottom: calc(12px + var(--safe-b));
+  z-index: 45;
+  width: 80px;
+  height: 80px;
+}
+.sw-orb-float .sw-orb-btn,
+.sw-orb-float .sw-orb,
+.sw-orb-float .sw-ring { width: 80px; height: 80px; }
+.sw-orb-float .sw-ring { margin: -40px 0 0 -40px; }
+.sw-orb-float .sw-orb-core { left: 10px; top: 10px; width: 60px; height: 60px; }
+.sw-orb-float .sw-brain { width: 32px; height: 32px; }
+
+.pay-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(5, 12, 24, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.pay-sheet {
+  width: min(440px, 100%);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+}
+.pay-sheet h2 { margin-bottom: 10px; }
+.pay-sheet .lead { margin-bottom: 12px; }
+.pay-balance { font-size: 22px; font-weight: 700; margin: 0 0 16px; }
+
   </style>
 </head>
 <body>
-<div class="sample-bar">Example data, not real clients. This is a SuperWho demo for The Prevent Clinic.</div>
+<div class="sample-bar">Example data, not real clients. This is a billing demo for The Prevent Clinic.</div>
 <div class="wrap">
-  <div class="wordmark">Super<span class="sw-name">Who</span></div>
   <p class="kicker">The Prevent Clinic</p>
   <h1>Your billing and visits</h1>
   <p class="sub">A sample client dashboard. In a live version, you would sign in securely and see only your own information.</p>
   <p class="updated" id="updatedLine">Loading the latest sample data…</p>
-  <p class="note">This page loads its information from a data file (data.json). A SuperWho agent can refresh that file on a schedule so the numbers stay current. Nothing here is a real patient record.</p>
+  <p class="note">This page loads its information from a data file (data.json). Records can be refreshed on a schedule so the numbers stay current. Nothing here is a real patient record.</p>
 
   <section class="card" id="prefsFirst" hidden>
     <h2>How should we reach you?</h2>
@@ -345,6 +484,70 @@ footer {
       <p class="kicker">Sample account</p>
       <label class="field" for="clientPick">View a sample client account</label>
       <select id="clientPick"></select>
+    </section>
+
+    <section class="card orb-card" id="orbCard">
+      <button type="button" class="sw-orb-btn" id="swOrbBtn" aria-label="Tap to hear Dr. Gina's Care Concierge, or ask a question by voice">
+  <span class="sw-orb" aria-hidden="true">
+    <svg class="sw-ring sw-ring-a" viewBox="0 0 80 80" width="80" height="80">
+      <defs>
+        <linearGradient id="care-ring-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF4B8" stop-opacity="0.15"/>
+          <stop offset="35%" stop-color="#FFE27A" stop-opacity="0.95"/>
+          <stop offset="65%" stop-color="#E09010" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#FFF4B8" stop-opacity="0.9"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="40" cy="40" rx="35" ry="15" transform="rotate(-20 40 40)" fill="none" stroke="url(#care-ring-a)" stroke-width="1.35"/>
+    </svg>
+    <svg class="sw-ring sw-ring-b" viewBox="0 0 80 80" width="80" height="80">
+      <defs>
+        <linearGradient id="care-ring-b" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E09010" stop-opacity="0.15"/>
+          <stop offset="40%" stop-color="#F0C040" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#FFF4B8" stop-opacity="0.25"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="40" cy="40" rx="31" ry="17" transform="rotate(32 40 40)" fill="none" stroke="url(#care-ring-b)" stroke-width="1.15" stroke-dasharray="2.5 5.5"/>
+    </svg>
+    <span class="sw-orb-core">
+      <svg class="sw-brain" viewBox="0 0 64 64" width="36" height="36">
+        <defs>
+          <linearGradient id="care-brain" x1="0.25" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#FFFDF2"/>
+            <stop offset="55%" stop-color="#FFF0B8"/>
+            <stop offset="100%" stop-color="#F6D25A"/>
+          </linearGradient>
+          <filter id="care-bloom" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="0.9" result="g"/>
+            <feMerge>
+              <feMergeNode in="g"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#care-bloom)" stroke="#2A1800" stroke-linejoin="round" stroke-linecap="round">
+          <path fill="url(#care-brain)" stroke-width="1.9"
+            d="M31 16.5c-7.4-3-16.2-1.2-18 7-1.2 5.4.8 10 4 12.8-3 2.6-3.2 8 .8 11 3.6 2.6 9.2 2.8 12.6.2.8-2.2 1-7.4 1-18.4V16.5z"/>
+          <path fill="url(#care-brain)" stroke-width="1.9"
+            d="M33 16.5c7.4-3 16.2-1.2 18 7 1.2 5.4-.8 10-4 12.8 3 2.6 3.2 8-.8 11-3.6 2.6-9.2 2.8-12.6.2-.8-2.2-1-7.4-1-18.4V16.5z"/>
+          <g fill="none" stroke="#2A1800" stroke-width="1.7" opacity="0.8">
+            <path d="M30.6 24c-5.4-1-9.2.6-12.2 3.4"/>
+            <path d="M30.4 33c-5.2.4-9 2.2-11.4 5.2"/>
+            <path d="M33.4 24c5.4-1 9.2.6 12.2 3.4"/>
+            <path d="M33.6 33c5.2.4 9 2.2 11.4 5.2"/>
+          </g>
+        </g>
+      </svg>
+    </span>
+  </span>
+</button>
+      <h2 class="orb-name">Dr. Gina's Care Concierge</h2>
+      <p class="orb-hint">Tap the orb to hear a plain-language look at this sample account, or to ask a question by voice. You can also type below.</p>
+      <p class="orb-status" id="orbStatus" aria-live="polite">Tap to hear your account</p>
+    </section>
+
+    <section class="card">
       <div class="props" id="dashProps"></div>
       <div id="payBlock"></div>
     </section>
@@ -386,8 +589,8 @@ footer {
     </section>
 
     <section class="card" id="talk">
-      <h2>Talk to your SuperWho</h2>
-      <p class="lead">Ask about this sample account. I answer from the information on this page. Questions are logged as a demo test, and nobody is pinged.</p>
+      <h2>Talk with Dr. Gina's Care Concierge</h2>
+      <p class="lead">Ask about this sample account. Answers come from the information on this page. Questions are logged as a demo test, and nobody is pinged.</p>
       <div class="chips" id="suggest"></div>
       <div class="thread" id="thread"></div>
       <label class="field" for="swAskInput">Your question</label>
@@ -400,17 +603,81 @@ footer {
       <h2>How it would work</h2>
       <ol class="steps">
         <li><strong>You would see only your own information</strong><span>A private login would open a dashboard of your billing, services, orders, and the dates you spoke with the clinic.</span></li>
-        <li><strong>The numbers stay current</strong><span>A SuperWho agent reads clinic payment exports (Zelle, bank, and other processors) and the client list, matches them, and refreshes the data file this page loads, on a schedule.</span></li>
+        <li><strong>The numbers stay current</strong><span>Clinic payment exports (Zelle, bank, and other processors) and the client list are matched, and the data file this page loads can be refreshed on a schedule.</span></li>
         <li><strong>Reach-outs follow your preferences</strong><span>Reminders and other messages go out only after the clinic approves them, and only in the ways you agreed to here.</span></li>
-        <li><strong>The agent stays in its lane</strong><span>It answers billing and scheduling questions only. Anything medical is passed to Dr. Gina's team.</span></li>
+        <li><strong>Dr. Gina's Care Concierge stays in its lane</strong><span>It answers billing and scheduling questions only. Anything medical is passed to Dr. Gina's team.</span></li>
         <li><strong>Real data needs a real login</strong><span>A live version for real clients would need a proper secure login, not just a private link, because this is health-adjacent information. Medical notes would stay off these pages until that kind of login is in place.</span></li>
       </ol>
     </section>
 
-    <footer>Example data, not real clients. SuperWho demo for The Prevent Clinic.</footer>
+    <footer>Example data, not real clients. Dr. Gina's Care Concierge demo for The Prevent Clinic.</footer>
   </div>
 </div>
-<button type="button" class="sw-talk-sticky" id="swTalkOpen" hidden>Talk to your SuperWho</button>
+
+<div class="sw-orb-float" id="swOrbFloat" hidden><button type="button" class="sw-orb-btn" id="swOrbFloatBtn" aria-label="Tap to talk with Dr. Gina's Care Concierge">
+  <span class="sw-orb" aria-hidden="true">
+    <svg class="sw-ring sw-ring-a" viewBox="0 0 80 80" width="80" height="80">
+      <defs>
+        <linearGradient id="carefloat-ring-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF4B8" stop-opacity="0.15"/>
+          <stop offset="35%" stop-color="#FFE27A" stop-opacity="0.95"/>
+          <stop offset="65%" stop-color="#E09010" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#FFF4B8" stop-opacity="0.9"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="40" cy="40" rx="35" ry="15" transform="rotate(-20 40 40)" fill="none" stroke="url(#carefloat-ring-a)" stroke-width="1.35"/>
+    </svg>
+    <svg class="sw-ring sw-ring-b" viewBox="0 0 80 80" width="80" height="80">
+      <defs>
+        <linearGradient id="carefloat-ring-b" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E09010" stop-opacity="0.15"/>
+          <stop offset="40%" stop-color="#F0C040" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#FFF4B8" stop-opacity="0.25"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="40" cy="40" rx="31" ry="17" transform="rotate(32 40 40)" fill="none" stroke="url(#carefloat-ring-b)" stroke-width="1.15" stroke-dasharray="2.5 5.5"/>
+    </svg>
+    <span class="sw-orb-core">
+      <svg class="sw-brain" viewBox="0 0 64 64" width="36" height="36">
+        <defs>
+          <linearGradient id="carefloat-brain" x1="0.25" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#FFFDF2"/>
+            <stop offset="55%" stop-color="#FFF0B8"/>
+            <stop offset="100%" stop-color="#F6D25A"/>
+          </linearGradient>
+          <filter id="carefloat-bloom" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="0.9" result="g"/>
+            <feMerge>
+              <feMergeNode in="g"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#carefloat-bloom)" stroke="#2A1800" stroke-linejoin="round" stroke-linecap="round">
+          <path fill="url(#carefloat-brain)" stroke-width="1.9"
+            d="M31 16.5c-7.4-3-16.2-1.2-18 7-1.2 5.4.8 10 4 12.8-3 2.6-3.2 8 .8 11 3.6 2.6 9.2 2.8 12.6.2.8-2.2 1-7.4 1-18.4V16.5z"/>
+          <path fill="url(#carefloat-brain)" stroke-width="1.9"
+            d="M33 16.5c7.4-3 16.2-1.2 18 7 1.2 5.4-.8 10-4 12.8 3 2.6 3.2 8-.8 11-3.6 2.6-9.2 2.8-12.6.2-.8-2.2-1-7.4-1-18.4V16.5z"/>
+          <g fill="none" stroke="#2A1800" stroke-width="1.7" opacity="0.8">
+            <path d="M30.6 24c-5.4-1-9.2.6-12.2 3.4"/>
+            <path d="M30.4 33c-5.2.4-9 2.2-11.4 5.2"/>
+            <path d="M33.4 24c5.4-1 9.2.6 12.2 3.4"/>
+            <path d="M33.6 33c5.2.4 9 2.2 11.4 5.2"/>
+          </g>
+        </g>
+      </svg>
+    </span>
+  </span>
+</button></div>
+
+<div class="pay-modal" id="payModal" hidden>
+  <div class="pay-sheet" role="dialog" aria-labelledby="payTitle" aria-modal="true">
+    <h2 id="payTitle">Pay now (demo)</h2>
+    <p class="lead">In a live page, this would open Dr. Gina's own Square payment link so you could pay your balance. This is a demo, and nothing is charged. No card details are collected here.</p>
+    <p class="pay-balance" id="payModalAmount"></p>
+    <button type="button" class="btn" id="payModalClose">Close</button>
+  </div>
+</div>
 
 <script>
   try { localStorage.setItem("sw_track_test", "1"); } catch (e) {}
@@ -682,6 +949,371 @@ function statusPill(status) {
   return n;
 }
 
+window.PreventVoice = (function () {
+  var TTS_API = "https://superwho-chat.fly.dev/api/tts";
+  var VOICE_ARM_KEY = "sw_voice_ab";
+  var VOICE_ARMS = ["jessica", "eric"];
+  var SESSION_KEY = "sw_prevent_demo_session";
+  var MAX_CHARS = 600;
+  var sid = null;
+  try { sid = sessionStorage.getItem(SESSION_KEY); } catch (err) {}
+  if (!sid) {
+    sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, "");
+    try { sessionStorage.setItem(SESSION_KEY, sid); } catch (err) {}
+  }
+
+  function getVoiceArm() {
+    var arm = null;
+    try { arm = localStorage.getItem(VOICE_ARM_KEY); } catch (err) {}
+    if (arm === "jessica" || arm === "eric") return arm;
+    var pick = 0;
+    try {
+      if (crypto.getRandomValues) pick = crypto.getRandomValues(new Uint8Array(1))[0] % 2;
+      else pick = Math.random() < 0.5 ? 0 : 1;
+    } catch (err) { pick = Math.random() < 0.5 ? 0 : 1; }
+    arm = VOICE_ARMS[pick];
+    try { localStorage.setItem(VOICE_ARM_KEY, arm); } catch (err) {}
+    return arm;
+  }
+  function rememberVoiceArm(arm) {
+    if (arm === "jessica" || arm === "eric") {
+      try { localStorage.setItem(VOICE_ARM_KEY, arm); } catch (err) {}
+    }
+  }
+
+  var speakGen = 0;
+  var speakQueue = [];
+  var pickedVoice = null;
+  var ttsAudio = null;
+  var ttsUrl = null;
+  var ttsPlaying = false;
+  var rec = null;
+  var listening = false;
+  var recOpen = false;
+  var onTranscript = null;
+  var stateCb = null;
+  var lastInterim = "";
+
+  function canSpeak() {
+    try { return !!(window.speechSynthesis && window.SpeechSynthesisUtterance); } catch (err) { return false; }
+  }
+  var SR = null;
+  try { SR = window.SpeechRecognition || window.webkitSpeechRecognition; } catch (err) {}
+
+  function isSpeaking() {
+    try {
+      return !!ttsPlaying || !!(window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending));
+    } catch (err) { return !!ttsPlaying; }
+  }
+  function currentState() {
+    if (listening || recOpen) return "listening";
+    if (isSpeaking()) return "speaking";
+    return "idle";
+  }
+  function emit() {
+    if (stateCb) {
+      try { stateCb(currentState()); } catch (err) {}
+    }
+  }
+
+  function stopTtsAudio() {
+    ttsPlaying = false;
+    if (ttsAudio) {
+      try {
+        ttsAudio.onended = null;
+        ttsAudio.onerror = null;
+        ttsAudio.onplay = null;
+        ttsAudio.pause();
+        ttsAudio.removeAttribute("src");
+        ttsAudio.load();
+      } catch (err) {}
+      ttsAudio = null;
+    }
+    if (ttsUrl) { try { URL.revokeObjectURL(ttsUrl); } catch (err) {} ttsUrl = null; }
+  }
+
+  function cancel() {
+    speakGen += 1;
+    speakQueue = [];
+    stopTtsAudio();
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
+    emit();
+  }
+
+  function stripForSpeech(text) {
+    var s = String(text || "");
+    s = s.replace(/```[\s\S]*?```/g, " ");
+    s = s.replace(/`([^`]+)`/g, "$1");
+    try {
+      s = s.replace(/\p{Extended_Pictographic}/gu, "");
+      s = s.replace(/\p{Emoji_Presentation}/gu, "");
+    } catch (err) {
+      s = s.replace(/[\uD83C-\uDBFF][\uDC00-\uDFFF]/g, "");
+    }
+    s = s.replace(/[\uFE0F\u200D]/g, "");
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function splitSentences(text) {
+    var parts = [], buf = "";
+    for (var i = 0; i < text.length; i++) {
+      buf += text[i];
+      var end = /[.!?]/.test(text[i]) && (i === text.length - 1 || /\s/.test(text[i + 1]));
+      if (end || text[i] === "\n") {
+        var t = buf.replace(/\s+/g, " ").trim();
+        if (t) parts.push(t);
+        buf = "";
+      }
+    }
+    var t = buf.replace(/\s+/g, " ").trim();
+    if (t) parts.push(t);
+    return parts.length ? parts : [text];
+  }
+
+  function chunkText(cleaned, max) {
+    var sentences = splitSentences(cleaned);
+    var chunks = [], buf = "";
+    sentences.forEach(function (s) {
+      var next = buf ? buf + " " + s : s;
+      if (next.length <= max) buf = next;
+      else {
+        if (buf) chunks.push(buf);
+        if (s.length <= max) buf = s;
+        else {
+          for (var i = 0; i < s.length; i += max) chunks.push(s.slice(i, i + max));
+          buf = "";
+        }
+      }
+    });
+    if (buf) chunks.push(buf);
+    return chunks.length ? chunks : [cleaned.slice(0, max)];
+  }
+
+  function scoreVoice(v) {
+    var name = ((v && v.name) || "") + " " + ((v && v.voiceURI) || "");
+    var lang = ((v && v.lang) || "").toLowerCase();
+    var isEn = /^en([-_]|$)/.test(lang) || /english/i.test(name);
+    if (!isEn) return -1;
+    var s = 0;
+    if (/natural/i.test(name)) s += 100;
+    if (/neural/i.test(name)) s += 90;
+    if (/\benhanced\b/i.test(name)) s += 80;
+    if (/premium/i.test(name)) s += 80;
+    if (/\bsiri\b/i.test(name)) s += 85;
+    if (/google us english/i.test(name)) s += 70;
+    if (/samantha/i.test(name) && /enhanced/i.test(name)) s += 75;
+    if (/online\s*\(natural\)/i.test(name)) s += 100;
+    if (v.localService && /^en-us/i.test(lang)) s += 15;
+    if (/^en-us/i.test(lang)) s += 10;
+    if (/compact|eloquence|espeak|robot/i.test(name)) s -= 50;
+    return s;
+  }
+  function pickVoice(voices) {
+    var list = voices || [];
+    var ranked = [];
+    for (var i = 0; i < list.length; i++) {
+      var sc = scoreVoice(list[i]);
+      if (sc >= 0) ranked.push({ v: list[i], s: sc });
+    }
+    ranked.sort(function (a, b) { return b.s - a.s; });
+    if (ranked.length && ranked[0].s >= 70) return ranked[0].v;
+    for (i = 0; i < ranked.length; i++) {
+      if (ranked[i].v.localService && /^en-us/i.test(ranked[i].v.lang || "")) return ranked[i].v;
+    }
+    for (i = 0; i < ranked.length; i++) {
+      if (/^en-us/i.test(ranked[i].v.lang || "")) return ranked[i].v;
+    }
+    return ranked.length ? ranked[0].v : null;
+  }
+  function whenVoicesReady(cb) {
+    var called = false;
+    function finish(force) {
+      var vs = [];
+      try { vs = speechSynthesis.getVoices() || []; } catch (err) {}
+      if (!vs.length && !force) return false;
+      if (called) return true;
+      called = true;
+      cb(vs);
+      return true;
+    }
+    try { speechSynthesis.getVoices(); } catch (err) {}
+    if (finish(false)) return;
+    try {
+      if (speechSynthesis.addEventListener) {
+        speechSynthesis.addEventListener("voiceschanged", function () { finish(false); });
+      } else {
+        speechSynthesis.onvoiceschanged = function () { finish(false); };
+      }
+    } catch (err) {}
+    var n = 0;
+    var timer = setInterval(function () {
+      n += 1;
+      if (finish(false) || n >= 20) {
+        clearInterval(timer);
+        if (!called) finish(true);
+      }
+    }, 100);
+  }
+
+  function speakDeviceChunks(chunks, gen) {
+    speakQueue = chunks.slice();
+    whenVoicesReady(function (voices) {
+      if (gen !== speakGen) return;
+      pickedVoice = pickVoice(voices);
+      setTimeout(function () {
+        if (gen !== speakGen) return;
+        speakDeviceNext(gen);
+      }, 60);
+    });
+  }
+  function speakDeviceNext(gen) {
+    if (gen !== speakGen) { emit(); return; }
+    if (!speakQueue.length) { emit(); return; }
+    var sentence = speakQueue.shift();
+    try {
+      var u = new SpeechSynthesisUtterance(sentence);
+      if (pickedVoice) u.voice = pickedVoice;
+      u.lang = (pickedVoice && pickedVoice.lang) || "en-US";
+      u.rate = 0.96;
+      u.pitch = 1.0;
+      u.onstart = emit;
+      u.onend = function () { speakDeviceNext(gen); };
+      u.onerror = function () { speakDeviceNext(gen); };
+      speechSynthesis.speak(u);
+      emit();
+    } catch (err) { speakDeviceNext(gen); }
+  }
+
+  function playElevenChunk(chunks, index, gen) {
+    if (gen !== speakGen) { emit(); return; }
+    if (index >= chunks.length) { emit(); return; }
+    var text = chunks[index];
+    fetch(TTS_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: text, sessionId: sid, voice: getVoiceArm() })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("tts");
+      rememberVoiceArm(r.headers.get("X-SW-Voice-Arm"));
+      return r.blob();
+    }).then(function (blob) {
+      if (gen !== speakGen) return;
+      if (!blob || blob.size < 64) throw new Error("empty");
+      var typ = (blob.type || "").toLowerCase();
+      if (typ && typ.indexOf("audio") !== 0 && typ.indexOf("octet-stream") === -1) throw new Error("not-audio");
+      stopTtsAudio();
+      ttsUrl = URL.createObjectURL(blob);
+      ttsAudio = new Audio(ttsUrl);
+      ttsAudio.onplay = function () { ttsPlaying = true; emit(); };
+      ttsAudio.onended = function () {
+        ttsPlaying = false;
+        playElevenChunk(chunks, index + 1, gen);
+      };
+      ttsAudio.onerror = function () {
+        ttsPlaying = false;
+        speakDeviceChunks(chunks.slice(index), gen);
+      };
+      var p = ttsAudio.play();
+      if (p && p.then) {
+        p.then(function () { ttsPlaying = true; emit(); }).catch(function () {
+          speakDeviceChunks(chunks.slice(index), gen);
+        });
+      } else {
+        ttsPlaying = true;
+        emit();
+      }
+    }).catch(function () {
+      if (gen !== speakGen) return;
+      speakDeviceChunks(chunks.slice(index), gen);
+    });
+  }
+
+  function speak(text) {
+    var cleaned = stripForSpeech(text);
+    if (!cleaned) return;
+    stopListening({ silent: true });
+    speakGen += 1;
+    var gen = speakGen;
+    speakQueue = [];
+    stopTtsAudio();
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
+    var chunks = chunkText(cleaned, MAX_CHARS);
+    emit();
+    playElevenChunk(chunks, 0, gen);
+  }
+
+  function resetMicUi() {
+    listening = false;
+    recOpen = false;
+    emit();
+  }
+  function stopListening(opts) {
+    opts = opts || {};
+    listening = false;
+    if (rec && recOpen) {
+      try { rec.stop(); } catch (err) {}
+    }
+    if (!opts.silent) resetMicUi();
+  }
+  function startListening(cb) {
+    if (!SR) return false;
+    onTranscript = cb;
+    if (!rec) {
+      rec = new SR();
+      rec.lang = "en-US";
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.onresult = function (ev) {
+        var finalText = "";
+        var interim = "";
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var piece = ev.results[i][0] && ev.results[i][0].transcript ? ev.results[i][0].transcript : "";
+          if (ev.results[i].isFinal) finalText += piece;
+          else interim += piece;
+        }
+        lastInterim = (finalText || interim || "").trim();
+        if (finalText && onTranscript) {
+          var said = finalText.trim();
+          lastInterim = "";
+          recOpen = false;
+          listening = false;
+          emit();
+          onTranscript(said);
+        }
+      };
+      rec.onend = function () {
+        recOpen = false;
+        var leftover = lastInterim;
+        lastInterim = "";
+        listening = false;
+        emit();
+        if (leftover && onTranscript) onTranscript(leftover);
+      };
+      rec.onerror = function () { recOpen = false; resetMicUi(); };
+    }
+    cancel();
+    listening = true;
+    recOpen = true;
+    lastInterim = "";
+    emit();
+    try { rec.start(); return true; }
+    catch (err) { recOpen = false; resetMicUi(); return false; }
+  }
+
+  return {
+    speak: speak,
+    cancel: cancel,
+    startListening: startListening,
+    stopListening: stopListening,
+    isSpeaking: isSpeaking,
+    isListening: function () { return !!(listening || recOpen); },
+    canListen: function () { return !!SR; },
+    canSpeak: canSpeak,
+    onState: function (cb) { stateCb = cb; emit(); },
+    state: currentState
+  };
+})();
+
 (function () {
   var PREFS_KEY = window.PREFS_KEY;
   var ASKS_KEY = window.ASKS_KEY;
@@ -777,7 +1409,100 @@ function statusPill(status) {
   function showMain(show) {
     $("appMain").hidden = !show;
     $("prefsFirst").hidden = show;
-    $("swTalkOpen").hidden = !show;
+    var flt = $("swOrbFloat");
+    if (flt && !show) flt.hidden = true;
+  }
+
+  function heardKey() {
+    return "sw-prevent-care-heard-" + currentClient().id;
+  }
+  function hasHeard() {
+    try { return sessionStorage.getItem(heardKey()) === "1"; } catch (err) { return false; }
+  }
+  function markHeard() {
+    try { sessionStorage.setItem(heardKey(), "1"); } catch (err) {}
+  }
+  function clientGreeting() {
+    var c = currentClient();
+    var lastVisit = c.spoke && c.spoke.length ? fmtDate(c.spoke[c.spoke.length - 1]) : "not on file";
+    var services = joinList((c.services || []).map(function (s) { return s.toLowerCase(); }));
+    var items = joinList((c.items || []).map(function (s) { return s.toLowerCase(); }));
+    var payLine = c.balance > 0
+      ? " To take care of the balance, use Pay now on this page."
+      : " No balance is due on this sample account.";
+    return "Hello, and welcome. I'm Dr. Gina's Care Concierge. Here's a plain look at this sample account. "
+      + "You're in the " + c.program + ", which started " + fmtDate(c.start) + ". "
+      + "Services so far include " + services + ". "
+      + "Recent orders on file are " + items + ". "
+      + "You last spoke with the clinic on " + lastVisit + ". "
+      + "You've paid " + usd(c.paid) + " of " + usd(c.billed) + " billed, so the balance is " + usd(c.balance) + ". "
+      + "Your next payment: " + c.upcoming + " "
+      + "I can help with billing and scheduling questions." + payLine
+      + " For anything medical, I'll pass that to Dr. Gina's team.";
+  }
+  function setOrbStatus(text) {
+    var el = $("orbStatus");
+    if (el) el.textContent = text;
+  }
+  function syncOrbUi(state) {
+    ["swOrbBtn", "swOrbFloatBtn"].forEach(function (id) {
+      var b = $(id);
+      if (!b) return;
+      b.classList.toggle("is-speaking", state === "speaking");
+      b.classList.toggle("is-listening", state === "listening");
+    });
+    if (state === "speaking") setOrbStatus("Speaking");
+    else if (state === "listening") setOrbStatus("Listening. Go ahead.");
+    else if (hasHeard()) setOrbStatus("Tap to ask a question, or to hear this account again");
+    else setOrbStatus("Tap to hear your account");
+  }
+  function speakNow(text) {
+    if (window.PreventVoice) window.PreventVoice.speak(text);
+  }
+  function playWelcome() {
+    var text = clientGreeting();
+    addBubble("who", text);
+    markHeard();
+    speakNow(text);
+  }
+  function handleOrbTap() {
+    var v = window.PreventVoice;
+    if (!v) return;
+    if (v.isSpeaking()) { v.cancel(); return; }
+    if (v.isListening()) { v.stopListening(); return; }
+    if (!hasHeard()) { playWelcome(); return; }
+    if (v.canListen()) {
+      var ok = v.startListening(function (said) { if (said) ask(said); });
+      if (!ok) setOrbStatus("Voice input is not available in this browser. You can type a question below.");
+    } else {
+      setOrbStatus("Voice input is not available in this browser. You can type a question below.");
+      var box = $("swAskInput");
+      if (box) { $("talk").scrollIntoView({ behavior: "smooth", block: "start" }); box.focus(); }
+    }
+  }
+  function bindOrb() {
+    var v = window.PreventVoice;
+    if (v) v.onState(syncOrbUi);
+    ["swOrbBtn", "swOrbFloatBtn"].forEach(function (id) {
+      var b = $(id);
+      if (b) b.addEventListener("click", handleOrbTap);
+    });
+    if ("IntersectionObserver" in window && $("orbCard") && $("swOrbFloat")) {
+      var io = new IntersectionObserver(function (entries) {
+        if ($("appMain").hidden) { $("swOrbFloat").hidden = true; return; }
+        var vis = entries[0] && entries[0].isIntersecting;
+        $("swOrbFloat").hidden = !!vis;
+      }, { threshold: 0.35 });
+      io.observe($("orbCard"));
+    }
+    var modal = $("payModal");
+    var close = $("payModalClose");
+    if (close) close.addEventListener("click", function () { modal.hidden = true; });
+    if (modal) modal.addEventListener("click", function (ev) { if (ev.target === modal) modal.hidden = true; });
+  }
+  function openPayModal(balance) {
+    $("payModalAmount").textContent = "Sample balance: " + usd(balance);
+    $("payModal").hidden = false;
   }
 
   function renderDash() {
@@ -814,13 +1539,11 @@ function statusPill(status) {
     var payBlock = $("payBlock");
     payBlock.innerHTML = "";
     if (c.balance > 0) {
-      var btn = el("button", "btn secondary", "Pay balance (placeholder)");
+      var btn = el("button", "btn", "Pay now (demo)");
       btn.type = "button";
-      var note = el("p", "lead", "The Pay balance button is a placeholder. It does not take payment.");
+      var note = el("p", "lead", "Pay now is a demo button. It does not take payment, and it would use Dr. Gina's own Square payment link in a live page.");
       note.style.marginTop = "12px";
-      btn.addEventListener("click", function () {
-        note.textContent = "Nothing was charged. This is a placeholder, and the demo does not collect card details or process a payment.";
-      });
+      btn.addEventListener("click", function () { openPayModal(c.balance); });
       payBlock.appendChild(btn);
       payBlock.appendChild(note);
     } else {
@@ -875,7 +1598,7 @@ function statusPill(status) {
 
   function addBubble(kind, text) {
     var box = el("div", "bubble " + kind);
-    box.appendChild(el("div", "who-lbl", kind === "you" ? "You" : "SuperWho"));
+    box.appendChild(el("div", "who-lbl", kind === "you" ? "You" : "Dr. Gina's Care Concierge"));
     box.appendChild(el("div", "", text));
     $("thread").appendChild(box);
     box.scrollIntoView({ block: "nearest" });
@@ -904,6 +1627,7 @@ function statusPill(status) {
     var reply = answerClient(q, c);
     addBubble("you", q);
     addBubble("who", reply);
+    speakNow(reply);
     $("swAskInput").value = "";
     status.classList.remove("is-error");
     status.textContent = "Logged as a demo test.";
@@ -936,7 +1660,9 @@ function statusPill(status) {
       clientId = $("clientPick").value;
       $("thread").innerHTML = "";
       $("swAskStatus").textContent = "";
+      if (window.PreventVoice) window.PreventVoice.cancel();
       enterForClient();
+      syncOrbUi(window.PreventVoice ? window.PreventVoice.state() : "idle");
     });
     $("prefsFirstSave").addEventListener("click", function () {
       var prefs = readPrefsFields($("prefsFirstFields"), "first_");
@@ -949,6 +1675,7 @@ function statusPill(status) {
       savePrefs(prefs, $("prefsFirstStatus"));
       showMain(true);
       renderDash();
+      playWelcome();
     });
     $("prefsEditSave").addEventListener("click", function () {
       var prefs = readPrefsFields($("prefsEditFields"), "edit_");
@@ -981,10 +1708,7 @@ function statusPill(status) {
         ask($("swAskInput").value);
       }
     });
-    $("swTalkOpen").addEventListener("click", function () {
-      $("talk").scrollIntoView({ behavior: "smooth", block: "start" });
-      setTimeout(function () { $("swAskInput").focus(); }, 300);
-    });
+    bindOrb();
   }
 
   function boot(nextData, fromFile) {
