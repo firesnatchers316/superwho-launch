@@ -1754,11 +1754,17 @@ function swIntentClient(q) {
     var th = swScore(tokens, SW_CLIENT_INTENTS.thanks);
     if (th >= 4) return "thanks";
   }
-  if (/\b(what can you do|how can you help|what do you do|help me)\b/.test(norm(q))) return "help";
+  if (swValueQ(q)) return "help";
   var order = ["showall", "guide", "pay", "overview", "owe", "nextpay", "payments", "services", "orders", "spoke", "prefs", "status", "start", "thanks", "help"];
   return swPickIntent(tokens, SW_CLIENT_INTENTS, order, 3);
 }
 
+function swValueQ(q) {
+  var s = String(q || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  if (/\b(what can you do|what do you do|what are you for|what is this for|whats this for|what are you|who are you|how (can|do|does|will|would|could) (you|this|it) help|how do you help|help me|why should i (use|hire|trust|pay for) (you|this)|whats in it for me|what is in it for me|how are you useful|what good are you|what value|your value|the value|what (are|is) the benefits?|benefits?|how does (this|it) benefit|why (do|would) i need (you|this)|what can this do|tell me about (you|yourself)|what do you offer|how can you assist)\b/.test(s)) return true;
+  if (/^(help|help please|please help|options|what can i ask)$/.test(s)) return true;
+  return false;
+}
 function swIntentOwner(q, clients) {
   var tokens = swTokens(q);
   if (!tokens.length) return null;
@@ -1768,13 +1774,15 @@ function swIntentOwner(q, clients) {
     if (swScore(tokens, SW_OWNER_INTENTS.greeting) >= 3) return "greeting";
     if (swScore(tokens, SW_OWNER_INTENTS.thanks) >= 4) return "thanks";
   }
-  if (/\b(what can you do|how can you help|what do you do|help me)\b/.test(norm(q))) return "help";
+  if (swValueQ(q)) return "help";
   var order = ["showall", "guide", "overdue", "followup", "recv", "asks", "how", "thanks", "help"];
   return swPickIntent(tokens, SW_OWNER_INTENTS, order, 3);
 }
 
 var SW_CLIENT_FALLBACK = "I didn't catch that. You can ask about your balance, payments, visit dates or contact preferences.";
-var SW_OWNER_FALLBACK = "I didn't catch that. You can ask about balances, overdue clients, payments or contact preferences.";
+var SW_OWNER_FALLBACK = "I didn't catch that. I'm here to take payment follow-ups off your plate. I track every payment and reach out to clients for you by email, text, or a phone call. Tap Who's overdue, Receivables, or How it works, or ask me about any client.";
+var SW_OWNER_PITCH_SPEECH = "Here's how I help you. My job is to take payment follow-ups off your plate. I track every payment, so you always know who's paid and who's behind. When someone falls behind, I reach out to them for you by email, by text, or with a phone call myself, whichever you prefer. I keep them informed and send them an easy pay link, so it's simple for them to pay. And I give you a short daily summary, so you can focus on your patients. Want me to show you who's overdue?";
+var SW_OWNER_PITCH_DISPLAY = "My job is to take payment follow-ups off your plate. I track every payment, so you always know who's paid and who's behind. When someone falls behind, I reach out for you by email, by text, or with a phone call myself, whichever you prefer. I keep them informed and send an easy pay link, so it's simple to pay. You get a short daily summary, so you can focus on your patients.";
 
 function speechUpcomingLine(c) {
   var u = String((c && c.upcoming) || "");
@@ -1922,8 +1930,9 @@ function routeOwner(q, data) {
   var r = { kind: kind || "fallback", q: q };
   var t = totals(clients);
   if (!s) {
-    r.display = "Ask about the sample roster, such as who is overdue, who needs follow-up, totals, or what clients are asking.";
-    r.speech = "What would you like to know? You can ask who's overdue, about receivables, or about any client.";
+    r.kind = "help";
+    r.display = SW_OWNER_PITCH_DISPLAY;
+    r.speech = SW_OWNER_PITCH_SPEECH;
     r.card = { display: r.display };
     return r;
   }
@@ -1938,15 +1947,15 @@ function routeOwner(q, data) {
   if (kind === "showall") { r.action = "showall"; r.display = "Here's everything."; r.speech = "Okay, here's everything. Tap Guide me to go back to the simple view."; return r; }
   if (kind === "guide") { r.action = "guide"; r.display = "Back to the guided view."; r.speech = "Okay, back to the simple view. What would you like to look at?"; return r; }
   if (kind === "greeting") {
-    r.display = "Hi Dr. Gina! What can I help with?"; r.speech = "Hi Dr. Gina! What can I help you with? You can ask who's overdue, about receivables, or about any client.";
+    r.display = "Hi Dr. Gina! I'm here to take payment follow-ups off your plate."; r.speech = "Hi Dr. Gina! I'm here to take payment follow-ups off your plate. Want me to show you who's overdue?";
     r.card = { display: r.display };
     return r;
   }
   if (kind === "thanks") { r.display = "You're welcome!"; r.speech = "You're welcome! Anything else you'd like to see?"; r.card = { display: r.display }; return r; }
   if (kind === "help") {
-    r.display = "I can show who's overdue, who needs follow-up, the receivables picture, what clients are asking, and details on any sample client.";
-    r.speech = "I can show you who's overdue, who needs follow-up, the receivables picture, and what clients are asking. You can also ask about any client by name. What would you like to see?";
-    r.card = { display: r.display };
+    r.display = SW_OWNER_PITCH_DISPLAY;
+    r.speech = SW_OWNER_PITCH_SPEECH;
+    r.card = { card: "pitch", display: r.display };
     return r;
   }
   if (kind === "client") {
@@ -3315,10 +3324,15 @@ window.PreventVoice = (function () {
     asks: "What are clients asking about?"
   };
 
+  var greetedThisLoad = false;
   function hasHeard() {
+    return greetedThisLoad;
+  }
+  function hasHeardStored() {
     try { return sessionStorage.getItem("sw-prevent-owner-heard") === "1"; } catch (err) { return false; }
   }
   function markHeard() {
+    greetedThisLoad = true;
     try { sessionStorage.setItem("sw-prevent-owner-heard", "1"); } catch (err) {}
   }
   function isYes(s) {
@@ -3379,8 +3393,11 @@ window.PreventVoice = (function () {
     if (kind === "asks") {
       return q + '<p class="kicker">What clients are asking</p><h3>A daily summary</h3><p>' + swEsc(step.display) + '</p>';
     }
+    if (kind === "pitch") {
+      return q + '<p class="kicker">How I help you</p><h3>Follow-ups off your plate</h3><p>' + swEsc(step.display || "") + '</p><div class="focus-actions"><button type="button" class="btn secondary" data-chip="Who\'s overdue?">Show me who\'s overdue</button></div>';
+    }
     if (kind === "fallback") {
-      return q + '<p class="kicker">I didn\'t catch that</p><h3>Try one of these</h3><p>You can ask about balances, overdue clients, payments or contact preferences.</p><div class="focus-menu">' + ["Who's overdue?", "Receivables", "How it works"].map(function (l) { return '<button type="button" data-chip="' + swEsc(l) + '"><strong>' + swEsc(l) + '</strong></button>'; }).join("") + '</div>';
+      return q + '<p class="kicker">I didn\'t catch that</p><h3>Here\'s how I help</h3><p>I take payment follow-ups off your plate. I track every payment and reach out to clients for you by email, text, or a phone call. Try one of these, or ask me about any client.</p><div class="focus-menu">' + ["Who's overdue?", "Receivables", "How it works"].map(function (l) { return '<button type="button" data-chip="' + swEsc(l) + '"><strong>' + swEsc(l) + '</strong></button>'; }).join("") + '</div>';
     }
     return q + '<p>' + swEsc(step.display || "") + '</p>';
   }
@@ -3432,7 +3449,7 @@ window.PreventVoice = (function () {
     if (r.action === "guide") swSetShowAll(false);
     addBubble("who", r.display);
     if (r.card && !swIsShowAll()) { r.card.q = q; showStepCard(r.card); }
-    if (r.kind === "followup" || r.kind === "recv") pendingYes = "overdue";
+    if (r.kind === "followup" || r.kind === "recv" || r.kind === "help" || r.kind === "greeting") pendingYes = "overdue";
     else if (r.kind === "asks") pendingYes = "recv";
     speakReply(r.speech);
     return r;
@@ -3529,6 +3546,13 @@ window.PreventVoice = (function () {
     startMic();
   }
   function playGreetingNow() { playOwnerGreeting(); }
+  function showWelcomeOnLoad() {
+    if (swIsShowAll()) return;
+    var steps = ownerGreetingSteps(data);
+    var html = '<p class="kicker">Client Care Specialist</p><h3>Hi Dr. Gina, welcome!</h3><p>I\'m your Client Care Specialist. ' + swEsc(steps[0].display) + '</p><p>' + swEsc(steps[1].display) + '</p><p class="lead">Tap the orb to hear me, or tap Who\'s overdue, Receivables, or How it works.</p>';
+    swShowFocusCard(html);
+    document.body.classList.remove("is-focusing");
+  }
   function handleOrbTap() { startVoiceSession(); }
 
   function syncFloat() {
@@ -3602,6 +3626,7 @@ window.PreventVoice = (function () {
     });
     swMicInit({ onHeard: onHeard, setConversation: function (on) { conversationOn = on; } });
     bindOrb();
+    showWelcomeOnLoad();
   }
 
   function renderAll() {
