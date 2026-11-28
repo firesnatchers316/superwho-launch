@@ -2493,6 +2493,7 @@ window.PreventVoice = (function () {
         ttsAudio.onerror = null;
         ttsAudio.onplay = null;
         ttsAudio.ontimeupdate = null;
+        ttsAudio.onplaying = null;
         ttsAudio.pause();
       } catch (err) {}
     }
@@ -2619,6 +2620,7 @@ window.PreventVoice = (function () {
 
   function speakDeviceChunks(chunks, gen, base) {
     base = base || 0;
+    try { if (audioEl) audioEl.pause(); } catch (err) {}
     speakQueue = chunks.map(function (c, k) { return { t: c, i: base + k }; });
     whenVoicesReady(function (voices) {
       if (gen !== speakGen) return;
@@ -2650,8 +2652,24 @@ window.PreventVoice = (function () {
       };
       u.onend = function () { fireMarksUpTo(gen, item.i, 1); speakDeviceNext(gen); };
       u.onerror = function () { fireMarksUpTo(gen, item.i, 1); speakDeviceNext(gen); };
+      var began = false;
+      var on0 = u.onstart;
+      u.onstart = function () { began = true; on0(); };
       speechSynthesis.speak(u);
       emit();
+      setTimeout(function () {
+        if (began || gen !== speakGen) return;
+        var endFn = u.onend, errFn = u.onerror;
+        u.onend = u.onerror = null;
+        try { speechSynthesis.cancel(); } catch (err) {}
+        var u2 = new SpeechSynthesisUtterance(sentence);
+        u2.lang = "en-US";
+        u2.rate = 0.96;
+        u2.onstart = u.onstart;
+        u2.onend = endFn;
+        u2.onerror = errFn;
+        try { speechSynthesis.speak(u2); } catch (err2) { speakDeviceNext(gen); }
+      }, 1500);
     } catch (err) { fireMarksUpTo(gen, item.i, 1); speakDeviceNext(gen); }
   }
 
@@ -2671,7 +2689,7 @@ window.PreventVoice = (function () {
         rq.onsuccess = function () { resolve(rq.result); };
         rq.onerror = function () { resolve(null); };
         rq.onblocked = function () { resolve(null); };
-        setTimeout(function () { resolve(null); }, 1500);
+        setTimeout(function () { resolve(null); }, 600);
       } catch (err) { resolve(null); }
     });
     return idbP;
@@ -2680,6 +2698,7 @@ window.PreventVoice = (function () {
     return idb().then(function (db) {
       if (!db) return null;
       return new Promise(function (resolve) {
+        setTimeout(function () { resolve(null); }, 400);
         try {
           var rq = db.transaction("clips", "readonly").objectStore("clips").get(key);
           rq.onsuccess = function () {
@@ -2713,7 +2732,7 @@ window.PreventVoice = (function () {
     } else {
       until = Date.now() + 61000;
     }
-    try { localStorage.setItem(LIMIT_KEY, String(until)); } catch (err) {}
+
   }
   function fetchClip(text) {
     var arm = getVoiceArm();
@@ -2721,7 +2740,6 @@ window.PreventVoice = (function () {
     if (memCache[key]) { lastTts = { status: "cache" }; return Promise.resolve(memCache[key]); }
     return idbGet(key).then(function (hit) {
       if (hit && hit.size > 64) { memCache[key] = hit; lastTts = { status: "cache-db" }; return hit; }
-      if (Date.now() < limitedUntil()) { lastTts = { status: "limited-skip" }; throw new Error("limited"); }
       return fetch(TTS_API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -2732,7 +2750,6 @@ window.PreventVoice = (function () {
           if (r.status === 429) {
             return r.json().catch(function () { return {}; }).then(function (j) {
               lastTts.error = j && j.error;
-              noteLimit(j && j.error);
               throw new Error("tts-429");
             });
           }
@@ -2757,44 +2774,55 @@ window.PreventVoice = (function () {
     if (gen !== speakGen) { settleSpeak(gen, "cancelled"); return; }
     if (index >= chunks.length) { settleSpeak(gen, "done"); return; }
     var text = chunks[index];
+    var started = false;
+    var bailed = false;
+    function toDevice(reason) {
+      if (bailed || gen !== speakGen) return;
+      bailed = true;
+      clearTimeout(dog);
+      if (reason) lastTts = { status: reason };
+      stopTtsAudio();
+      speakDeviceChunks(chunks.slice(index), gen, index);
+    }
+    function onStarted() {
+      if (bailed || gen !== speakGen) return;
+      started = true;
+      clearTimeout(dog);
+      thinking = false;
+      ttsPlaying = true;
+      emit();
+      fireMarksUpTo(gen, index, 0);
+    }
+    /* Never silent: if the real voice has not started in 2.5 s, the device voice speaks it. */
+    var dog = setTimeout(function () { if (!started) toDevice("timeout"); }, 2500);
     fetchClip(text).then(function (blob) {
-      if (gen !== speakGen) return;
+      if (gen !== speakGen || bailed) return;
       stopTtsAudio();
       ttsUrl = URL.createObjectURL(blob);
       ttsAudio = getAudioEl();
       ttsAudio.src = ttsUrl;
-      ttsAudio.onplay = function () { thinking = false; ttsPlaying = true; emit(); fireMarksUpTo(gen, index, 0); };
+      ttsAudio.onplaying = onStarted;
+      ttsAudio.onplay = null;
       ttsAudio.ontimeupdate = function () {
         var a = ttsAudio;
+        if (a && !started && a.currentTime > 0) onStarted();
         if (a && a.duration && isFinite(a.duration)) fireMarksUpTo(gen, index, (a.currentTime + 0.15) / a.duration);
       };
       ttsAudio.onended = function () {
+        if (bailed || gen !== speakGen) return;
         ttsPlaying = false;
+        bailed = true;
+        clearTimeout(dog);
         fireMarksUpTo(gen, index, 1);
         playElevenChunk(chunks, index + 1, gen);
       };
-      ttsAudio.onerror = function () {
-        ttsPlaying = false;
-        lastTts = { status: "play-error" };
-        speakDeviceChunks(chunks.slice(index), gen, index);
-      };
-      var p = ttsAudio.play();
-      if (p && p.then) {
-        p.then(function () { thinking = false; ttsPlaying = true; emit(); }).catch(function (e) {
-          if (gen !== speakGen) return;
-          lastTts = { status: "play-blocked", error: String(e && e.name) };
-          speakDeviceChunks(chunks.slice(index), gen, index);
-        });
-      } else {
-        thinking = false;
-        ttsPlaying = true;
-        emit();
-      }
-    }).catch(function () {
-      if (gen !== speakGen) return;
-      speakDeviceChunks(chunks.slice(index), gen, index);
-    });
+      ttsAudio.onerror = function () { ttsPlaying = false; toDevice("play-error"); };
+      var pr;
+      try { pr = ttsAudio.play(); } catch (err) { toDevice("play-throw"); return; }
+      if (pr && pr.then) pr.then(onStarted).catch(function (e) { toDevice("play-blocked " + (e && e.name)); });
+    }).catch(function () { toDevice(lastTts && lastTts.status ? null : "fetch-failed"); });
   }
+
 
   function cleanForSpeech(text) {
     return typeof normalizeForSpeech === "function"
@@ -2845,7 +2873,7 @@ window.PreventVoice = (function () {
       if (!s) { pend.push({ step: i, off: buf.length }); return; }
       var parts = s.length > MAX_CHARS ? chunkText(s, MAX_CHARS) : [s];
       parts.forEach(function (part, k) {
-        if (buf && buf.length + 1 + part.length > MAX_CHARS) flush();
+        if (buf && buf.length + 1 + part.length > 330) flush();
         var off = buf ? buf.length + 1 : 0;
         if (k === 0) pend.push({ step: i, off: off });
         buf = buf ? buf + " " + part : part;
