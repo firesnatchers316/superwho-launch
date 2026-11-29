@@ -272,8 +272,8 @@ function makeView(canvas, opts) {
   renderer.toneMappingExposure = 1.05;
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(32, w / Math.max(h, 1), 0.1, 20);
-  camera.position.set(0, 0.12, opts.mini ? 3.15 : 3.35);
-  camera.lookAt(0, -0.08, 0);
+  camera.position.set(0, opts.mini ? 0.04 : 0.12, opts.mini ? 4.5 : 3.35);
+  camera.lookAt(0, opts.mini ? -0.18 : -0.08, 0);
 
   var pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;

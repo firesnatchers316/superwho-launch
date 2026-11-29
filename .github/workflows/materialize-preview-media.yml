@@ -1,0 +1,55 @@
+name: Materialize preview media
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "superwho-home-preview-f47e27953086/*.b64"
+      - ".github/workflows/materialize-preview-media.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Decode b64 media into binary files
+        run: |
+          set -euo pipefail
+          DIR="superwho-home-preview-f47e27953086"
+          changed=0
+          decode() {
+            local b64="$1"
+            local out="$2"
+            if [ ! -f "$b64" ]; then
+              echo "skip missing $b64"
+              return 0
+            fi
+            local tmp="${out}.tmp"
+            base64 -d "$b64" > "$tmp"
+            if [ ! -f "$out" ] || ! cmp -s "$tmp" "$out"; then
+              mv "$tmp" "$out"
+              echo "updated $out"
+              changed=1
+            else
+              rm -f "$tmp"
+              echo "unchanged $out"
+            fi
+          }
+          decode "$DIR/hero.mp4.b64" "$DIR/hero.mp4"
+          decode "$DIR/hero.webm.b64" "$DIR/hero.webm"
+          decode "$DIR/brain.glb.b64" "$DIR/brain.glb"
+          if [ "$changed" = "0" ]; then
+            echo "Binaries already match the committed .b64 files"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DIR/hero.mp4" "$DIR/hero.webm" "$DIR/brain.glb"
+          git commit -m "Materialize preview hero video and brain binaries from b64 for iOS autoplay"
+          git push
