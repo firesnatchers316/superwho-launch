@@ -402,12 +402,185 @@
       }
       .hero-copy .btn { margin-top: 6px; }
     }
+
+    .live-type-toggle {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(232, 238, 245, 0.72);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 8px;
+      margin: 2px auto 0;
+      display: block;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(232, 238, 245, 0.35);
+    }
+    .live-type-toggle:hover { color: #F8F4EC; }
+    .live-type-form {
+      display: flex;
+      gap: 8px;
+      width: min(100%, 400px);
+      margin: 6px auto 0;
+      align-items: center;
+    }
+    .live-type-form[hidden] { display: none !important; }
+    .live-type-form input {
+      flex: 1;
+      min-width: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(8, 17, 30, 0.62);
+      color: #F8F4EC;
+      font: 15px/1.3 var(--sans);
+      padding: 10px 14px;
+      min-height: 42px;
+    }
+    .live-type-send {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      min-height: 42px;
+      font: 600 13px var(--sans);
+      cursor: pointer;
+      background: rgba(246, 210, 90, 0.92);
+      color: #1A1200;
+    }
+    .live-demo { position: relative; }
+    .sw-card-stage {
+      position: absolute;
+      left: 50%;
+      top: 6%;
+      transform: translateX(-50%);
+      width: min(100%, 340px);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .sw-info-card {
+      pointer-events: auto;
+      background: rgba(10, 20, 36, 0.88);
+      border: 1px solid rgba(246, 210, 90, 0.28);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 14px 16px 14px;
+      color: #F8F4EC;
+      animation: swCardIn 0.45s ease;
+    }
+    .sw-info-card h3 {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 28px 8px 0;
+      letter-spacing: -0.02em;
+    }
+    .sw-info-card p, .sw-info-card li {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #D5DEE9;
+    }
+    .sw-info-card ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .sw-info-card li { display: grid; grid-template-columns: 1.1em 1fr; gap: 8px; }
+    .sw-info-card li b { color: var(--gold); font-family: var(--mono); font-size: 12px; font-weight: 600; }
+    .sw-info-dismiss {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: 0;
+      background: transparent;
+      color: rgba(232,238,245,0.7);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    @keyframes swCardIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+    .request-card {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      background: rgba(8, 17, 30, 0.46);
+    }
+    .request-card.is-open { display: flex; }
+    .request-card-inner {
+      width: min(440px, 100%);
+      max-height: min(88svh, 720px);
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      background: rgba(10, 20, 36, 0.94);
+      border: 1px solid rgba(246, 210, 90, 0.3);
+      border-radius: 20px 20px 16px 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      padding: 18px 18px 12px;
+      color: #F8F4EC;
+      animation: swCardIn 0.45s ease;
+    }
+    .request-card .field { margin: 0 0 10px; }
+    .request-card .field textarea { min-height: 64px; }
+    .request-card .form-lede { margin: 0 0 12px !important; font-size: 14.5px; }
+    .request-card #helpForm { display: flex; flex-direction: column; min-height: 0; }
+    .request-actions {
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(10,20,36,0.7) 0%, rgba(10,20,36,0.98) 28%);
+      padding: 10px 0 4px;
+      margin: 0;
+    }
+    .request-card-inner h2 {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    @media (min-width: 769px) {
+      .request-card {
+        align-items: center;
+        justify-content: flex-end;
+        padding: 24px 6vw 24px 24px;
+        background: rgba(8, 17, 30, 0.32);
+      }
+      .request-card-inner {
+        border-radius: 20px;
+        max-height: min(86vh, 740px);
+      }
+    }
+    .request-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+    .btn.ghost {
+      background: transparent;
+      color: #E8EEF5;
+      box-shadow: none;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .hero-media video { display: none !important; }
       .hero-media .hero-poster { opacity: 1; }
       .live-demo-visual canvas, #sw-brain-fab { display: none !important; }
       .live-demo-fallback, .sw-brain-fallback { display: block !important; }
+      .sw-info-card, .request-card-inner { animation: none; }
     }
   </style>
   <style>
@@ -566,7 +739,7 @@
         </div>
         <h1>A personal AI team that runs your follow-ups, pages, and calls for you.</h1>
         <p class="hero-sub">For kingdom-minded business owners who want to get out of the weeds.</p>
-        <a class="btn" href="#request" id="heroCta">Request help</a>
+        <a class="btn" href="#liveDemo" id="heroCta">Request help</a>
       </div>
       <section class="live-demo" id="liveDemo" aria-label="Talk with a SuperWho">
         <div class="live-demo-visual">
@@ -576,10 +749,13 @@
         <button type="button" id="liveDemoTalk" class="live-demo-hint">Tap to talk</button>
         <p class="live-demo-status" id="liveDemoStatus" aria-live="polite"></p>
         <div class="live-demo-log" id="liveDemoLog" aria-live="polite"></div>
-        <form class="visually-hidden" id="liveDemoForm" autocomplete="off">
-          <label for="liveDemoInput">Or type a question</label>
-          <input type="text" id="liveDemoInput" maxlength="400">
+        <button type="button" id="liveTypeToggle" class="live-type-toggle">or type a message</button>
+        <form class="live-type-form" id="liveDemoForm" autocomplete="off" hidden>
+          <label class="visually-hidden" for="liveDemoInput">Type a message</label>
+          <input type="text" id="liveDemoInput" maxlength="400" placeholder="Type a message">
+          <button type="submit" class="live-type-send">Send</button>
         </form>
+        <div id="swCardStage" class="sw-card-stage" aria-live="polite"></div>
       </section>
     </div>
   </section>
@@ -598,54 +774,60 @@
           <li><b>3</b> <span>We set up your teammate around that work.</span></li>
         </ol>
       </section>
-      <section class="block" id="request">
-        <h2>Request help</h2>
-        <p class="form-lede">Tell us a little, in your own words. Phone is optional.</p>
-        <form id="helpForm" novalidate>
-          <div class="field">
-            <label for="name">Your name <span class="req">*</span></label>
-            <input type="text" id="name" name="name" autocomplete="name" required maxlength="80">
-          </div>
-          <div class="field">
-            <label for="email">Email <span class="req">*</span></label>
-            <input type="email" id="email" name="email" autocomplete="email" required maxlength="120">
-          </div>
-          <div class="field">
-            <label for="phone">Phone <span style="text-transform:none;letter-spacing:0;font-weight:500;">(optional)</span></label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40">
-          </div>
-          <div class="field">
-            <label for="business">Business <span class="req">*</span></label>
-            <input type="text" id="business" name="business" autocomplete="organization" required maxlength="120">
-          </div>
-          <div class="field">
-            <label for="weeds">What’s keeping you in the weeds? <span class="req">*</span></label>
-            <select id="weeds" name="weeds" required>
-              <option value="">Choose one…</option>
-              <option value="Lead gen">Lead gen</option>
-              <option value="Revenue">Revenue</option>
-              <option value="Operations / back office">Operations / back office</option>
-              <option value="Social media">Social media</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="need">What do you need, in a sentence? <span class="req">*</span></label>
-            <textarea id="need" name="need" required maxlength="2000" placeholder="In one sentence, what would help you most right now?"></textarea>
-          </div>
-          <div class="form-row">
-            <button type="submit" class="btn" id="submitBtn">Request help</button>
-            <span class="status-msg" id="formStatus" role="status" aria-live="polite"></span>
-          </div>
-        </form>
-        <div class="receipt" id="receipt" hidden>
-          <p id="receiptText">We received your request, and Jim’s team was alerted right away.</p>
-          <button type="button" class="btn secondary" id="resetBtn">Send another request</button>
-        </div>
-      </section>
+
     </div>
     <footer class="foot">Contact: <a href="mailto:team@superwho.io">team@superwho.io</a></footer>
   </div>
+
+
+<aside id="request" class="request-card" hidden>
+  <div class="request-card-inner" role="dialog" aria-labelledby="requestTitle" aria-modal="true">
+    <h2 id="requestTitle">Here's the request I'll send</h2>
+    <p class="form-lede">I filled this in from our conversation. Check it, change anything that's off, then confirm. Nothing is sent until you tap Confirm &amp; Submit.</p>
+    <form id="helpForm" novalidate>
+      <div class="field">
+        <label for="name">Your name <span class="req">*</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" required maxlength="80">
+      </div>
+      <div class="field">
+        <label for="email">Email <span class="req">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required maxlength="120">
+      </div>
+      <div class="field">
+        <label for="phone">Phone <span style="text-transform:none;letter-spacing:0;font-weight:500;">(optional)</span></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40">
+      </div>
+      <div class="field">
+        <label for="business">Business <span class="req">*</span></label>
+        <input type="text" id="business" name="business" autocomplete="organization" required maxlength="120">
+      </div>
+      <div class="field">
+        <label for="weeds">What's keeping you in the weeds? <span class="req">*</span></label>
+        <select id="weeds" name="weeds" required>
+          <option value="">Choose one…</option>
+          <option value="Lead gen">Lead gen</option>
+          <option value="Revenue">Revenue</option>
+          <option value="Operations / back office">Operations / back office</option>
+          <option value="Social media">Social media</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="need">What do you need, in a sentence? <span class="req">*</span></label>
+        <textarea id="need" name="need" required maxlength="2000" placeholder="In one sentence, what would help you most right now?"></textarea>
+      </div>
+      <div class="form-row request-actions">
+        <button type="submit" class="btn" id="submitBtn">Confirm &amp; Submit</button>
+        <button type="button" class="btn ghost" id="dismissRequest">Not yet</button>
+        <span class="status-msg" id="formStatus" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <div class="receipt" id="receipt" hidden>
+      <p id="receiptText">We received your request, and Jim’s team was alerted right away.</p>
+      <button type="button" class="btn secondary" id="resetBtn">Send another request</button>
+    </div>
+  </div>
+</aside>
 
 <div id="sw-chat-root">
   <button type="button" id="sw-chat-btn" aria-label="Chat with SuperWho">
@@ -768,15 +950,24 @@
     var receipt = document.getElementById("receipt");
     var receiptText = document.getElementById("receiptText");
     var heroCta = document.getElementById("heroCta");
+    function isPreviewTest() {
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.get("test") === "1" || q.get("selftest") === "1") return true;
+      } catch (e) {}
+      return false;
+    }
+    function hideRequestCard() {
+      var el = document.getElementById("request");
+      if (el) {
+        el.hidden = true;
+        el.classList.remove("is-open");
+      }
+    }
     function goRequest(ev) {
       if (ev) ev.preventDefault();
       track("tap_request");
-      var el = document.getElementById("request");
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      setTimeout(function () {
-        var name = document.getElementById("name");
-        if (name) name.focus();
-      }, 300);
+      if (window.SuperWhoLive && window.SuperWhoLive.startTalk) window.SuperWhoLive.startTalk();
     }
     if (heroCta) heroCta.addEventListener("click", goRequest);
     function val(id) {
@@ -784,6 +975,10 @@
       return el ? (el.value || "").trim() : "";
     }
     var resetBtn = document.getElementById("resetBtn");
+    var dismissBtn = document.getElementById("dismissRequest");
+    if (dismissBtn) dismissBtn.addEventListener("click", function () {
+      hideRequestCard();
+    });
     if (resetBtn) resetBtn.addEventListener("click", function () {
       receipt.hidden = true;
       form.hidden = false;
@@ -829,10 +1024,13 @@
         "In the weeds: " + choice,
         "Need: " + need
       ];
+      var testSend = isPreviewTest();
+      if (testSend) lines.unshift("TEST SUBMISSION: do not contact. For preview verification only.");
       track("tap_request");
       window.swTalk({
         from: name + " (SuperWho home preview)",
-        text: lines.join("\n")
+        text: lines.join("\n"),
+        test: testSend
       }).then(function (res) {
         if (res && res.ok === false) throw new Error(res.error || "send failed");
         submitBtn.disabled = false;
@@ -870,7 +1068,7 @@
   var VOICE_KEY = "sw_chat_voice";
   var VOICE_ARM_KEY = "sw_voice_ab";
   var VOICE_ARMS = ["jessica", "eric"]; // 50/50 test arms; fallback voice is server-only
-  var WELCOME = "Hi, welcome to SuperWho! I'm here to help you see how a Smart Page and your own virtual team could take things off your plate. What are you working on right now?";
+  var WELCOME = "Hi, welcome to SuperWho. I'm here to help you get a few things off your plate. What are you working on right now?";
   var liveActive = false;
   var speakIdleCbs = [];
   var speakPending = false;
@@ -1238,17 +1436,196 @@
     try { if (rec) rec.stop(); } catch (err) {}
   }
 
+
+  var PREVIEW_HINT = "Page rules: never say \"virtual assistant\"; no promised results or client names; short turns, end with one question. Ask what they are working on; teach something useful, then go deeper; name pain points like drowning in follow-ups, missed leads, juggling tools, or no time; say Jim built SuperWho and the SuperWho team for that. Facts only: Fiverr 628 orders / 512 buyers; Airbnb and Blessbnb hosting; coaching. If useful, add a tag on its own line: [[card:what]] [[card:how]] [[card:example]] [[card:jim]]. No public pricing. When you have name, business, need, and an email or phone, add [[form|name=|business=|need=|email=|phone=|weeds=Lead gen]]. Do not say you already submitted it. Visitor: ";
+  var protocolSent = false;
+  var formOffered = false;
+  var slots = { name: "", email: "", phone: "", business: "", need: "", weeds: "" };
+  var WEEDS = ["Lead gen", "Revenue", "Operations / back office", "Social media", "Other"];
+  var CARDS = {
+    what: {
+      title: "What SuperWho does",
+      html: "<p>SuperWho is a teammate for the follow-ups, pages, and calls that fill your day. It can be someone on our team, or a SuperWho that keeps learning your work.</p>"
+    },
+    how: {
+      title: "How it works",
+      html: "<ol><li><b>1</b> <span>Tell us what's taking your time.</span></li><li><b>2</b> <span>Talk with a SuperWho, or request help.</span></li><li><b>3</b> <span>We set up your teammate around that work.</span></li></ol>"
+    },
+    example: {
+      title: "A simple example",
+      html: "<p>Follow-ups: a SuperWho can come back to people who reached out, so fewer inquiries go quiet. Pages: a SuperWho Smart Page can greet visitors and answer questions about what you do. Calls: the team can help you stay on top of calls so fewer things slip.</p>"
+    },
+    jim: {
+      title: "About Jim",
+      html: "<p>Jim Graham built SuperWho and the SuperWho team after years of coaching and hosting work, including Airbnb and Blessbnb, and a Fiverr record of 628 orders from 512 buyers. He built this to help business owners get out of the weeds.</p>"
+    }
+  };
+  var cardTimer = null;
+  var cardStage = document.getElementById("swCardStage");
+  var requestCard = document.getElementById("request");
+  var typeToggle = document.getElementById("liveTypeToggle");
+  if (typeToggle && liveForm) {
+    typeToggle.addEventListener("click", function () {
+      liveForm.hidden = false;
+      typeToggle.hidden = true;
+      liveActive = true;
+      if (liveInput) liveInput.focus();
+    });
+  }
+
+  function setField(id, value) {
+    if (!value) return;
+    var el = document.getElementById(id);
+    if (el) el.value = value;
+  }
+  function showInfoCard(id) {
+    if (!cardStage || !CARDS[id]) return;
+    if (cardTimer) { clearTimeout(cardTimer); cardTimer = null; }
+    cardStage.innerHTML = "";
+    var card = document.createElement("div");
+    card.className = "sw-info-card";
+    card.setAttribute("data-card", id);
+    var h = document.createElement("h3");
+    h.textContent = CARDS[id].title;
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "sw-info-dismiss";
+    close.setAttribute("aria-label", "Dismiss");
+    close.textContent = "×";
+    close.addEventListener("click", function () { cardStage.innerHTML = ""; });
+    var body = document.createElement("div");
+    body.innerHTML = CARDS[id].html;
+    card.appendChild(h);
+    card.appendChild(close);
+    card.appendChild(body);
+    cardStage.appendChild(card);
+    cardTimer = setTimeout(function () {
+      if (cardStage && cardStage.contains(card)) cardStage.innerHTML = "";
+    }, 12000);
+  }
+  function openRequestCard() {
+    if (!requestCard) return;
+    requestCard.hidden = false;
+    requestCard.classList.add("is-open");
+    formOffered = true;
+    var rec = document.getElementById("receipt");
+    var formEl = document.getElementById("helpForm");
+    if (rec) rec.hidden = true;
+    if (formEl) formEl.hidden = false;
+  }
+  function applyForm(data) {
+    if (!data) return;
+    if (data.name) { slots.name = data.name; setField("name", data.name); }
+    if (data.email) { slots.email = data.email; setField("email", data.email); }
+    if (data.phone) { slots.phone = data.phone; setField("phone", data.phone); }
+    if (data.business) { slots.business = data.business; setField("business", data.business); }
+    if (data.need) { slots.need = data.need; setField("need", data.need); }
+    if (data.weeds && WEEDS.indexOf(data.weeds) !== -1) {
+      slots.weeds = data.weeds;
+      setField("weeds", data.weeds);
+    }
+    openRequestCard();
+  }
+  function guessWeeds(text) {
+    var t = (text || "").toLowerCase();
+    if (/follow[- ]?up|lead|inquir|missed lead/.test(t)) return "Lead gen";
+    if (/revenue|sales|clos(e|ing)|income/.test(t)) return "Revenue";
+    if (/social|instagram|facebook|tiktok|content|posting/.test(t)) return "Social media";
+    if (/operat|back office|tools|juggl|admin|calendar|email/.test(t)) return "Operations / back office";
+    return "";
+  }
+  function harvest(text) {
+    if (!text) return;
+    var email = text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+    if (email) slots.email = email[0];
+    var phone = text.match(/(?:\+?1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}/);
+    if (phone && phone[0].replace(/\D/g, "").length >= 10) slots.phone = phone[0].trim();
+    var nameM = text.match(/\b(?:my name is|this is|i am|i'm)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\b/);
+    if (nameM) slots.name = nameM[1].trim();
+    var bizM = text.match(/\b(?:my business is|the business is|i run(?: a| an)?|i have(?: a| an)?)\s+([^.,\n]{2,80})/i);
+    if (bizM) {
+      var biz = bizM[1].trim().replace(/\s+and\b[\s\S]*$/i, "").trim();
+      if (biz && !/follow-?ups|leads|drowning/i.test(biz)) slots.business = biz.charAt(0).toUpperCase() + biz.slice(1);
+    }
+    var needM = text.match(/\b(?:i need|what i need is|i want help with)\s+([^.]{5,200})/i);
+    if (needM) slots.need = needM[1].trim();
+    else if (!slots.need && /drowning|follow-?ups|missed leads|inquir/i.test(text) && text.length < 400) {
+      slots.need = text.replace(/\s+/g, " ").trim();
+    }
+    var weeds = guessWeeds(text);
+    if (weeds) slots.weeds = weeds;
+  }
+  function maybeOfferForm(force) {
+    if (!force && formOffered) return;
+    if (!slots.name || !slots.need) return;
+    if (!slots.email && !slots.phone) return;
+    if (!slots.business) slots.business = "Not given yet";
+    if (!slots.weeds) slots.weeds = "Other";
+    applyForm({
+      name: slots.name,
+      email: slots.email,
+      phone: slots.phone,
+      business: slots.business,
+      need: slots.need,
+      weeds: slots.weeds
+    });
+  }
+  function maybeCardsFromText(text) {
+    var t = (text || "").toLowerCase();
+    if (/how (does|do|would) (this|it|superwho) work|get started|three steps/.test(t)) showInfoCard("how");
+    else if (/what (does|is) superwho|what (do you|it) do|tell me more about superwho/.test(t)) showInfoCard("what");
+    else if (/example|follow-?ups|smart page|calls for you/.test(t) && /example|look like|for instance|pages and calls|follow-?ups, pages/.test(t)) showInfoCard("example");
+    else if (/\bjim\b|who built|your (founder|background)|fiverr|blessbnb|coaching/.test(t)) showInfoCard("jim");
+  }
+  function parseActions(text) {
+    var cards = [];
+    var formData = null;
+    var clean = String(text || "");
+    clean = clean.replace(/\[\[\s*card\s*:\s*([a-z]+)\s*\]\]/gi, function (_, id) {
+      cards.push(id.toLowerCase());
+      return "";
+    });
+    clean = clean.replace(/\[\[\s*form\s*\|([^\]]+)\]\]/gi, function (_, body) {
+      formData = {};
+      body.split("|").forEach(function (part) {
+        var i = part.indexOf("=");
+        if (i > 0) formData[part.slice(0, i).trim().toLowerCase()] = part.slice(i + 1).trim();
+      });
+      return "";
+    });
+    clean = clean.replace(/\n{3,}/g, "\n\n").replace(/[ \t]+\n/g, "\n").trim();
+    return { cards: cards, form: formData, clean: clean };
+  }
+  function applyReply(raw) {
+    var parsed = parseActions(raw);
+    parsed.cards.forEach(function (id) { showInfoCard(id); });
+    if (parsed.form) applyForm(parsed.form);
+    return parsed.clean || raw;
+  }
+
   function sendMessage(msg) {
     msg = (msg || "").trim();
     if (!msg || busy) return;
     stopListening({ silent: true });
     busy = true; syncOrb(); input.value = ""; add(msg, "me");
+    harvest(msg);
+    maybeCardsFromText(msg);
     var pending = add("…", "bot");
-    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: msg, sessionId: sid }) })
+    var outbound = msg;
+    if (!protocolSent) {
+      var mini = "Rules: never say \"virtual assistant\"; no promised results; short; end with a question; tags [[card:what]] [[card:how]] [[card:example]] [[card:jim]] or [[form|name=|business=|need=|email=|phone=|weeds=Lead gen]] when you have those details. Visitor: ";
+      var prefix = (PREVIEW_HINT.length + msg.length) <= 1000 ? PREVIEW_HINT : mini;
+      if ((prefix.length + msg.length) <= 1000) outbound = prefix + msg;
+      protocolSent = true;
+    }
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: outbound, sessionId: sid }) })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (j) {
-        var reply = j.reply || "Sorry, something went wrong. Please try again.";
+        var reply = applyReply(j.reply || "Sorry, something went wrong. Please try again.");
         pending.textContent = reply;
+        harvest(reply);
+        maybeCardsFromText(msg + " " + reply);
+        maybeOfferForm(false);
         speak(reply);
       })
       .catch(function () {
@@ -1359,7 +1736,7 @@
       tryStartMic();
     }
   }
-  window.SuperWhoLive = { startTalk: startTalk, setActive: function (on) { liveActive = !!on; } };
+  window.SuperWhoLive = { startTalk: startTalk, setActive: function (on) { liveActive = !!on; }, showCard: showInfoCard, offerForm: function (data) { if (data) applyForm(data); else maybeOfferForm(true); } };
   if (liveTalk) liveTalk.addEventListener("click", function (e) {
     e.preventDefault();
     startTalk();
