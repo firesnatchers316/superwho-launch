@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#08111E">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="description" content="SuperWho is a personal AI team that runs your follow-ups, pages, and calls for you.">
+  <meta name="description" content="Exponentially more results. Exponentially less effort. Your Who can be a person, and it can also be a virtual SuperWho.">
   <title>SuperWho</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,6 +143,14 @@
       font-weight: 600;
       letter-spacing: -0.02em;
       color: #F8F4EC;
+    }
+    .hero-eyebrow {
+      margin: 0 0 10px;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--gold);
     }
     .hero-stage h1 {
       font-family: var(--serif);
@@ -383,9 +391,15 @@
         font-size: clamp(28px, 7.4vw, 36px);
         margin: 0 0 8px;
       }
+      .hero-eyebrow {
+        font-size: 13.5px;
+        margin: 0 0 8px;
+      }
       .hero-sub {
-        font-size: 15.5px;
-        margin: 0 0 10px;
+        font-size: 14.5px;
+        line-height: 1.4;
+        margin: 0 0 12px;
+        max-width: none;
       }
       .live-demo {
         order: -1;
@@ -737,9 +751,10 @@
           <img src="data:image/jpeg;base64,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" width="48" height="48" alt="SuperWho">
           <span>SuperWho</span>
         </div>
-        <h1>A personal AI team that runs your follow-ups, pages, and calls for you.</h1>
-        <p class="hero-sub">For kingdom-minded business owners who want to get out of the weeds.</p>
-        <a class="btn" href="#liveDemo" id="heroCta">Request help</a>
+        <p class="hero-eyebrow">This should be easier. Now it is.</p>
+        <h1>Exponentially more results. Exponentially less effort.</h1>
+        <p class="hero-sub">Your Who can be a person, and it can also be a virtual SuperWho, that's constantly learning, working and getting you results, while taking things off your plate.</p>
+        <a class="btn" href="#liveDemo" id="heroCta">Get your Who</a>
       </div>
       <section class="live-demo" id="liveDemo" aria-label="Talk with a SuperWho">
         <div class="live-demo-visual">
@@ -764,14 +779,14 @@
     <div class="below-inner">
       <section class="block" id="what">
         <h2>What it does</h2>
-        <p>SuperWho is a teammate for the follow-ups, pages, and calls that fill your day. It can be someone on our team, or a virtual SuperWho that keeps learning your work.</p>
+        <p>Your Who can be a person on our team, or a virtual SuperWho that keeps learning your work. Either way, it is a teammate for the follow-ups, pages, and calls that fill the day.</p>
       </section>
       <section class="block" id="how">
         <h2>How it works</h2>
         <ol class="steps">
-          <li><b>1</b> <span>Tell us what’s taking your time.</span></li>
-          <li><b>2</b> <span>Talk with a SuperWho, or request help.</span></li>
-          <li><b>3</b> <span>We set up your teammate around that work.</span></li>
+          <li><b>1</b> <span>Tell us what you're working toward.</span></li>
+          <li><b>2</b> <span>Talk with a SuperWho, or tap Get your Who.</span></li>
+          <li><b>3</b> <span>We set up your Who around that work.</span></li>
         </ol>
       </section>
 
@@ -782,7 +797,7 @@
 
 <aside id="request" class="request-card" hidden>
   <div class="request-card-inner" role="dialog" aria-labelledby="requestTitle" aria-modal="true">
-    <h2 id="requestTitle">Here's the request I'll send</h2>
+    <h2 id="requestTitle">Get your Who</h2>
     <p class="form-lede">I filled this in from our conversation. Check it, change anything that's off, then confirm. Nothing is sent until you tap Confirm &amp; Submit.</p>
     <form id="helpForm" novalidate>
       <div class="field">
@@ -1016,7 +1031,7 @@
       statusEl.textContent = "";
       statusEl.className = "status-msg";
       var lines = [
-        "Request help from the SuperWho home preview",
+        "Get your Who request from the SuperWho home preview",
         "Name: " + name,
         "Email: " + email,
         "Phone: " + (phone || "(not given)"),
@@ -1034,7 +1049,7 @@
       }).then(function (res) {
         if (res && res.ok === false) throw new Error(res.error || "send failed");
         submitBtn.disabled = false;
-        submitBtn.textContent = "Request help";
+        submitBtn.textContent = "Confirm & Submit";
         form.hidden = true;
         receipt.hidden = false;
         var rid = res && res.id ? " (" + res.id + ")" : "";
@@ -1042,7 +1057,7 @@
         receiptText.textContent = "We received your request" + rid + ", and Jim’s team was alerted right away." + testNote;
       }).catch(function () {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Request help";
+        submitBtn.textContent = "Confirm & Submit";
         statusEl.className = "status-msg err";
         statusEl.textContent = "That did not go through. Please try again in a moment.";
       });
@@ -1068,7 +1083,7 @@
   var VOICE_KEY = "sw_chat_voice";
   var VOICE_ARM_KEY = "sw_voice_ab";
   var VOICE_ARMS = ["jessica", "eric"]; // 50/50 test arms; fallback voice is server-only
-  var WELCOME = "Hi, welcome to SuperWho. I'm here to help you get a few things off your plate. What are you working on right now?";
+  var WELCOME = "Hi, welcome to SuperWho. This should be easier, and now it is. What future are you working toward right now?";
   var liveActive = false;
   var speakIdleCbs = [];
   var speakPending = false;
@@ -1437,27 +1452,31 @@
   }
 
 
-  var PREVIEW_HINT = "Page rules: never say \"virtual assistant\"; no promised results or client names; short turns, end with one question. Ask what they are working on; teach something useful, then go deeper; name pain points like drowning in follow-ups, missed leads, juggling tools, or no time; say Jim built SuperWho and the SuperWho team for that. Facts only: Fiverr 628 orders / 512 buyers; Airbnb and Blessbnb hosting; coaching. If useful, add a tag on its own line: [[card:what]] [[card:how]] [[card:example]] [[card:jim]]. No public pricing. When you have name, business, need, and an email or phone, add [[form|name=|business=|need=|email=|phone=|weeds=Lead gen]]. Do not say you already submitted it. Visitor: ";
+  var PREVIEW_HINT = "Page rules: never say \"virtual assistant\"; no promised results, endorsements, or client names; short turns, end with one question. Speak to readers of Who Not How, 10x Is Easier Than 2x, The Gap and the Gain, and Future Self. Ask what they are working toward; connect it to what they may know, then go deeper (the gap is often that their Whos still need managing); name the pain; say Jim built SuperWho to be that Who. Facts only: Jim met Dr. Hardy in a private VIP session through Myron Golden's VIP program; Fiverr 628 orders / 512 buyers; Airbnb hosting and coaching. No endorsement claims. Tags if useful: [[card:whos]] [[card:tenx]]. When you have name, business, need, and an email or phone, add [[form|name=|business=|need=|email=|phone=|weeds=Lead gen]]. Do not say you already submitted it. Visitor: ";
   var protocolSent = false;
   var formOffered = false;
   var slots = { name: "", email: "", phone: "", business: "", need: "", weeds: "" };
   var WEEDS = ["Lead gen", "Revenue", "Operations / back office", "Social media", "Other"];
   var CARDS = {
+    whos: {
+      title: "Your Whos, coordinated",
+      html: "<p>Who Not How is about finding the right Whos for the Hows. The gap many owners still feel is that those Whos need managing, which pulls them back into the work. SuperWho is built to be a Who that stays coordinated, so more of your time can go to the future you are building.</p>"
+    },
+    tenx: {
+      title: "From 2x grind to 10x focus",
+      html: "<p>2x thinking often means doing more yourself. 10x thinking starts with a different Who, and with letting go of the grind that keeps you in today's work. SuperWho was built so you can hand off follow-ups, pages, and calls, and put your attention on the future-self work only you can do.</p>"
+    },
     what: {
       title: "What SuperWho does",
-      html: "<p>SuperWho is a teammate for the follow-ups, pages, and calls that fill your day. It can be someone on our team, or a SuperWho that keeps learning your work.</p>"
+      html: "<p>Your Who can be a person on our team, or a virtual SuperWho that keeps learning your work. Either way, SuperWho is a teammate for the follow-ups, pages, and calls that fill the day.</p>"
     },
     how: {
       title: "How it works",
-      html: "<ol><li><b>1</b> <span>Tell us what's taking your time.</span></li><li><b>2</b> <span>Talk with a SuperWho, or request help.</span></li><li><b>3</b> <span>We set up your teammate around that work.</span></li></ol>"
-    },
-    example: {
-      title: "A simple example",
-      html: "<p>Follow-ups: a SuperWho can come back to people who reached out, so fewer inquiries go quiet. Pages: a SuperWho Smart Page can greet visitors and answer questions about what you do. Calls: the team can help you stay on top of calls so fewer things slip.</p>"
+      html: "<ol><li><b>1</b> <span>Tell us what you're working toward.</span></li><li><b>2</b> <span>Talk with a SuperWho, or tap Get your Who.</span></li><li><b>3</b> <span>We set up your Who around that work.</span></li></ol>"
     },
     jim: {
       title: "About Jim",
-      html: "<p>Jim Graham built SuperWho and the SuperWho team after years of coaching and hosting work, including Airbnb and Blessbnb, and a Fiverr record of 628 orders from 512 buyers. He built this to help business owners get out of the weeds.</p>"
+      html: "<p>Jim Graham built SuperWho to be that Who. He has coached business owners and hosted on Airbnb, with a Fiverr record of 628 orders from 512 buyers. He also met Dr. Benjamin Hardy in a private VIP session through Myron Golden's VIP program. That is background, not an endorsement.</p>"
     }
   };
   var cardTimer = null;
@@ -1572,10 +1591,11 @@
   }
   function maybeCardsFromText(text) {
     var t = (text || "").toLowerCase();
-    if (/how (does|do|would) (this|it|superwho) work|get started|three steps/.test(t)) showInfoCard("how");
+    if (/who not how|managing (the )?whos|coordinated|my whos|right who/.test(t)) showInfoCard("whos");
+    else if (/10x|tenx|2x grind|future self|easier than 2x/.test(t)) showInfoCard("tenx");
+    else if (/how (does|do|would) (this|it|superwho) work|get started|three steps/.test(t)) showInfoCard("how");
     else if (/what (does|is) superwho|what (do you|it) do|tell me more about superwho/.test(t)) showInfoCard("what");
-    else if (/example|follow-?ups|smart page|calls for you/.test(t) && /example|look like|for instance|pages and calls|follow-?ups, pages/.test(t)) showInfoCard("example");
-    else if (/\bjim\b|who built|your (founder|background)|fiverr|blessbnb|coaching/.test(t)) showInfoCard("jim");
+    else if (/\bjim\b|who built|your (founder|background)|fiverr|myron golden|dr\.? hardy|benjamin hardy/.test(t)) showInfoCard("jim");
   }
   function parseActions(text) {
     var cards = [];
@@ -1613,7 +1633,7 @@
     var pending = add("…", "bot");
     var outbound = msg;
     if (!protocolSent) {
-      var mini = "Rules: never say \"virtual assistant\"; no promised results; short; end with a question; tags [[card:what]] [[card:how]] [[card:example]] [[card:jim]] or [[form|name=|business=|need=|email=|phone=|weeds=Lead gen]] when you have those details. Visitor: ";
+      var mini = "Rules: never say \"virtual assistant\"; no promised results or endorsements; short; end with a question; tags [[card:whos]] [[card:tenx]] or [[form|name=|business=|need=|email=|phone=|weeds=Lead gen]] when you have those details. Visitor: ";
       var prefix = (PREVIEW_HINT.length + msg.length) <= 1000 ? PREVIEW_HINT : mini;
       if ((prefix.length + msg.length) <= 1000) outbound = prefix + msg;
       protocolSent = true;
