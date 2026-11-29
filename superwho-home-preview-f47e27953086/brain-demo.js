@@ -101,13 +101,14 @@ function proceduralBrain() {
 }
 
 function fitGroup(group) {
+  // Center the mesh upright (stem down as authored), same framing as the dashboard orb.
   var box = new THREE.Box3().setFromObject(group);
   var size = box.getSize(new THREE.Vector3());
   var center = box.getCenter(new THREE.Vector3());
   group.position.sub(center);
   var max = Math.max(size.x, size.y, size.z) || 1;
-  group.scale.setScalar(1.7 / max);
-  group.position.y += 0.08;
+  group.scale.setScalar(1.4 / max);
+  group.position.set(0, 0, 0);
 }
 
 function makeNeuralField(isMini, isMobile) {
@@ -244,6 +245,22 @@ function updateTravelers(field, dt, boost) {
   pos.needsUpdate = true;
 }
 
+function frameCamera(camera, cw, ch) {
+  // Pull the camera back so the full side-view brain (cerebrum, cerebellum, short stem)
+  // and the neural galaxy fit with margin. Matches the dashboard orb.
+  var aspect = (cw || 1) / Math.max(ch || 1, 1);
+  camera.aspect = aspect;
+  var radius = 1.55;
+  var vFov = (camera.fov * Math.PI) / 180;
+  var distV = (radius * 1.12) / Math.tan(vFov / 2);
+  var hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+  var distH = (radius * 1.12) / Math.tan(hFov / 2);
+  var dist = Math.max(distV, distH);
+  camera.position.set(0, 0.02, dist);
+  camera.lookAt(0, 0, 0);
+  camera.updateProjectionMatrix();
+}
+
 function makeView(canvas, opts) {
   var view = {
     canvas: canvas,
@@ -271,9 +288,8 @@ function makeView(canvas, opts) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(32, w / Math.max(h, 1), 0.1, 20);
-  camera.position.set(0, opts.mini ? 0.04 : 0.12, opts.mini ? 4.5 : 3.35);
-  camera.lookAt(0, opts.mini ? -0.18 : -0.08, 0);
+  var camera = new THREE.PerspectiveCamera(32, w / Math.max(h, 1), 0.1, 40);
+  frameCamera(camera, w, h);
 
   var pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -302,8 +318,7 @@ function makeView(canvas, opts) {
     var cw = canvas.clientWidth || opts.size || 80;
     var ch = canvas.clientHeight || opts.size || 80;
     if (cw < 2 || ch < 2) return;
-    camera.aspect = cw / ch;
-    camera.updateProjectionMatrix();
+    frameCamera(camera, cw, ch);
     renderer.setSize(cw, ch, false);
   };
   return view;
@@ -382,11 +397,12 @@ function loop(now) {
     var v = views[i];
     if (!v.visible || !v.renderer) continue;
     if (!reduce) {
+      // In-place spin on the vertical axis, one full turn about every 26s.
+      // Upright anatomical brain, no tilt or drift, same as the dashboard orb.
       v.root.rotation.y += dt * spin;
-      v.root.rotation.x = 0.11 * Math.sin(t * 0.17);
-      v.root.rotation.z = 0.07 * Math.sin(t * 0.13 + 0.6);
-      v.root.position.x = 0.045 * Math.sin(t * 0.09);
-      v.root.position.y = 0.035 * Math.sin(t * 0.11 + 1.1);
+      v.root.rotation.x = 0;
+      v.root.rotation.z = 0;
+      v.root.position.set(0, 0, 0);
       if (v.field) {
         v.field.rotation.y -= dt * spin * 0.18;
         var pulse = 0.28 + 0.16 * Math.sin(t * 1.6) + boost * 0.28;
