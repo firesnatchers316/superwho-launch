@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#08111E">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="description" content="Exponentially more results. Exponentially less effort. Your Who can be a person, and it can also be a virtual SuperWho.">
+  <meta name="description" content="Exponentially more results. Exponentially less effort. SuperWho is a mission and a new way to live and work.">
   <title>SuperWho</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -753,7 +753,7 @@
         </div>
         <p class="hero-eyebrow">This should be easier. Now it is.</p>
         <h1>Exponentially more results. Exponentially less effort.</h1>
-        <p class="hero-sub">Your Who can be a person, and it can also be a virtual SuperWho, that's constantly learning, working and getting you results, while taking things off your plate.</p>
+        <p class="hero-sub">A mission, and a new way to live and work. Have your Who, so you can focus on your calling, your family, and the work that matters.</p>
         <a class="btn" href="#liveDemo" id="heroCta">Get your Who</a>
       </div>
       <section class="live-demo" id="liveDemo" aria-label="Talk with a SuperWho">
@@ -778,15 +778,15 @@
   <div class="below">
     <div class="below-inner">
       <section class="block" id="what">
-        <h2>What it does</h2>
-        <p>Your Who can be a person on our team, or a virtual SuperWho that keeps learning your work. Either way, it is a teammate for the follow-ups, pages, and calls that fill the day.</p>
+        <h2>The mission</h2>
+        <p>SuperWho is a new way to live and work: have your Who, live Who Not How, and give more of your life to your calling. FireSnatchers stands beside people doing kingdom work, so that work can grow.</p>
       </section>
       <section class="block" id="how">
-        <h2>How it works</h2>
+        <h2>How you begin</h2>
         <ol class="steps">
-          <li><b>1</b> <span>Tell us what you're working toward.</span></li>
-          <li><b>2</b> <span>Talk with a SuperWho, or tap Get your Who.</span></li>
-          <li><b>3</b> <span>We set up your Who around that work.</span></li>
+          <li><b>1</b> <span>Tell us the life and work you are building.</span></li>
+          <li><b>2</b> <span>Talk with us, or tap Get your Who.</span></li>
+          <li><b>3</b> <span>We stand beside you, with a Who for the Hows.</span></li>
         </ol>
       </section>
 
@@ -1083,7 +1083,7 @@
   var VOICE_KEY = "sw_chat_voice";
   var VOICE_ARM_KEY = "sw_voice_ab";
   var VOICE_ARMS = ["jessica", "eric"]; // 50/50 test arms; fallback voice is server-only
-  var WELCOME = "Hi, welcome to SuperWho. This should be easier, and now it is. What future are you working toward right now?";
+  var WELCOME = "Hi, welcome to SuperWho. This is a new way to live and work, not another thing to manage. What kind of life are you trying to make room for?";
   var liveActive = false;
   var speakIdleCbs = [];
   var speakPending = false;
@@ -1452,27 +1452,31 @@
   }
 
 
-  var PREVIEW_HINT = "Page rules: never say \"virtual assistant\"; no promised results, endorsements, or client names; short turns, end with one question. Speak to readers of Who Not How, 10x Is Easier Than 2x, The Gap and the Gain, and Future Self. Ask what they are working toward; connect it to what they may know, then go deeper (the gap is often that their Whos still need managing); name the pain; say Jim built SuperWho to be that Who. Facts only: Jim met Dr. Hardy in a private VIP session through Myron Golden's VIP program; Fiverr 628 orders / 512 buyers; Airbnb hosting and coaching. No endorsement claims. Tags if useful: [[card:whos]] [[card:tenx]]. When you have name, business, need, and an email or phone, add [[form|name=|business=|need=|email=|phone=|weeds=Lead gen]]. Do not say you already submitted it. Visitor: ";
+  var PREVIEW_HINT = "SuperWho is a mission and a new way to live and work, not a tool or product. Never say \"virtual assistant\"; no promised results or endorsements; short, end with one question. Ask about the life they want (time, focus, impact, family, calling). Connect Who Not How, 10x vs 2x, the Gap and the Gain, or Future Self if it fits, then go deeper; name the pain; say having your Who changes how you live. Jim built SuperWho to be that Who. FireSnatchers, from Jude 23, stands beside people doing kingdom work so it can grow. Facts only: Jim met Dr. Hardy in a private VIP session through Myron Golden's VIP program; Fiverr 628/512; Airbnb hosting and coaching. No endorsements. Tags: [[card:whos]] [[card:tenx]] [[card:mission]]. When you have name, business, need, and email or phone, add [[form|name=|business=|need=|email=|phone=|weeds=Lead gen]]. Do not say you already submitted it. Visitor: ";
   var protocolSent = false;
   var formOffered = false;
   var slots = { name: "", email: "", phone: "", business: "", need: "", weeds: "" };
   var WEEDS = ["Lead gen", "Revenue", "Operations / back office", "Social media", "Other"];
   var CARDS = {
     whos: {
-      title: "Your Whos, coordinated",
-      html: "<p>Who Not How is about finding the right Whos for the Hows. The gap many owners still feel is that those Whos need managing, which pulls them back into the work. SuperWho is built to be a Who that stays coordinated, so more of your time can go to the future you are building.</p>"
+      title: "Who Not How, lived out",
+      html: "<p>Who Not How is a way of living, not a slogan. The gap many still feel is that their Whos need managing, which pulls them back into the How. SuperWho is here so you can have a Who, and spend more of your life on your calling, your family, and the work only you can do.</p>"
     },
     tenx: {
       title: "From 2x grind to 10x focus",
-      html: "<p>2x thinking often means doing more yourself. 10x thinking starts with a different Who, and with letting go of the grind that keeps you in today's work. SuperWho was built so you can hand off follow-ups, pages, and calls, and put your attention on the future-self work only you can do.</p>"
+      html: "<p>The 2x grind keeps you busy in today's work. A 10x life starts with a different Who, and with room for the life you want: time, focus, impact, family. SuperWho exists so more of your days can look like that, not like carrying every How yourself.</p>"
+    },
+    mission: {
+      title: "A kingdom-minded mission",
+      html: "<p>FireSnatchers is a kingdom-minded mission, drawn from Jude 23, about pulling people out of the fire. SuperWho is how that mission is lived: standing beside people doing kingdom work so that work can grow, and so you can focus on your calling.</p>"
     },
     what: {
-      title: "What SuperWho does",
-      html: "<p>Your Who can be a person on our team, or a virtual SuperWho that keeps learning your work. Either way, SuperWho is a teammate for the follow-ups, pages, and calls that fill the day.</p>"
+      title: "When you want the practical side",
+      html: "<p>Your Who can be a person on our team, or a virtual SuperWho who keeps learning your work, including follow-ups, pages, and calls. That is the How. The point is the life it frees you to live.</p>"
     },
     how: {
-      title: "How it works",
-      html: "<ol><li><b>1</b> <span>Tell us what you're working toward.</span></li><li><b>2</b> <span>Talk with a SuperWho, or tap Get your Who.</span></li><li><b>3</b> <span>We set up your Who around that work.</span></li></ol>"
+      title: "How you begin",
+      html: "<ol><li><b>1</b> <span>Tell us the life and work you are building.</span></li><li><b>2</b> <span>Talk with us, or tap Get your Who.</span></li><li><b>3</b> <span>We stand beside you, with a Who for the Hows.</span></li></ol>"
     },
     jim: {
       title: "About Jim",
@@ -1591,10 +1595,11 @@
   }
   function maybeCardsFromText(text) {
     var t = (text || "").toLowerCase();
-    if (/who not how|managing (the )?whos|coordinated|my whos|right who/.test(t)) showInfoCard("whos");
-    else if (/10x|tenx|2x grind|future self|easier than 2x/.test(t)) showInfoCard("tenx");
-    else if (/how (does|do|would) (this|it|superwho) work|get started|three steps/.test(t)) showInfoCard("how");
-    else if (/what (does|is) superwho|what (do you|it) do|tell me more about superwho/.test(t)) showInfoCard("what");
+    if (/jude\s*23|firesnatchers|kingdom work|pulling .+ out of the fire|kingdom-minded/.test(t)) showInfoCard("mission");
+    else if (/who not how|managing (the )?whos|my whos|right who|way of (life|living)/.test(t)) showInfoCard("whos");
+    else if (/10x|tenx|2x grind|future self|easier than 2x|time with (my )?family|my calling/.test(t)) showInfoCard("tenx");
+    else if (/how (does|do|would) (this|it|superwho) work|get started|three steps|how you begin/.test(t)) showInfoCard("how");
+    else if (/what (does|is) superwho|what (do you|it) do|practical side|follow-?ups, pages/.test(t)) showInfoCard("what");
     else if (/\bjim\b|who built|your (founder|background)|fiverr|myron golden|dr\.? hardy|benjamin hardy/.test(t)) showInfoCard("jim");
   }
   function parseActions(text) {
@@ -1633,7 +1638,7 @@
     var pending = add("…", "bot");
     var outbound = msg;
     if (!protocolSent) {
-      var mini = "Rules: never say \"virtual assistant\"; no promised results or endorsements; short; end with a question; tags [[card:whos]] [[card:tenx]] or [[form|name=|business=|need=|email=|phone=|weeds=Lead gen]] when you have those details. Visitor: ";
+      var mini = "Rules: SuperWho is a mission and a way of life, not a tool or product; never say \"virtual assistant\"; no promised results or endorsements; ask about the life they want; tags [[card:whos]] [[card:tenx]] [[card:mission]] or [[form|name=|business=|need=|email=|phone=|weeds=Lead gen]] when ready. Visitor: ";
       var prefix = (PREVIEW_HINT.length + msg.length) <= 1000 ? PREVIEW_HINT : mini;
       if ((prefix.length + msg.length) <= 1000) outbound = prefix + msg;
       protocolSent = true;
