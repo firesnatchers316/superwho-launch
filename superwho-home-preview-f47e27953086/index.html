@@ -1434,8 +1434,16 @@
       e.textContent = text;
       liveLog.appendChild(e);
       liveLog.scrollTop = liveLog.scrollHeight;
+      d._live = e;
     }
     return d;
+  }
+  function setMsg(el, text) {
+    if (!el) return;
+    el.textContent = text;
+    if (el._live) el._live.textContent = text;
+    if (log) log.scrollTop = log.scrollHeight;
+    if (liveLog) liveLog.scrollTop = liveLog.scrollHeight;
   }
 
   function resetMicUi() {
@@ -1647,7 +1655,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (j) {
         var reply = applyReply(j.reply || "Sorry, something went wrong. Please try again.");
-        pending.textContent = reply;
+        setMsg(pending, reply);
         harvest(reply);
         maybeCardsFromText(msg + " " + reply);
         maybeOfferForm(false);
@@ -1655,7 +1663,7 @@
       })
       .catch(function () {
         var reply = "Sorry, I couldn't connect. Please try again later.";
-        pending.textContent = reply;
+        setMsg(pending, reply);
         speak(reply);
       })
       .then(function () { busy = false; syncOrb(); });
