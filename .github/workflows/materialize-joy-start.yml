@@ -1,0 +1,41 @@
+name: Materialize Joy start course media
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "joy-start-lb8k94ibqpmq/manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Decode parts into the video and poster files
+        run: |
+          set -euo pipefail
+          DIR="joy-start-lb8k94ibqpmq"
+          if [ ! -f "$DIR/manifest.json" ]; then echo "no manifest"; exit 0; fi
+          mkdir -p "$DIR/videos"
+          python3 - <<'PY'
+          import json, base64, os
+          d = "joy-start-lb8k94ibqpmq"
+          m = json.load(open(d + "/manifest.json"))
+          for name, parts in m.items():
+              data = "".join(open(os.path.join(d, "parts", p)).read().strip() for p in parts)
+              open(os.path.join(d, "videos", name), "wb").write(base64.b64decode(data))
+              print("wrote", name)
+          PY
+          git rm -r -q --cached "$DIR/parts" "$DIR/manifest.json" || true
+          rm -rf "$DIR/parts" "$DIR/manifest.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DIR/videos"
+          git commit -m "Materialize Joy start course videos from b64 parts"
+          git push
