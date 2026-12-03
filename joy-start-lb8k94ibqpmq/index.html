@@ -164,7 +164,7 @@ footer p{margin:0 0 8px}
 <section class="finish" id="finish" aria-labelledby="h-fin">
 <h2 id="h-fin">You're ready. Go and start.</h2>
 <p>Thank you for taking a few minutes to learn this. Joy Project is free, so open it and take your first step today.</p>
-<a class="btn gold" href="https://joyproject.com" target="_blank" rel="noopener">Go to joyproject.com</a>
+<a class="btn gold" href="https://joyproject.com" target="_blank" rel="noopener" data-goatcounter-click="out-joyproject">Go to joyproject.com</a>
 <small>Free in your browser and on the App Store</small>
 </section>
 
@@ -221,6 +221,70 @@ lessons.forEach(function(l){
 });
 window.addEventListener("hashchange",function(){show(false)});
 paint();show(true);
+})();
+</script>
+<script data-goatcounter="https://superwho.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+function gcEvent(path, title){
+  var ev={path:path, title:title, event:true};
+  var tries=0;
+  (function go(){
+    if(window.goatcounter && typeof window.goatcounter.count==="function"){
+      window.goatcounter.count(ev);
+    }else if(tries++<40){
+      setTimeout(go,250);
+    }
+  })();
+}
+document.querySelectorAll(".lesson video").forEach(function(v){
+  var lesson=v.closest(".lesson");
+  var n=lesson && lesson.dataset.n;
+  if(!n) return;
+  var title=v.getAttribute("title")||("Lesson "+n);
+  var seen={play:false, mid:false, complete:false};
+  v.addEventListener("play", function(){
+    if(seen.play) return;
+    seen.play=true;
+    gcEvent("joy-video-"+n+"-play", title+" play");
+  });
+  v.addEventListener("timeupdate", function(){
+    if(seen.mid || !v.duration) return;
+    if(v.currentTime/v.duration>=0.5){
+      seen.mid=true;
+      gcEvent("joy-video-"+n+"-50", title+" 50%");
+    }
+  });
+  v.addEventListener("ended", function(){
+    if(seen.complete) return;
+    seen.complete=true;
+    gcEvent("joy-video-"+n+"-complete", title+" complete");
+  });
+});
+function outPath(href){
+  try{
+    var u=new URL(href, location.href);
+    if(u.host===location.host) return null;
+    if(u.protocol!=="http:" && u.protocol!=="https:") return null;
+    if(/(^|\.)joyproject\.com$/i.test(u.hostname)) return "out-joyproject";
+    return "out-"+u.hostname.replace(/^www\./i,"");
+  }catch(e){ return null; }
+}
+document.addEventListener("click", function(e){
+  var a=e.target.closest && e.target.closest("a[href]");
+  if(!a) return;
+  if(a.hasAttribute("data-goatcounter-click")){
+    if(!(window.goatcounter && window.goatcounter.count)){
+      var p=a.getAttribute("data-goatcounter-click")||"out-link";
+      var title=a.getAttribute("data-goatcounter-title")||(a.textContent||p).trim();
+      gcEvent(p, title);
+    }
+    return;
+  }
+  var path=outPath(a.href);
+  if(!path) return;
+  gcEvent(path, (a.textContent||path).trim());
+}, true);
 })();
 </script>
 </body>
