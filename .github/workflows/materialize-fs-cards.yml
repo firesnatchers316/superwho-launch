@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "fs-cards/9010e859a289/*.jpg.b64"
+      - "fs-cards/9010e859a289/*.mp4.b64"
       - ".github/workflows/materialize-fs-cards.yml"
   workflow_dispatch:
 
@@ -18,12 +19,12 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
 
-      - name: Decode b64 cards into JPEGs
+      - name: Decode b64 cards into JPEGs and MP4s
         run: |
           set -euo pipefail
           DIR="fs-cards/9010e859a289"
           shopt -s nullglob
-          files=("$DIR"/*.jpg.b64)
+          files=("$DIR"/*.jpg.b64 "$DIR"/*.mp4.b64)
           if [ ${#files[@]} -eq 0 ]; then
             echo "No b64 cards to decode"
             exit 0
