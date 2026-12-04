@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111E">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>[Business Name] · Wildlife and home protection in [Service Area]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08111E;
+      --card: #101F35;
+      --card-2: #152844;
+      --ink: #F4F7FB;
+      --muted: #9FB2C9;
+      --line: rgba(255,255,255,0.10);
+      --line-strong: rgba(255,255,255,0.18);
+      --gold: #F0C040;
+      --gold-deep: #E09010;
+      --gold-ink: #1A1200;
+      --gold-dim: rgba(240,192,64,0.16);
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 85% -6%, rgba(240,192,64,0.16), transparent 58%),
+        radial-gradient(760px 380px at -10% 12%, rgba(56,189,248,0.10), transparent 55%),
+        var(--bg);
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    a { color: var(--gold); }
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 6;
+      background: rgba(60,14,24,0.95);
+      border-bottom: 1px solid rgba(251,113,133,0.4);
+      color: #FECDD3;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+    }
+    .wrap {
+      width: min(880px, 100%);
+      margin: 0 auto;
+      padding: 24px 16px 120px;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 7vw, 44px);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 22px;
+      max-width: 38em;
+    }
+    .legend {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: -8px 0 22px;
+    }
+    .ph {
+      display: inline;
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-bottom: 1px dashed var(--gold);
+      padding: 0 5px;
+      border-radius: 4px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .card {
+      background: linear-gradient(180deg, var(--card-2), var(--card));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .card > p, .lead {
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .services, .reasons, .steps, .faq {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (min-width: 700px) {
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .services, .reasons { grid-template-columns: 1fr 1fr; }
+    }
+    .item, .step, .reason, .faq-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: rgba(255,255,255,0.03);
+    }
+    .item h3, .reason h3, .faq-item h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .item p, .reason p, .step p, .faq-item p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .step-num, .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: default;
+      background: linear-gradient(180deg, #F6D25A, var(--gold-deep));
+      color: var(--gold-ink);
+      min-height: 48px;
+      width: 100%;
+    }
+    .btn[aria-disabled="true"] { opacity: 0.92; }
+    .cta-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 6;
+      background: rgba(8,17,30,0.94);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    }
+    .dock-inner {
+      width: min(880px, 100%);
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-top: 8px;
+    }
+    footer a { text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="bar">DRAFT · For SuperWho review · placeholders still need to be filled · not shared with the client yet</div>
+  <div class="wrap">
+    <div class="kicker">Wildlife and home protection · <span class="ph">[Service Area]</span></div>
+    <h1>Critters in your attic cost you money and safety.</h1>
+    <p class="sub">Droppings, chewed wires, and leftover nests can wreck a home. They cost money to fix. They can also put your family at risk. <span class="ph">[Business Name]</span> gets the animals out and closes the way they got in, so they stay out.</p>
+    <p class="legend">Gold marks show what still needs to be filled in.</p>
+
+    <section class="card" id="services">
+      <h2>What we do</h2>
+      <p class="lead">Simple help to get wildlife out of your home and keep it out.</p>
+      <div class="services">
+        <div class="item">
+          <h3>Animal removal</h3>
+          <p>We take wildlife out of attics, crawl spaces, vents, and walls.</p>
+        </div>
+        <div class="item">
+          <h3>Exclusion</h3>
+          <p>We find the holes they used and close them, so they cannot come back in.</p>
+        </div>
+        <div class="item">
+          <h3>Home protection</h3>
+          <p>We help keep new critters from getting in, so your house stays safe.</p>
+        </div>
+        <div class="item">
+          <h3>Homes and rentals</h3>
+          <p>We help homeowners, and we can help with short-term rental properties too.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="why">
+      <h2>Why choose <span class="ph">[Business Name]</span></h2>
+      <div class="reasons">
+        <div class="reason">
+          <h3>Local help</h3>
+          <p>We serve <span class="ph">[Service Area]</span>.</p>
+        </div>
+        <div class="reason">
+          <h3>Care for your home</h3>
+          <p>We treat your house with care while we work.</p>
+        </div>
+        <div class="reason">
+          <h3>A lasting fix</h3>
+          <p>We aim to close the way in, not just scare animals off for a day.</p>
+        </div>
+        <div class="reason">
+          <h3>Easy to reach</h3>
+          <p>You can call or text <span class="ph">[Phone]</span> when you need us.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="how">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">Step 1</div>
+          <h3>Call or text</h3>
+          <p>Tell us what you saw and where. Reach us at <span class="ph">[Phone]</span>.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">Step 2</div>
+          <h3>We take a look</h3>
+          <p>We come see the problem and explain a clear plan before any work starts.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">Step 3</div>
+          <h3>We get it done</h3>
+          <p>We remove the animals, close the entry, and show you what we did.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="contact">
+      <h2>Need help now?</h2>
+      <p class="lead">Call or text and tell us what is going on. We will take it from there.</p>
+      <a class="btn" href="#contact" id="cta" aria-disabled="true">Call or text <span class="ph">[Phone]</span></a>
+      <p class="cta-note">This button will call or text once the phone number is added.</p>
+    </section>
+
+    <section class="card" id="faq">
+      <h2>Questions people ask</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>What animals do you handle?</h3>
+          <p>Wildlife that gets into attics, crawl spaces, vents, and walls. Tell us what you saw when you call.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Will they come back?</h3>
+          <p>The goal is to remove them and close the way they got in. That is the lasting fix.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do I need to be home?</h3>
+          <p>We will set a time that works for you. Ask us when you call or text.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What does it cost?</h3>
+          <p>Every home is different. Call or text <span class="ph">[Phone]</span> and we will talk through your situation.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>Built with <a href="https://superwho.io/">SuperWho</a> Smart Pages</footer>
+  </div>
+
+  <div class="dock">
+    <div class="dock-inner">
+      <a class="btn" href="#contact" aria-disabled="true">Call or text <span class="ph">[Phone]</span></a>
+    </div>
+  </div>
+
+  <script>window.SW_TRACK = { page: "superwho", slug: "johnny-wildlife-f6b4e1e5" };</script>
+  <script src="https://launch.superwho.io/assets/track.js?v=swtrack3"></script>
+</body>
+</html>
