@@ -6,6 +6,7 @@ on:
     paths:
       - "fs-cards/9010e859a289/*.jpg.b64"
       - "fs-cards/9010e859a289/*.mp4.b64"
+      - "fs-cards/9010e859a289/manifest.json"
       - ".github/workflows/materialize-fs-cards.yml"
   workflow_dispatch:
 
@@ -24,11 +25,8 @@ jobs:
           set -euo pipefail
           DIR="fs-cards/9010e859a289"
           shopt -s nullglob
+          changed=0
           files=("$DIR"/*.jpg.b64 "$DIR"/*.mp4.b64)
-          if [ ${#files[@]} -eq 0 ]; then
-            echo "No b64 cards to decode"
-            exit 0
-          fi
           for b64 in "${files[@]}"; do
             out="${b64%.b64}"
             tmp="${out}.tmp"
@@ -37,7 +35,33 @@ jobs:
             echo "wrote $out"
             git rm -f --ignore-unmatch "$b64" || true
             rm -f "$b64"
+            changed=1
           done
+          if [ -f "$DIR/manifest.json" ]; then
+            python3 - <<'PY'
+          import json, base64, os, shutil
+          d = "fs-cards/9010e859a289"
+          m = json.load(open(os.path.join(d, "manifest.json")))
+          for name, parts in m.items():
+              data = "".join(open(os.path.join(d, p)).read().strip() for p in parts)
+              out = os.path.join(d, name)
+              tmp = out + ".tmp"
+              open(tmp, "wb").write(base64.b64decode(data))
+              os.replace(tmp, out)
+              print("wrote", out)
+          PY
+            git rm -f --ignore-unmatch "$DIR/manifest.json" || true
+            if [ -d "$DIR/parts" ]; then
+              git rm -r -f --ignore-unmatch "$DIR/parts" || true
+              rm -rf "$DIR/parts"
+            fi
+            rm -f "$DIR/manifest.json"
+            changed=1
+          fi
+          if [ "$changed" -eq 0 ]; then
+            echo "No b64 cards to decode"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$DIR"
