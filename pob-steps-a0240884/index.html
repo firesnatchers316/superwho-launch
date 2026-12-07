@@ -135,6 +135,10 @@
     }
     .done p { color: #f0e9dc; }
     .handle { font-weight: 700; }
+    ol.steps > li h2 .h2-text {
+      flex: 1;
+      min-width: 0;
+    }
   </style>
 </head>
 <body>
@@ -144,23 +148,23 @@
 
     <ol class="steps">
       <li>
-        <h2>Open this link in Safari</h2>
+        <h2><span class="h2-text">Open this link in Safari</span></h2>
         <a class="link-btn" href="https://f.mtr.cool/FX6IA1CXUA">https://f.mtr.cool/FX6IA1CXUA</a>
         <p class="note">Use Safari, not the window inside a text message.</p>
       </li>
       <li>
-        <h2>Tap &ldquo;Connect an Instagram professional account.&rdquo;</h2>
+        <h2><span class="h2-text">Tap &ldquo;Connect an Instagram professional account.&rdquo;</span></h2>
         <p>Skip the Register button at the top of the screen.</p>
       </li>
       <li>
-        <h2>Tap Connect on the LEFT card, &ldquo;Connect via Instagram.&rdquo;</h2>
+        <h2><span class="h2-text">Tap Connect on the LEFT card, &ldquo;Connect via Instagram.&rdquo;</span></h2>
         <figure>
           <img src="step3-connect-left.svg" width="911" height="831" alt="Two cards. A red arrow and circle mark Connect on the left card, Connect via Instagram. The right card says Connect via Facebook. A Skip label is on that right card.">
           <figcaption>Tap the left Connect button. Skip the Facebook card on the right.</figcaption>
         </figure>
       </li>
       <li>
-        <h2>Log in as <span class="handle">@pobpodcast</span> and tap Allow.</h2>
+        <h2><span class="h2-text">Log in as <span class="handle">@pobpodcast</span> and tap Allow.</span></h2>
         <p class="note">This is the same login PJ uses.</p>
       </li>
     </ol>
