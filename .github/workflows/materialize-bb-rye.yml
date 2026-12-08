@@ -25,16 +25,23 @@ jobs:
           for M in fs-cards/*/manifest.json; do
             [ -f "$M" ] || continue
             DIR=$(dirname "$M")
-            python3 - "$DIR" <<'PY'
+            rc=0
+            python3 - "$DIR" <<'PY' || rc=$?
           import json, base64, os, sys
           d = sys.argv[1]
           m = json.load(open(os.path.join(d, "manifest.json")))
+          missing = [p for ps in m.values() for p in ps if not os.path.exists(os.path.join(d, p))]
+          if missing:
+              print("skip", d, "missing", len(missing), "parts")
+              sys.exit(3)
           for name, parts in m.items():
               data = "".join(open(os.path.join(d, p)).read().strip() for p in parts)
               out = os.path.join(d, name)
               open(out, "wb").write(base64.b64decode(data))
               print("wrote", out)
           PY
+            if [ "$rc" -eq 3 ]; then continue; fi
+            if [ "$rc" -ne 0 ]; then exit "$rc"; fi
             git rm -f --ignore-unmatch "$DIR/manifest.json" "$DIR"/*.b64 || true
             rm -f "$DIR/manifest.json" "$DIR"/*.b64
             changed=1
