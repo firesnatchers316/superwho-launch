@@ -1,0 +1,52 @@
+name: Materialize Blessbnb Rye Road files
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "fs-cards/bb-dec08-1300-rye-road-holiday/*"
+      - "fs-cards/bb-dec08-1300-rye-road-holiday/**"
+      - "fs-cards/bb-dec08-1300-rye-road-holiday-v2/*"
+      - "fs-cards/bb-dec08-1300-rye-road-holiday-v2/**"
+      - ".github/workflows/materialize-bb-rye.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Decode b64 parts into MP4 and PNG
+        run: |
+          set -euo pipefail
+          changed=0
+          for DIR in fs-cards/bb-dec08-1300-rye-road-holiday fs-cards/bb-dec08-1300-rye-road-holiday-v2; do
+            [ -f "$DIR/manifest.json" ] || continue
+            python3 - "$DIR" <<'PY'
+          import json, base64, os, sys
+          d = sys.argv[1]
+          m = json.load(open(os.path.join(d, "manifest.json")))
+          for name, parts in m.items():
+              data = "".join(open(os.path.join(d, p)).read().strip() for p in parts)
+              out = os.path.join(d, name)
+              open(out, "wb").write(base64.b64decode(data))
+              print("wrote", out)
+          PY
+            git rm -f --ignore-unmatch "$DIR/manifest.json" "$DIR"/*.b64 || true
+            rm -f "$DIR/manifest.json" "$DIR"/*.b64
+            changed=1
+          done
+          if [ "$changed" -eq 0 ]; then
+            echo "Nothing to decode"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fs-cards
+          git commit -m "Materialize Blessbnb Rye Road files from b64"
+          git push
