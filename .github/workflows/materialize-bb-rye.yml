@@ -1,19 +1,10 @@
-name: Materialize Blessbnb Rye Road files
+name: Materialize fs-cards files
 
 on:
   push:
     branches: [main]
     paths:
-      - "fs-cards/bb-dec08-1300-rye-road-holiday/*"
-      - "fs-cards/bb-dec08-1300-rye-road-holiday/**"
-      - "fs-cards/bb-dec08-1300-rye-road-holiday-v2/*"
-      - "fs-cards/bb-dec08-1300-rye-road-holiday-v2/**"
-      - "fs-cards/bb-dec08-0900-riverwalk/*"
-      - "fs-cards/bb-dec08-0900-riverwalk/**"
-      - "fs-cards/fs-dec08-1800-praying-for-paul/*"
-      - "fs-cards/fs-dec08-1800-praying-for-paul/**"
-      - "fs-cards/fs-dec10-0900-pray-and-laugh/*"
-      - "fs-cards/fs-dec10-0900-pray-and-laugh/**"
+      - "fs-cards/**"
       - ".github/workflows/materialize-bb-rye.yml"
   workflow_dispatch:
 
@@ -31,8 +22,9 @@ jobs:
         run: |
           set -euo pipefail
           changed=0
-          for DIR in fs-cards/bb-dec08-1300-rye-road-holiday fs-cards/bb-dec08-1300-rye-road-holiday-v2 fs-cards/bb-dec08-0900-riverwalk fs-cards/fs-dec08-1800-praying-for-paul fs-cards/fs-dec10-0900-pray-and-laugh; do
-            [ -f "$DIR/manifest.json" ] || continue
+          for M in fs-cards/*/manifest.json; do
+            [ -f "$M" ] || continue
+            DIR=$(dirname "$M")
             python3 - "$DIR" <<'PY'
           import json, base64, os, sys
           d = sys.argv[1]
@@ -54,5 +46,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add fs-cards
-          git commit -m "Materialize Blessbnb Rye Road files from b64"
+          git commit -m "Materialize fs-cards files from b64"
           git push
