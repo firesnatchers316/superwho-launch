@@ -18,11 +18,20 @@
   venmoHandle        {{VENMO_HANDLE}}        no "@".   Link used: https://venmo.com/u/<handle>
   venmoLink          {{VENMO_LINK}}           Optional. A full https:// Venmo link (e.g. a
                                              venmo.com/code QR-code link) used instead of
-                                             venmoHandle when set.
+                                             venmoHandle when set. Leave empty to use the
+                                             permanent venmoHandle link above.
   cashAppCashtag     {{CASHAPP_CASHTAG}}     no "$".   Link used: https://cash.app/$<cashtag>
-  zelleEmail         {{ZELLE_EMAIL}}         EMAIL ONLY. Never a phone number.
-                                             Zelle has no public pay link, so the email is
-                                             shown on the card with a Copy button.
+  zelleTag           {{ZELLE_TAG}}           Zelle's own short tag/token (not an email or
+                                             phone number). Shown on the card with a Copy
+                                             button. Takes priority over zelleEmail below.
+  zelleEmail         {{ZELLE_EMAIL}}         Optional fallback. EMAIL ONLY, never a phone
+                                             number. Used only when zelleTag is empty.
+  zelleName          {{ZELLE_NAME}}          Optional. The exact Zelle-registered recipient
+                                             name shown under the tag/email, so the sender
+                                             can confirm it matches before sending.
+  zelleQrLink        {{ZELLE_QR_LINK}}       Optional. A full https:// Zelle enrollment QR
+                                             link. When set, a "View Zelle QR code" link
+                                             appears on the card.
   squarePaymentLink  {{SQUARE_PAYMENT_LINK}} full https:// link from Square.
 
   verse              {{VERSE}}               Optional. One Bible verse Pastor B picks,
@@ -32,10 +41,13 @@
 -->
 <script>
   window.GIVING_CONFIG = {
-    venmoHandle: "",
-    venmoLink: "https://venmo.com/code?user_id=4750106616137497114&created=1797037777.847118&printed=1",
+    venmoHandle: "powerofbpodcast",
+    venmoLink: "",
     cashAppCashtag: "PowerofBpodcast",
+    zelleTag: "powerofb",
     zelleEmail: "",
+    zelleName: "POWER OF B MEDIA LLC",
+    zelleQrLink: "https://enroll.zellepay.com/qr-codes?data=ewogICJ0b2tlbiIgOiAicG93ZXJvZmIiLAogICJhY3Rpb24iIDogInBheW1lbnQiLAogICJuYW1lIiA6ICJQT1dFUiBPRiBCIE1FRElBIExMQyIKfQ==",
     squarePaymentLink: "",
     verse: "",
     verseRef: ""
@@ -213,6 +225,20 @@
     user-select: all; -webkit-user-select: all;
   }
   .opt-zelle .addr[hidden] { display: none; }
+  .opt-zelle .addr-name {
+    flex: 1 1 100%;
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--ink);
+    opacity: .72;
+  }
+  .zelle-qr-link {
+    flex: 1 1 100%;
+    width: fit-content;
+    margin-top: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none;
+  }
   .opt-zelle { flex-wrap: wrap; }
   .copy {
     flex: 0 0 auto;
@@ -446,8 +472,10 @@
                 <span class="opt-text"><span class="opt-name">Zelle</span></span>
                 <span class="go" id="zelle-give" aria-hidden="true">Give</span>
               </button>
-              <button class="copy" id="btn-copy" type="button" hidden>Copy email</button>
+              <button class="copy" id="btn-copy" type="button" hidden>Copy Zelle tag</button>
               <p class="addr" id="zelle-email" hidden></p>
+              <p class="addr-name" id="zelle-name" hidden></p>
+              <a class="copy zelle-qr-link" id="zelle-qr" href="#" target="_blank" rel="noopener noreferrer" hidden>View Zelle QR code</a>
             </div>
           </li>
 
@@ -533,7 +561,10 @@
   var venmoLink = clean(cfg.venmoLink);
   if (venmoLink && !/^https:\/\//i.test(venmoLink)) venmoLink = "";
   var cash = clean(cfg.cashAppCashtag).replace(/^\$/, "");
-  var zelle = clean(cfg.zelleEmail);
+  var zelle = clean(cfg.zelleTag) || clean(cfg.zelleEmail);
+  var zelleName = clean(cfg.zelleName);
+  var zelleQr = clean(cfg.zelleQrLink);
+  if (zelleQr && !/^https:\/\//i.test(zelleQr)) zelleQr = "";
   var square = clean(cfg.squarePaymentLink);
   if (square && !/^https:\/\//i.test(square)) square = "";
 
@@ -544,17 +575,27 @@
   };
   var names = { venmo: "Venmo", cashapp: "Cash App", zelle: "Zelle", card: "a card" };
 
-  // Zelle: show the email + Copy button only when an email is set.
+  // Zelle: show the tag/email + Copy button only when one is set.
   // Until then, the row ends in the same black "Give" pill as the other rows.
   var zelleBox = document.getElementById("zelle-email");
   var zelleAddr = document.getElementById("zelle-email");
+  var zelleNameEl = document.getElementById("zelle-name");
+  var zelleQrEl = document.getElementById("zelle-qr");
   var copyBtn = document.getElementById("btn-copy");
   var zelleGive = document.getElementById("zelle-give");
-  if (zelle && zelle.indexOf("@") > 0) {
+  if (zelle) {
     zelleAddr.textContent = zelle;
     zelleBox.hidden = false;
     copyBtn.hidden = false;
     zelleGive.hidden = true;
+    if (zelleName) {
+      zelleNameEl.textContent = zelleName;
+      zelleNameEl.hidden = false;
+    }
+    if (zelleQr) {
+      zelleQrEl.setAttribute("href", zelleQr);
+      zelleQrEl.hidden = false;
+    }
   } else {
     zelle = "";
     copyBtn.hidden = true;
@@ -629,7 +670,7 @@
   // Copy button
   function copied() {
     copyBtn.textContent = "Copied!"; copyBtn.classList.add("is-done");
-    setTimeout(function () { copyBtn.textContent = "Copy email"; copyBtn.classList.remove("is-done"); }, 2000);
+    setTimeout(function () { copyBtn.textContent = "Copy Zelle tag"; copyBtn.classList.remove("is-done"); }, 2000);
   }
   function fallbackCopy(text) {
     var ta = document.createElement("textarea");
