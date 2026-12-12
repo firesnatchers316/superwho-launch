@@ -466,7 +466,7 @@
   <!-- ================= MERCH ================= -->
   <section class="merch-wrap" aria-labelledby="merch-title">
     <div class="wrap">
-      <a class="merch" href="merch/">
+      <a class="merch" id="merch-link" href="merch/">
         <span class="merch-icon" aria-hidden="true">
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M17 6 8 10.5 4.5 19l6.5 3V41a1.5 1.5 0 0 0 1.5 1.5h23A1.5 1.5 0 0 0 37 41V22l6.5-3L40 10.5 31 6c0 4-3.1 6.5-7 6.5S17 10 17 6Z"/></svg>
         </span>
@@ -583,23 +583,36 @@
   document.getElementById("soon-x").addEventListener("click", closeSoon);
   sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSoon(); });
 
-  function wire(id, method) {
+  function track(event) {
+    if (typeof window.swTrack === "function") {
+      try { return window.swTrack(event); } catch (err) { return null; }
+    }
+    return null;
+  }
+
+  function wire(id, method, trackEvent) {
     var el = document.getElementById(id);
     var url = links[method];
     if (url) {
       el.setAttribute("href", url);
       el.setAttribute("target", "_blank");
       el.setAttribute("rel", "noopener noreferrer");
+      el.addEventListener("click", function () { track(trackEvent); });
     } else {
       el.setAttribute("href", "#");
-      el.addEventListener("click", function (e) { e.preventDefault(); showSoon(method); });
+      el.addEventListener("click", function (e) { e.preventDefault(); track(trackEvent); showSoon(method); });
     }
   }
-  wire("btn-venmo", "venmo");
-  wire("btn-cashapp", "cashapp");
-  wire("btn-card", "card");
+  wire("btn-venmo", "venmo", "tap_venmo");
+  wire("btn-cashapp", "cashapp", "tap_cashapp");
+  wire("btn-card", "card", "tap_square");
+
+  document.getElementById("merch-link").addEventListener("click", function () {
+    track("tap_merch_store");
+  });
 
   document.getElementById("btn-zelle").addEventListener("click", function () {
+    track("tap_zelle");
     if (zelle) {
       zelleBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
     } else {
@@ -625,6 +638,7 @@
     return ok;
   }
   copyBtn.addEventListener("click", function () {
+    track("tap_zelle_copy");
     if (!zelle) { showSoon("zelle"); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(zelle).then(copied, function () { if (fallbackCopy(zelle)) copied(); });
@@ -634,6 +648,8 @@
   });
 })();
 </script>
+<script>window.SW_TRACK = { page: "pob-give", slug: "pob-give-xv4y3dpw" };</script>
+<script src="https://launch.superwho.io/assets/track.js?v=swtrack3"></script>
 </body>
 </html>
 

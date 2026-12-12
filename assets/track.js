@@ -65,14 +65,22 @@
   }
 
   function referrerDomain() {
+    var domain = "";
     try {
-      if (!document.referrer) return "";
-      var u = new URL(document.referrer);
-      if (u.hostname === location.hostname) return "";
-      return String(u.hostname || "").slice(0, 80);
-    } catch (e) {
-      return "";
-    }
+      if (document.referrer) {
+        var u = new URL(document.referrer);
+        if (u.hostname !== location.hostname) domain = String(u.hostname || "").slice(0, 80);
+      }
+    } catch (e) {}
+    try {
+      var q = new URLSearchParams(location.search);
+      var src = q.get("utm_source") || q.get("src") || "";
+      if (src) {
+        src = "utm:" + src.slice(0, 60);
+        return domain ? domain : src;
+      }
+    } catch (e) {}
+    return domain;
   }
 
   function sendOpen() {
