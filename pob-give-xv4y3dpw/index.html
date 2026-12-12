@@ -16,6 +16,9 @@
   Once a value is filled in, that button goes to the real payment page.
 
   venmoHandle        {{VENMO_HANDLE}}        no "@".   Link used: https://venmo.com/u/<handle>
+  venmoLink          {{VENMO_LINK}}           Optional. A full https:// Venmo link (e.g. a
+                                             venmo.com/code QR-code link) used instead of
+                                             venmoHandle when set.
   cashAppCashtag     {{CASHAPP_CASHTAG}}     no "$".   Link used: https://cash.app/$<cashtag>
   zelleEmail         {{ZELLE_EMAIL}}         EMAIL ONLY. Never a phone number.
                                              Zelle has no public pay link, so the email is
@@ -30,7 +33,8 @@
 <script>
   window.GIVING_CONFIG = {
     venmoHandle: "",
-    cashAppCashtag: "",
+    venmoLink: "https://venmo.com/code?user_id=4750106616137497114&created=1797037777.847118&printed=1",
+    cashAppCashtag: "PowerofBpodcast",
     zelleEmail: "",
     squarePaymentLink: "",
     verse: "",
@@ -526,13 +530,15 @@
 
   // Build the real links only from filled-in values.
   var venmo = clean(cfg.venmoHandle).replace(/^@/, "");
+  var venmoLink = clean(cfg.venmoLink);
+  if (venmoLink && !/^https:\/\//i.test(venmoLink)) venmoLink = "";
   var cash = clean(cfg.cashAppCashtag).replace(/^\$/, "");
   var zelle = clean(cfg.zelleEmail);
   var square = clean(cfg.squarePaymentLink);
   if (square && !/^https:\/\//i.test(square)) square = "";
 
   var links = {
-    venmo: venmo ? "https://venmo.com/u/" + encodeURIComponent(venmo) : "",
+    venmo: venmoLink || (venmo ? "https://venmo.com/u/" + encodeURIComponent(venmo) : ""),
     cashapp: cash ? "https://cash.app/$" + encodeURIComponent(cash) : "",
     card: square
   };
