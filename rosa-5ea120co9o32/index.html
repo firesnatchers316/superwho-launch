@@ -1,4 +1,2610 @@
-[... earlier output omitted: 2607 lines, 86636 characters dropped from the start ...]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0B0B">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="My SuperWho">
+  <meta name="description" content="Rosa's SuperWho. Just talk to update your timesheet.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>My SuperWho</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("fonts/SchibstedGrotesk-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("fonts/SchibstedGrotesk-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("fonts/SchibstedGrotesk-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("fonts/SchibstedGrotesk-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("fonts/IBMPlexMono-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("fonts/IBMPlexMono-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #0B0B0B;
+      --card: #1A1612;
+      --ink: #F7F1E8;
+      --muted: #B8ADA0;
+      --cyan: #E8E8E8;
+      --green: #22C55E;
+      --green-ink: #0B0B0B;
+      --amber: #FBBF24;
+      --line: #2C2C2C;
+      --track: #080808;
+      --cream: #F7F1E8;
+      --sans: "Schibsted Grotesk", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --safe-l: env(safe-area-inset-left, 0px);
+      --safe-r: env(safe-area-inset-right, 0px);
+      --vh: 100vh;
+      --vh: 100dvh;
+      --vh: 100svh;
+      --btn-clear: max(120px, calc(var(--safe-b) + 96px));
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--navy);
+      color: var(--ink);
+      min-height: 100%;
+      font-family: var(--sans);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: var(--vh);
+      overflow-x: hidden;
+    }
+
+    button, textarea, input {
+      font-family: inherit;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    }
+
+    .banner[hidden] { display: none !important; }
+    .banner {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--amber);
+      background: #1A1A1A;
+      border-bottom: 1px solid var(--line);
+      padding: 8px 16px;
+      padding-top: max(8px, var(--safe-t));
+    }
+
+    .app {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: var(--vh);
+      padding: 0 22px;
+      padding-left: max(22px, var(--safe-l));
+      padding-right: max(22px, var(--safe-r));
+      padding-bottom: 0;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      min-height: var(--vh);
+      padding-top: 18px;
+      padding-bottom: var(--btn-clear);
+    }
+    .screen.is-on { display: flex; }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 8px;
+    }
+    .wordmark img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: block;
+    }
+    .wordmark span {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .sw-name,
+    .wordmark .sw-name,
+    .brand .sw-name,
+    .welcome-brand .sw-name {
+      text-transform: none;
+      font-variant: small-caps;
+      font-variant-caps: small-caps;
+    }
+
+    .hello {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 10px 0 0;
+    }
+
+    /* —— Home —— */
+    .home-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0 8px;
+    }
+
+    .talk-wrap {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      display: grid;
+      place-items: center;
+    }
+    .talk-wrap .ring {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(251, 191, 36, 0.28);
+      pointer-events: none;
+    }
+    .talk-wrap .ring.r2 {
+      inset: -10px;
+      border-color: rgba(251, 191, 36, 0.14);
+    }
+
+    .talk-btn {
+      position: relative;
+      z-index: 1;
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--cream);
+      color: var(--navy);
+      box-shadow:
+        0 0 0 8px rgba(247, 241, 232, 0.06),
+        0 18px 40px rgba(0, 0, 0, 0.45),
+        0 0 48px rgba(251, 191, 36, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .talk-btn:hover { transform: scale(1.02); }
+    .talk-btn:active { transform: scale(0.97); }
+    .talk-btn svg {
+      width: 64px;
+      height: 64px;
+      display: block;
+    }
+    .talk-btn .talk-label {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .tell-me {
+      margin: 22px 0 0;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .tile {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 14px 16px;
+      color: var(--ink);
+      text-align: left;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .tile:active:not(.is-soon) { transform: scale(0.98); }
+    .tile .tile-icon {
+      width: 32px;
+      height: 32px;
+      color: var(--amber);
+    }
+    .tile .tile-icon svg { width: 32px; height: 32px; display: block; }
+    .tile strong {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .tile.is-soon {
+      opacity: 0.72;
+      cursor: default;
+    }
+    .tile .soon {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 500;
+    }
+
+    .a2hs {
+      display: none;
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 12px 12px 16px;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .a2hs.is-on { display: flex; }
+    .a2hs p {
+      margin: 0;
+      flex: 1;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .a2hs .dismiss {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      margin: -6px -4px 0 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1;
+      border-radius: 10px;
+    }
+
+    /* —— Shared screen chrome —— */
+    .back {
+      align-self: flex-start;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 500;
+      padding: 8px 4px 12px 0;
+      min-height: 44px;
+    }
+    .screen-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      text-wrap: balance;
+    }
+    .screen-sub {
+      margin: 0 0 18px;
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .primary, .secondary {
+      width: 100%;
+      min-height: 64px;
+      border-radius: 16px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      padding: 14px 18px;
+    }
+    .primary {
+      border: 0;
+      background: var(--cream);
+      color: var(--navy);
+    }
+    .primary:active { transform: scale(0.98); }
+    .primary.is-good {
+      background: var(--green);
+      color: var(--green-ink);
+    }
+    .secondary {
+      margin-top: 10px;
+      border: 1.5px solid #4A4A4A;
+      background: transparent;
+      color: var(--ink);
+    }
+    .secondary:active { background: var(--card); }
+    #screen-working .back-page {
+      width: 100%;
+      margin: 0 0 10px;
+      align-self: stretch;
+    }
+
+    /* —— Listening —— */
+    .listen-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 8px;
+    }
+
+    .mic-pulse {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      display: grid;
+      place-items: center;
+      margin: 4px 0 18px;
+    }
+    .mic-pulse .pulse {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.16);
+      animation: pulse 2.2s ease-out infinite;
+    }
+    .mic-pulse .pulse.delay { animation-delay: 1.1s; }
+    .mic-face {
+      position: relative;
+      z-index: 1;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .mic-face svg { width: 52px; height: 52px; }
+
+    @keyframes pulse {
+      0% { transform: scale(0.85); opacity: 0.7; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    .live-words {
+      width: 100%;
+      min-height: 120px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .live-words .placeholder { color: var(--muted); }
+    .live-words .interim { color: var(--muted); }
+
+    .type-box {
+      width: 100%;
+      margin-top: 12px;
+    }
+    .type-box label {
+      display: block;
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .type-box textarea {
+      width: 100%;
+      min-height: 88px;
+      resize: none;
+      background: var(--track);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 18px;
+      line-height: 1.4;
+      outline: none;
+    }
+    .type-box textarea:focus {
+      border-color: var(--amber);
+    }
+
+    .listen-main .primary { margin-top: 18px; }
+
+    /* —— Working —— */
+    .work-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 8px 0 12px;
+      width: 100%;
+    }
+    .dots {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .dots[hidden], .work-ready[hidden], .work-mini-sheet[hidden], .request-card[hidden] {
+      display: none !important;
+    }
+    .dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--amber);
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+    .dots span:nth-child(2) { animation-delay: 0.15s; }
+    .dots span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+      40% { transform: translateY(-8px); opacity: 1; }
+    }
+    .work-main h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin: 0;
+      text-wrap: balance;
+      max-width: 18ch;
+    }
+    .work-hint, .work-stay {
+      margin: 12px 0 0;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--muted);
+      text-align: center;
+      max-width: 28ch;
+    }
+    .work-main h1.is-ready {
+      color: var(--cream);
+    }
+
+    .happen {
+      width: 100%;
+      margin: 22px 0 0;
+      padding: 16px 16px 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      text-align: left;
+    }
+    .happen-title {
+      margin: 0 0 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .happen-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .happen-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 17px;
+      line-height: 1.4;
+      color: var(--ink);
+      padding: 8px 0;
+      border-top: 1px solid var(--line);
+    }
+    .happen-list li:first-child { border-top: 0; padding-top: 0; }
+    .happen-mark {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .happen-list li.is-done { color: var(--cream); }
+    .happen-list li.is-done .happen-mark {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+    .happen-list li.is-now { color: var(--ink); }
+    .happen-list li.is-now .happen-mark {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--amber);
+      animation: pulse-mark 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse-mark {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    .work-mini-sheet {
+      margin: 12px 0 2px;
+      background: #fff;
+      color: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .work-mini-sheet[hidden] { display: none; }
+    .wms-top {
+      background: #1d4f73;
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 8px 12px;
+    }
+    .wms-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 12px;
+      border-top: 1px solid #eef2f5;
+      opacity: 0.22;
+    }
+    .wms-row.is-on { opacity: 1; }
+    @keyframes wms-fill {
+      0%, 12% { opacity: 0.22; }
+      18%, 100% { opacity: 1; }
+    }
+    .work-mini-sheet.is-run .wms-row:nth-child(2) { animation: wms-fill 4.8s ease-in-out infinite; }
+    .work-mini-sheet.is-run .wms-row:nth-child(3) { animation: wms-fill 4.8s ease-in-out 0.7s infinite; }
+    .work-mini-sheet.is-run .wms-row:nth-child(4) { animation: wms-fill 4.8s ease-in-out 1.4s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .happen-list li.is-now .happen-mark { animation: none; }
+      .work-mini-sheet.is-run .wms-row { animation: none; opacity: 1; }
+    }
+
+
+    .happen-time {
+      margin: 0 0 12px;
+    }
+    .happen-time-label {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .happen-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(247, 241, 232, 0.12);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .happen-bar-fill {
+      display: block;
+      height: 100%;
+      width: 100%;
+      border-radius: inherit;
+      background: var(--amber);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.7s ease, background-color 0.35s ease;
+      will-change: transform;
+    }
+    .happen-bar.is-done .happen-bar-fill {
+      background: #22C55E;
+    }
+    .happen-bar.is-late .happen-bar-fill {
+      animation: happen-bar-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes happen-bar-pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    .happen-checked {
+      margin: 10px 0 0;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .happen-bar-fill { transition: none; }
+      .happen-bar.is-late .happen-bar-fill { animation: none; opacity: 1; }
+    }
+
+    .work-ready {
+      width: 100%;
+      margin: 18px 0 0;
+      text-align: left;
+    }
+    .work-ready[hidden] { display: none; }
+    .work-ready .summary {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .work-ready .sheet-frame { margin: 0 0 16px; }
+    .work-ready .primary { width: 100%; }
+    .save-photos[hidden] { display: none !important; }
+    .save-photos-hint {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .save-photos .primary { width: 100%; margin: 0 0 12px; }
+    #happen[hidden], .work-stay[hidden] { display: none !important; }
+    .save-photos-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: #0B0B0B;
+      display: flex;
+      flex-direction: column;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+    }
+    .save-photos-overlay[hidden] { display: none !important; }
+    .save-photos-fallback-hint {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--cream);
+      text-align: center;
+    }
+    .save-photos-overlay img {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 12px;
+      -webkit-touch-callout: default;
+      -webkit-user-select: auto;
+      user-select: auto;
+    }
+    .save-photos-overlay .secondary {
+      width: 100%;
+      margin-top: 12px;
+      flex-shrink: 0;
+    }
+    .work-reply {
+      margin: 16px 0 0;
+      padding: 14px 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .work-reply label {
+      display: block;
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    .work-reply textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #100e0c;
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.4;
+      padding: 12px 14px;
+      resize: vertical;
+      outline: none;
+    }
+    .work-reply textarea:focus { border-color: var(--amber); }
+    .work-reply .secondary { width: 100%; margin-top: 10px; }
+
+    .request-card {
+      display: none;
+      width: 100%;
+      margin: 14px 0 4px;
+      padding: 14px 16px 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      text-align: left;
+      color: inherit;
+    }
+    .request-card.is-on { display: block; }
+    .request-card .request-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+    .request-card strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .request-card.is-ready strong { color: var(--amber); }
+    .request-card .request-stay {
+      display: block;
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* —— Check —— */
+    .sheet-frame {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      line-height: 0;
+      margin: 4px 0 16px;
+    }
+    .sheet-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .summary {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+
+    #screen-check .actions {
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .fine-print {
+      margin: 14px 0 0;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* —— Saved —— */
+    .saved-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 8px 24px;
+    }
+    .check-mark {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(34, 197, 94, 0.25);
+    }
+    .check-mark svg { width: 44px; height: 44px; }
+    .saved-main h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      text-wrap: balance;
+    }
+    .saved-main p {
+      margin: 0 0 28px;
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 22ch;
+    }
+    .saved-main .primary { max-width: 100%; width: 100%; }
+
+
+    /* —— Picker —— */
+    .hello-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 10px 0 0;
+    }
+    .hello-row .hello { margin: 0; }
+    .avatar-btn {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      padding: 0;
+      border: 2px solid var(--cream);
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: 0 0 0 3px rgba(247, 241, 232, 0.08);
+    }
+    .avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar-btn:active { transform: scale(0.96); }
+
+    .picker-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding-top: 4px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 14px;
+      margin: 8px 0 18px;
+    }
+    .photo-choice {
+      position: relative;
+      aspect-ratio: 1;
+      padding: 0;
+      border: 3px solid transparent;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+    .photo-choice img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-choice.is-picked,
+    .photo-choice:focus-visible {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.28);
+    }
+    .photo-choice:active { transform: scale(0.97); }
+
+    .upload-btn {
+      margin-top: 8px;
+      margin-bottom: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    #upload-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    #screen-picker .back.is-hidden { display: none; }
+
+    .photo-grid { display: none; }
+    .photo-grid.has-photos { display: grid; }
+    .photo-choice { display: none; }
+    .photo-choice.is-ready { display: block; }
+
+    .work-error .work-retry { display: block; width: 100%; max-width: 320px; margin: 12px auto 0; }
+    .work-error {
+      margin: 18px 0 0;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--amber);
+      text-align: center;
+      max-width: 24ch;
+    }
+
+
+    /* —— Welcome —— */
+    #screen-welcome {
+      overflow-y: auto;
+    }
+    .welcome-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding-top: 2px;
+    }
+    .welcome-mosaic {
+      display: grid;
+      grid-template-columns: 1.15fr 1.05fr 1fr;
+      grid-template-rows: 112px 82px 82px;
+      gap: 3px;
+      height: 282px;
+      margin: 2px 0 16px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #100e0c;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .welcome-mosaic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #16120f;
+    }
+    .welcome-mosaic .m1 { grid-column: 1 / 3; grid-row: 1; object-position: 18% 42%; }
+    .welcome-mosaic .m2 { grid-column: 3; grid-row: 1; object-position: center 18%; }
+    .welcome-mosaic .m3 { grid-column: 1; grid-row: 2 / 4; object-position: center 58%; }
+    .welcome-mosaic .m4 { grid-column: 2; grid-row: 2; object-position: center 30%; }
+    .welcome-mosaic .m5 { grid-column: 3; grid-row: 2; object-position: 30% 40%; }
+    .welcome-mosaic .m6 { grid-column: 2 / 4; grid-row: 3; object-position: center 45%; }
+    #screen-welcome .screen-title { margin-bottom: 2px; }
+    .welcome-now {
+      margin: 0 0 12px;
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--amber);
+    }
+    .welcome-lead {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .welcome-lead + .welcome-lead { margin-top: -2px; }
+    .welcome-caption {
+      margin: 8px 0 14px;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* Timesheet fill-in animation */
+    .sheet-anim {
+      background: #fff;
+      color: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      margin: 4px 0 0;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    .sa-top {
+      display: flex;
+      align-items: stretch;
+      background: #1d4f73;
+      color: #fff;
+    }
+    .sa-title {
+      flex: 1;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+    }
+    .sa-flags { display: flex; }
+    .sa-money, .sa-status {
+      min-width: 64px;
+      padding: 8px 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      background: #2ecc40;
+      color: #0b0b0b;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1px;
+    }
+    .sa-status { border-left: 1px solid rgba(0,0,0,0.12); }
+    .sa-flags em {
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      font-weight: 600;
+      opacity: 0.75;
+    }
+    .sa-meta {
+      padding: 6px 12px;
+      font-size: 12px;
+      color: #3d4a55;
+      background: #f3f6f8;
+      border-bottom: 1px solid #e2e8ee;
+    }
+    .sa-rows { padding: 2px 0 4px; }
+    .sa-row {
+      opacity: 0;
+      transform: translateY(8px);
+      padding: 7px 12px 6px;
+      border-bottom: 1px solid #eef2f5;
+    }
+    .sa-row.is-on {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .sa-row-top {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .sa-day { min-width: 3.2em; }
+    .sa-time { flex: 1; font-variant-numeric: tabular-nums; font-weight: 500; }
+    .sa-hrs {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .sa-work {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 400;
+      color: #3d4a55;
+    }
+    .sa-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 12px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #f7f9fb;
+    }
+    .sa-foot strong {
+      font-family: var(--mono);
+      font-size: 15px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sa-row {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+    .welcome-steps {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+    }
+    .welcome-steps li {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.4;
+      margin: 0 0 8px;
+    }
+    .welcome-steps li span {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transform: translateY(2px);
+    }
+
+    .remind-btn {
+      display: none;
+      margin: 8px auto 0;
+      border: 1.5px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 600;
+      min-height: 52px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+    .remind-btn.is-on { display: block; }
+    .remind-btn:active { background: var(--card); }
+    .remind-note {
+      margin: 8px 0 0;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--muted);
+      text-align: center;
+    }
+    .what-link {
+      display: block;
+      margin: 14px auto 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      min-height: 44px;
+      padding: 8px;
+    }
+    .what-link:active { color: var(--ink); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mic-pulse .pulse, .dots span, .talk-btn { animation: none; }
+      .sa-row { opacity: 1; transform: none; transition: none; }
+    }
+
+
+    /* —— Guided taps: highlight the next step (does not change .talk-glow) —— */
+    #guide {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      pointer-events: none;
+    }
+    #guide[hidden] { display: none !important; }
+    #guide-spot {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 18px;
+      box-shadow:
+        0 0 0 3px rgba(251, 191, 36, 0.92),
+        0 0 0 8px rgba(251, 191, 36, 0.22),
+        0 0 28px rgba(251, 191, 36, 0.4);
+      animation: guide-pulse 2.2s ease-in-out infinite;
+    }
+    #guide-spot.is-round { border-radius: 50%; }
+    @keyframes guide-pulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 3px rgba(251, 191, 36, 0.8),
+          0 0 0 7px rgba(251, 191, 36, 0.16),
+          0 0 22px rgba(251, 191, 36, 0.32);
+      }
+      50% {
+        box-shadow:
+          0 0 0 4px rgba(251, 191, 36, 1),
+          0 0 0 10px rgba(251, 191, 36, 0.3),
+          0 0 36px rgba(251, 191, 36, 0.55);
+      }
+    }
+    #guide-bubble {
+      position: absolute;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+      padding: 8px 8px 8px 14px;
+      background: var(--cream);
+      color: var(--navy);
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    #guide-bubble p { margin: 0; }
+    #guide-dismiss {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--navy);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #guide-dismiss:active { background: rgba(11, 11, 11, 0.08); }
+    @media (prefers-reduced-motion: reduce) {
+      #guide-spot { animation: none; }
+    }
+
+    /* —— Engagement: talk box stands out —— */
+    .talk-glow {
+      --glow-rgb: 251, 191, 36;
+      scroll-margin-top: 16px;
+      position: relative;
+      border-color: rgba(var(--glow-rgb), 0.45);
+      box-shadow:
+        0 0 0 1px rgba(var(--glow-rgb), 0.28),
+        0 0 22px rgba(var(--glow-rgb), 0.28),
+        0 0 48px rgba(var(--glow-rgb), 0.14);
+      animation: talk-glow-pulse 3.8s ease-in-out infinite;
+    }
+    @keyframes talk-glow-pulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 1px rgba(var(--glow-rgb), 0.22),
+          0 0 18px rgba(var(--glow-rgb), 0.22),
+          0 0 40px rgba(var(--glow-rgb), 0.10);
+      }
+      50% {
+        box-shadow:
+          0 0 0 2px rgba(var(--glow-rgb), 0.5),
+          0 0 28px rgba(var(--glow-rgb), 0.4),
+          0 0 64px rgba(var(--glow-rgb), 0.2);
+      }
+    }
+    .msg-fab {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right, 0px));
+      bottom: max(16px, env(safe-area-inset-bottom, 0px));
+      z-index: 80;
+      min-height: 48px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #0B0B0B;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .msg-fab[hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .talk-glow { animation: none; }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    #screen-home .talk-glow {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 16px 18px;
+      margin: 4px 0 16px;
+      width: 100%;
+    }
+    #screen-home .talk-glow .home-main {
+      flex: 0 0 auto;
+      padding: 8px 0 4px;
+    }
+    .talk-heading {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .talk-fast {
+      margin: 0 0 8px;
+      font-size: 17px;
+      line-height: 1.4;
+      color: var(--muted);
+      text-align: center;
+    }
+    .rosa-modes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .talk-mode-btn {
+      width: 100%;
+      min-height: 56px;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    #home-type-panel { margin-top: 12px; }
+    #home-type-panel .primary { width: 100%; margin-top: 10px; }
+  
+    /* —— Latest timesheet card (Dec 13–19, 2026) —— */
+    .latest-sheet {
+      width: 100%;
+      margin: 0 0 16px;
+      padding: 18px 14px 16px;
+      background: var(--card);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 20px;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.12);
+    }
+    .latest-sheet-badge {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--green-ink);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .latest-sheet h2 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .latest-sheet-sub {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--amber);
+    }
+    .latest-sheet-frame {
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .latest-sheet-frame img {
+      display: block;
+      width: 200%;
+      max-width: none;
+      height: auto;
+      -webkit-touch-callout: default;
+      -webkit-user-select: auto;
+      user-select: auto;
+    }
+    .latest-sheet-hint {
+      margin: 10px 2px 14px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .latest-sheet .latest-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 68px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--green);
+      color: var(--green-ink);
+      font-family: inherit;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .latest-sheet .latest-download:active { transform: scale(0.98); }
+    .latest-sheet .latest-open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 56px;
+      margin-top: 10px;
+      border: 1.5px solid #4A4A4A;
+      border-radius: 16px;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .latest-sheet-note {
+      margin: 12px 2px 0;
+      font-size: 17px;
+      line-height: 1.4;
+      color: var(--ink);
+      text-align: center;
+    }
+    .latest-sheet-status {
+      margin: 10px 2px 0;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--green);
+      text-align: center;
+    }
+    .latest-sheet-status[hidden] { display: none !important; }
+    @media (orientation: landscape) { .latest-sheet-frame img { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="banner">Mockup — not live</div>
+  <div class="app">
+
+    <!-- 0. Welcome (first open) -->
+    <section class="screen" id="screen-welcome" data-screen="welcome">
+      <div class="wordmark">
+        <img src="assets/icon-192.png" alt="">
+        <span>My <span class="sw-name">SuperWho</span></span>
+      </div>
+      <div class="welcome-main">
+        <div class="welcome-mosaic" id="welcome-mosaic" aria-hidden="true">
+          <img class="m1" src="assets/welcome/1.jpg" alt="">
+          <img class="m2" src="assets/welcome/2.jpg" alt="">
+          <img class="m3" src="assets/welcome/3.jpg" alt="">
+          <img class="m4" src="assets/welcome/4.jpg" alt="">
+          <img class="m5" src="assets/welcome/5.jpg" alt="">
+          <img class="m6" src="assets/welcome/6.jpg" alt="">
+        </div>
+        <h1 class="screen-title">This should be easier.</h1>
+        <p class="welcome-now">Now it is.</p>
+        <p class="welcome-lead">Your timesheet for Dr.&nbsp;Gina is important. It has to get done. It takes you about 20 minutes. Now you just talk, and it takes about 2 minutes.</p>
+        <div class="sheet-anim" id="sheet-anim" aria-label="A timesheet filling in for Monday through Friday.">
+          <div class="sa-top">
+            <div class="sa-title">Rosa — Weekly timesheet</div>
+            <div class="sa-flags">
+              <div class="sa-money"><em>Wkly total</em><span id="sa-money">$0</span></div>
+              <div class="sa-status"><em>Status</em><span>Pending</span></div>
+            </div>
+          </div>
+          <div class="sa-meta">Week of Nov 16–20, 2026</div>
+          <div class="sa-rows" id="sa-rows">
+            <div class="sa-row" data-row="0">
+              <div class="sa-row-top">
+                <span class="sa-day">Mon</span>
+                <span class="sa-time">10:00–12:00</span>
+                <span class="sa-hrs">2.00</span>
+              </div>
+              <div class="sa-work">Availability for incoming client calls</div>
+            </div>
+            <div class="sa-row" data-row="1">
+              <div class="sa-row-top">
+                <span class="sa-day">Tue</span>
+                <span class="sa-time">10:00–12:00</span>
+                <span class="sa-hrs">2.00</span>
+              </div>
+              <div class="sa-work">Availability for incoming client calls</div>
+            </div>
+            <div class="sa-row" data-row="2">
+              <div class="sa-row-top">
+                <span class="sa-day">Wed</span>
+                <span class="sa-time">10:00–12:00</span>
+                <span class="sa-hrs">2.00</span>
+              </div>
+              <div class="sa-work">Availability for incoming client calls</div>
+            </div>
+            <div class="sa-row" data-row="3">
+              <div class="sa-row-top">
+                <span class="sa-day">Thu</span>
+                <span class="sa-time">10:00–12:00</span>
+                <span class="sa-hrs">2.00</span>
+              </div>
+              <div class="sa-work">Availability for incoming client calls</div>
+            </div>
+            <div class="sa-row" data-row="4">
+              <div class="sa-row-top">
+                <span class="sa-day">Fri</span>
+                <span class="sa-time">10:00–12:00</span>
+                <span class="sa-hrs">2.00</span>
+              </div>
+              <div class="sa-work">Availability for incoming client calls</div>
+            </div>
+          </div>
+          <div class="sa-foot"><span>Weekly total hours</span><strong id="sa-hours">0.00</strong></div>
+        </div>
+        <p class="welcome-caption">It can look like this, just by talking.</p>
+        <p class="welcome-lead">Your book is something you have wanted for years. It has been slow. Instead of another 10 years, it could be done in about 10 days. That is coming next, when you are ready.</p>
+        <ol class="welcome-steps">
+          <li><span>1</span>Tap the button.</li>
+          <li><span>2</span>Say what you did.</li>
+          <li><span>3</span>Tap Looks good.</li>
+        </ol>
+        <button class="primary" type="button" id="lets-try">Let’s try it</button>
+      </div>
+    </section>
+
+    <!-- 1. Pick a photo (first run) -->
+    <section class="screen" id="screen-picker" data-screen="picker">
+      <button class="back is-hidden" type="button" id="picker-back" data-go="home">← Back</button>
+      <div class="picker-main">
+        <h1 class="screen-title">Pick a photo for you</h1>
+        <div class="photo-grid" id="photo-grid">
+          <button class="photo-choice" type="button" data-photo="assets/profile/rosa-1.jpg" aria-label="Photo 1">
+            <img src="assets/profile/rosa-1.jpg" alt="">
+          </button>
+          <button class="photo-choice" type="button" data-photo="assets/profile/rosa-2.jpg" aria-label="Photo 2">
+            <img src="assets/profile/rosa-2.jpg" alt="">
+          </button>
+          <button class="photo-choice" type="button" data-photo="assets/profile/rosa-3.jpg" aria-label="Photo 3">
+            <img src="assets/profile/rosa-3.jpg" alt="">
+          </button>
+          <button class="photo-choice" type="button" data-photo="assets/profile/rosa-4.jpg" aria-label="Photo 4">
+            <img src="assets/profile/rosa-4.jpg" alt="">
+          </button>
+          <button class="photo-choice" type="button" data-photo="assets/profile/rosa-5.jpg" aria-label="Photo 5">
+            <img src="assets/profile/rosa-5.jpg" alt="">
+          </button>
+          <button class="photo-choice" type="button" data-photo="assets/profile/rosa-6.jpg" aria-label="Photo 6">
+            <img src="assets/profile/rosa-6.jpg" alt="">
+          </button>
+        </div>
+        <label class="primary upload-btn" for="upload-input">Upload my own</label>
+        <input id="upload-input" type="file" accept="image/*">
+      </div>
+    </section>
+
+    <!-- 1. Home -->
+    <section class="screen is-on" id="screen-home" data-screen="home">
+      <div class="wordmark">
+        <img src="assets/icon-192.png" alt="">
+        <span>My <span class="sw-name">SuperWho</span></span>
+      </div>
+      <div class="hello-row">
+        <button class="avatar-btn" type="button" id="avatar-btn" hidden aria-label="Change your photo">
+          <img id="avatar-img" alt="">
+        </button>
+        <h1 class="hello">Hi Rosa</h1>
+      </div>
+      <button class="request-card" type="button" id="request-card" hidden>
+        <span class="request-label">Your request</span>
+        <strong id="request-card-state">In progress</strong>
+        <span class="request-stay">Leave this open or come back anytime, and it'll be right here.</span>
+      </button>
+      <div class="talk-glow" id="talk" tabindex="-1">
+        <h2 class="talk-heading">Talk to us here</h2>
+        <p class="talk-fast">We answer fast — usually within a minute.</p>
+        <div class="home-main">
+          <div class="talk-wrap">
+            <span class="ring r2" aria-hidden="true"></span>
+            <span class="ring" aria-hidden="true"></span>
+            <button class="talk-btn" type="button" id="talk-btn" aria-label="Talk">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+              </svg>
+              <span class="talk-label">Talk</span>
+            </button>
+          </div>
+        </div>
+        <div class="talk-modes rosa-modes">
+          <button class="secondary talk-mode-btn" type="button" id="type-home-btn">Type a message</button>
+        </div>
+        <div class="type-box" id="home-type-panel" hidden>
+          <label class="sr-only" for="home-type-input">Your message</label>
+          <textarea id="home-type-input" rows="3" placeholder="Type what you want to update…"></textarea>
+          <button class="primary" type="button" id="home-type-send">Send</button>
+        </div>
+      </div>
+
+      <section class="latest-sheet" id="latest-timesheet" aria-labelledby="latest-timesheet-title">
+        <span class="latest-sheet-badge">New</span>
+        <h2 id="latest-timesheet-title">Your Latest Timesheet (Dec 13–19, 2026)</h2>
+        <p class="latest-sheet-sub">11.50 hours • $299.00 • Ready for Dr. Gina</p>
+        <a class="latest-sheet-frame" href="assets/Rosa-Timesheet-Dec-13-19-2026.png" target="_blank" rel="noopener" aria-label="Open your full timesheet picture">
+          <img id="latest-timesheet-img" src="assets/Rosa-Timesheet-Dec-13-19-2026.png" alt="Rosa’s weekly timesheet for December 13 to 19, 2026: 11.50 hours, $299.00, Pending." width="3084" height="1779">
+        </a>
+        <p class="latest-sheet-hint">Swipe the picture sideways to see it all. You can also press and hold the picture, then tap Save to Photos.</p>
+        <a class="latest-download" id="latest-download-btn" href="assets/Rosa-Timesheet-Dec-13-19-2026.png" download="Rosa-Timesheet-Dec-13-19-2026.png">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+          <span>Download Screenshot</span>
+        </a>
+        <a class="latest-open" id="latest-open-link" href="assets/Rosa-Timesheet-Dec-13-19-2026.png" target="_blank" rel="noopener">Open full picture</a>
+        <p class="latest-sheet-status" id="latest-download-status" role="status" hidden></p>
+        <p class="latest-sheet-note">Then send it to Dr. Gina, just like you always do.</p>
+      </section>
+      <div class="tiles">
+        <button class="tile" type="button" id="tile-timesheet">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.5" y="4" width="17" height="16" rx="2.5"/>
+              <path d="M8 2.5v3M16 2.5v3M3.5 9h17"/>
+              <path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/>
+            </svg>
+          </span>
+          <strong>My timesheet</strong>
+        </button>
+        <button class="tile is-soon" type="button" id="tile-book" aria-disabled="true">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22V5.5z"/>
+              <path d="M4 5.5C4 6.88 5.12 8 6.5 8H20"/>
+            </svg>
+          </span>
+          <strong>My book</strong>
+          <span class="soon">Coming soon</span>
+        </button>
+      </div>
+      <button class="remind-btn" type="button" id="remind-btn">Turn on reminders</button>
+      <p class="remind-note" id="remind-note" hidden></p>
+      <button class="what-link" type="button" id="what-is-this">What is this?</button>
+      <div class="a2hs" id="a2hs" role="note">
+        <p>To keep this on your phone, tap Share, then Add to Home Screen.</p>
+        <button class="dismiss" type="button" id="a2hs-dismiss" aria-label="Hide this tip">×</button>
+      </div>
+    </section>
+
+    <!-- 2. Listening -->
+    <section class="screen" id="screen-listening" data-screen="listening">
+      <button class="back" type="button" data-go="home">← Back</button>
+      <h1 class="screen-title">I’m listening.</h1>
+      <p class="screen-sub">Say what you want to change,<br>then tap Done.</p>
+      <div class="listen-main">
+        <div class="mic-pulse" aria-hidden="true">
+          <span class="pulse"></span>
+          <span class="pulse delay"></span>
+          <div class="mic-face">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="live-words" id="live-words" aria-live="polite">
+          <span class="placeholder">Your words will show up here.</span>
+        </div>
+        <div class="type-box" id="type-box">
+          <label for="type-input">Or type it here.</label>
+          <textarea id="type-input" rows="3" placeholder="Type what you want to update…"></textarea>
+        </div>
+        <button class="primary" type="button" id="done-btn">Done</button>
+      </div>
+    </section>
+
+    <!-- 3. Working -->
+    <section class="screen" id="screen-working" data-screen="working">
+      <button class="secondary back-page" type="button" data-go="home" id="work-back">Back to my page</button>
+      <div class="work-main">
+        <div class="dots" id="work-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h1 id="work-progress">Got it! Working on it…</h1>
+        <p class="work-stay">Leave this open or come back anytime, and it'll be right here.</p>
+        <div class="happen" id="happen">
+          <h2 class="happen-title">What's happening</h2>
+          <div class="happen-time" id="happen-time">
+            <p class="happen-time-label" id="happen-time-label">Started just now · about 2 min left</p>
+            <div class="happen-bar" id="happen-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Time progress">
+              <span class="happen-bar-fill" id="happen-bar-fill"></span>
+            </div>
+          </div>
+          <ol class="happen-list" id="happen-list"></ol>
+          <div class="work-mini-sheet" id="happen-wait" hidden>
+            <div class="wms-top">Rosa — Weekly timesheet</div>
+            <div class="wms-row">Mon · 10:00–12:00<span>2.00</span></div>
+            <div class="wms-row">Tue · 10:00–12:00<span>2.00</span></div>
+            <div class="wms-row">Wed · 10:00–12:00<span>2.00</span></div>
+          </div>
+          <p class="happen-checked" id="happen-checked">Last checked just now</p>
+        </div>
+        <div class="work-ready" id="work-ready" hidden>
+          <p class="summary" id="work-summary"></p>
+          <div class="sheet-frame">
+            <img id="work-image" alt="Your timesheet." width="1260" height="627">
+          </div>
+          <div class="save-photos" id="work-save-photos" hidden>
+            <p class="save-photos-hint">Now simply save to Photos. Tap to save.</p>
+            <button class="primary" type="button" id="work-save-photos-btn">Save to Photos</button>
+          </div>
+          <button class="secondary" type="button" id="work-looks-good">Looks good</button>
+          <div class="work-reply">
+            <label for="work-reply-input">Reply or ask for a change</label>
+            <textarea id="work-reply-input" rows="3" placeholder="Tell me what to change…"></textarea>
+            <button class="secondary" type="button" id="work-reply-btn">Send</button>
+          </div>
+        </div>
+        <p class="work-error" id="work-error" hidden></p>
+      </div>
+    </section>
+
+    <!-- 4. Check it -->
+    <section class="screen" id="screen-check" data-screen="check">
+      <button class="back" type="button" data-go="home">← Back</button>
+      <h1 class="screen-title">Please check this.</h1>
+      <div class="sheet-frame">
+        <img id="check-image" src="assets/week-2026-11-16.png" alt="Rosa’s weekly timesheet." width="1260" height="627">
+      </div>
+      <p class="summary" id="check-summary">This week: 12 hours, $312.<br>Status: Pending.</p>
+      <div class="save-photos" id="check-save-photos">
+        <p class="save-photos-hint">Now simply save to Photos. Tap to save.</p>
+        <button class="primary" type="button" id="check-save-photos-btn">Save to Photos</button>
+      </div>
+      <div class="actions">
+        <button class="secondary" type="button" id="looks-good">Looks good</button>
+        <button class="secondary" type="button" id="change-it">Change something</button>
+        <p class="fine-print">Nothing is sent to Dr. Gina until you say so.</p>
+      </div>
+    </section>
+
+    <!-- 5. Saved -->
+    <section class="screen" id="screen-saved" data-screen="saved">
+      <div class="saved-main">
+        <div class="check-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l5 5 9-11"/>
+          </svg>
+        </div>
+        <h1>All set. Your timesheet is saved.</h1>
+        <p>Nothing was sent to Dr. Gina.</p>
+        <button class="primary" type="button" data-go="home">Done</button>
+      </div>
+    </section>
+
+    <div class="save-photos-overlay" id="save-photos-overlay" hidden>
+      <p class="save-photos-fallback-hint">Press and hold the picture, then tap Save to Photos.</p>
+      <img id="save-photos-full" alt="Your timesheet.">
+      <button class="secondary" type="button" id="save-photos-close">Close</button>
+    </div>
+
+
+    <div class="guide" id="guide" hidden>
+      <div class="guide-spot" id="guide-spot" aria-hidden="true"></div>
+      <div class="guide-bubble" id="guide-bubble" role="status">
+        <p>Tap here next</p>
+        <button type="button" class="guide-dismiss" id="guide-dismiss" aria-label="Hide this tip">×</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // ===== SETTINGS: fill these in =====
+      // SUBMIT_URL: the Apps Script web app URL (ends in /exec). See apps-script/SETUP.md.
+      //   While it is empty, the page stays in mockup mode (no network).
+      var SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbx6_jJH_0Iuc0y98nfhWuMnOx9qhw1wqECjYrgrTLMm0ufPO3H-zJ2fPlAh2_R3k54I/exec';
+      // APP_KEY: must match APP_KEY in apps-script/Code.gs (a light spam guard, not real security).
+      var APP_KEY = 'h7RYl2HBp0cuKZ9q9Bzq2LZtie5HFXWm';
+      // VAPID public applicationServerKey only. The private key is not in this page.
+      var VAPID_PUBLIC = 'BNDpwWTw8t6ha8MEMq6pSFDh251yKmkVLaT6hDbNfBkweMdgQJEXKOagE-Ar-Qx1NBZTmdkYFR-nUq-HbvwD2IU';
+      // ====================================
+      var PHOTO_KEY = "rosaProfilePhoto";
+      var REQUEST_KEY = "rosaPendingRequest";
+      var RESULT_KEY = "rosaPendingResult";
+      var WELCOME_KEY = "rosaWelcomeSeen";
+      var DEFAULT_PROGRESS = "Got it! Working on it…";
+      var POLL_MS = 10000;
+      if (/^https?:\/\/(127\.0\.0\.1|localhost)\b/.test(SUBMIT_URL)) POLL_MS = 400;
+
+      var ESTIMATE_MS = 2 * 60 * 1000;
+      var META_KEY = "rosaRequestMeta";
+      var timeTimer = null;
+      var lastCheckedAt = 0;
+
+      const screens = {
+        welcome: document.getElementById("screen-welcome"),
+        picker: document.getElementById("screen-picker"),
+        home: document.getElementById("screen-home"),
+        listening: document.getElementById("screen-listening"),
+        working: document.getElementById("screen-working"),
+        check: document.getElementById("screen-check"),
+        saved: document.getElementById("screen-saved")
+      };
+      const avatarBtn = document.getElementById("avatar-btn");
+      const avatarImg = document.getElementById("avatar-img");
+      const pickerBack = document.getElementById("picker-back");
+      const liveWords = document.getElementById("live-words");
+      const typeInput = document.getElementById("type-input");
+      const a2hs = document.getElementById("a2hs");
+      const workError = document.getElementById("work-error");
+      const workProgress = document.getElementById("work-progress");
+      const checkImage = document.getElementById("check-image");
+      const checkSummary = document.getElementById("check-summary");
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      let finalText = "";
+      let workTimer = null;
+      let pollTimer = null;
+      let changeMode = false;
+      let skipAutoPoll = false;
+
+      function getPhoto() {
+        try { return localStorage.getItem(PHOTO_KEY) || ""; } catch (e) { return ""; }
+      }
+      function getRequestId() {
+        try { return localStorage.getItem(REQUEST_KEY) || ""; } catch (e) { return ""; }
+      }
+      function setRequestId(id) {
+        var prev = getRequestId();
+        try {
+          if (id) localStorage.setItem(REQUEST_KEY, id);
+          else localStorage.removeItem(REQUEST_KEY);
+        } catch (e) {}
+        if (!id) {
+          setStepState(null);
+          setMeta(null);
+        } else if (id !== prev) {
+          setStepState({ id: id, steps: stepsFor(id) });
+        }
+      }
+      function getSavedResult() {
+        try { return JSON.parse(localStorage.getItem(RESULT_KEY) || "null"); } catch (e) { return null; }
+      }
+      function setSavedResult(obj) {
+        try {
+          if (obj) localStorage.setItem(RESULT_KEY, JSON.stringify(obj));
+          else localStorage.removeItem(RESULT_KEY);
+        } catch (e) {}
+      }
+
+      function welcomeSeen() {
+        try { return localStorage.getItem(WELCOME_KEY) === "1"; } catch (e) { return false; }
+      }
+      function setWelcomeSeen() {
+        try { localStorage.setItem(WELCOME_KEY, "1"); } catch (e) {}
+      }
+
+      var sheetAnimTimer = null;
+
+      function prefersReducedMotion() {
+        try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+      }
+
+      function setSheetTotals(n) {
+        const money = document.getElementById("sa-money");
+        const hours = document.getElementById("sa-hours");
+        if (money) money.textContent = "$" + (n * 52);
+        if (hours) hours.textContent = (n * 2).toFixed(2);
+      }
+
+      function resetSheetAnim() {
+        document.querySelectorAll("#sa-rows .sa-row").forEach(function (row) {
+          row.classList.remove("is-on");
+        });
+        setSheetTotals(0);
+      }
+
+      function showSheetFinal() {
+        var rows = document.querySelectorAll("#sa-rows .sa-row");
+        rows.forEach(function (row) {
+          row.classList.add("is-on");
+        });
+        setSheetTotals(rows.length);
+      }
+
+      function stopSheetAnim() {
+        if (sheetAnimTimer) { clearTimeout(sheetAnimTimer); sheetAnimTimer = null; }
+      }
+
+      function startSheetAnim() {
+        stopSheetAnim();
+        if (prefersReducedMotion()) {
+          showSheetFinal();
+          return;
+        }
+        resetSheetAnim();
+        var i = 0;
+        var rows = document.querySelectorAll("#sa-rows .sa-row");
+        function step() {
+          if (i < rows.length) {
+            rows[i].classList.add("is-on");
+            i += 1;
+            setSheetTotals(i);
+            sheetAnimTimer = setTimeout(step, 700);
+          } else {
+            sheetAnimTimer = setTimeout(function () {
+              resetSheetAnim();
+              i = 0;
+              sheetAnimTimer = setTimeout(step, 400);
+            }, 2200);
+          }
+        }
+        sheetAnimTimer = setTimeout(step, 350);
+      }
+
+      function reuseEmbeddedPhotos() {}
+
+      function enterApp() {
+        setWelcomeSeen();
+        if (window.swLog) swLog("welcome_seen");
+        if (resumePending()) return;
+        showScreen(getPhoto() ? "home" : "picker");
+      }
+
+      function setProgress(text) {
+        if (!workProgress) return;
+        workProgress.textContent = text || DEFAULT_PROGRESS;
+      }
+
+      var STEPS_KEY = "rosaProgressSteps";
+      var SENT_STEP = "Sent to your SuperWho";
+      var sendFailed = false;
+      var WAIT_STEP = "Your helper is on it (usually about a minute)";
+      var happenList = document.getElementById("happen-list");
+      var happenWait = document.getElementById("happen-wait");
+      var workReady = document.getElementById("work-ready");
+      var workSummary = document.getElementById("work-summary");
+      var workImage = document.getElementById("work-image");
+      var workDots = document.getElementById("work-dots");
+      var requestCard = document.getElementById("request-card");
+      var requestCardState = document.getElementById("request-card-state");
+
+      function getStepState() {
+        try { return JSON.parse(localStorage.getItem(STEPS_KEY) || "null"); } catch (e) { return null; }
+      }
+      function setStepState(obj) {
+        try {
+          if (obj) localStorage.setItem(STEPS_KEY, JSON.stringify(obj));
+          else localStorage.removeItem(STEPS_KEY);
+        } catch (e) {}
+      }
+      function stepsFor(id) {
+        var st = getStepState();
+        if (st && st.id === id && Array.isArray(st.steps)) return st.steps.slice();
+        return [];
+      }
+      function saveSteps(id, steps) {
+        if (!id) return;
+        setStepState({ id: id, steps: steps });
+      }
+      function parseProgressLines(text) {
+        text = String(text || "").trim();
+        if (!text) return [];
+        if (text.charAt(0) === "[") {
+          try {
+            var arr = JSON.parse(text);
+            if (Array.isArray(arr)) {
+              return arr.map(function (s) { return String(s || "").trim(); }).filter(Boolean);
+            }
+          } catch (e) {}
+        }
+        return text.split(/\n+| \u2022 | \| /).map(function (s) { return s.trim(); }).filter(Boolean);
+      }
+      function isHeadlineProgress(line) {
+        var n = String(line || "").trim().toLowerCase().replace(/[….]+$/g, "");
+        var head = DEFAULT_PROGRESS.toLowerCase().replace(/[….]+$/g, "");
+        return n === head || n === "got it! working on it" || n === "i’m on it" || n === "i'm on it";
+      }
+      function mergeSteps(id, incoming) {
+        var steps = stepsFor(id);
+        incoming.forEach(function (line) {
+          if (!line || isHeadlineProgress(line)) return;
+          if (line === SENT_STEP || line === WAIT_STEP) return;
+          if (steps.indexOf(line) === -1) steps.push(line);
+        });
+        saveSteps(id, steps);
+        return steps;
+      }
+      function renderHappen(opts) {
+        opts = opts || {};
+        var id = getRequestId();
+        var ready = !!opts.ready;
+        var steps = stepsFor(id);
+        var items = [];
+        if (!sendFailed) {
+          items.push({ text: SENT_STEP, state: "done" });
+        }
+        if (!steps.length && !ready) {
+          if (!sendFailed) items.push({ text: WAIT_STEP, state: "now" });
+        } else {
+          steps.forEach(function (line, i) {
+            var last = i === steps.length - 1;
+            items.push({ text: line, state: ready || !last ? "done" : "now" });
+          });
+          if (ready && items.length === 1) {
+            items.push({ text: "Your timesheet is ready", state: "done" });
+          }
+        }
+        if (happenList) {
+          happenList.innerHTML = "";
+          items.forEach(function (item) {
+            var li = document.createElement("li");
+            li.className = item.state === "done" ? "is-done" : "is-now";
+            var mark = document.createElement("span");
+            mark.className = "happen-mark";
+            mark.setAttribute("aria-hidden", "true");
+            mark.textContent = item.state === "done" ? "✓" : "•";
+            var span = document.createElement("span");
+            span.textContent = item.state === "done" && item.text === SENT_STEP ? (SENT_STEP + " ✓").replace(" ✓ ✓", " ✓") : item.text;
+            // SENT_STEP already gets a mark; don't duplicate the word check in the sentence except we want "Sent to your SuperWho ✓" as specified
+            if (item.text === SENT_STEP) span.textContent = SENT_STEP + " ✓";
+            li.appendChild(mark);
+            li.appendChild(span);
+            happenList.appendChild(li);
+          });
+        }
+        var waiting = !ready && !steps.length && !sendFailed;
+        if (happenWait) {
+          happenWait.hidden = !waiting;
+          happenWait.classList.toggle("is-run", waiting && !prefersReducedMotion());
+        }
+      }
+
+      function getMeta() {
+        try { return JSON.parse(localStorage.getItem(META_KEY) || "null"); } catch (e) { return null; }
+      }
+      function setMeta(obj) {
+        try {
+          if (obj) localStorage.setItem(META_KEY, JSON.stringify(obj));
+          else localStorage.removeItem(META_KEY);
+        } catch (e) {}
+      }
+      function parseStamp(s) {
+        if (s == null || s === "") return 0;
+        if (typeof s === "number" && isFinite(s)) return s < 1e12 ? Math.round(s * 1000) : s;
+        var t = String(s).trim();
+        if (/^\d{11,16}$/.test(t)) {
+          var n = Number(t);
+          return n < 1e12 ? n * 1000 : n;
+        }
+        // Already has a zone or Z: trust Date.parse.
+        if (/[zZ]$/.test(t) || /[+-]\d{2}:?\d{2}$/.test(t)) {
+          var zoned = Date.parse(t);
+          return isNaN(zoned) ? 0 : zoned;
+        }
+        var wall = t.replace(" ", "T");
+        var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(wall);
+        if (m) {
+          var y = +m[1], mo = +m[2], d = +m[3], h = +m[4], mi = +m[5], se = +(m[6] || 0);
+          function nyParts(ms) {
+            var parts = new Intl.DateTimeFormat("en-US", {
+              timeZone: "America/New_York", hour12: false, hourCycle: "h23",
+              year: "numeric", month: "2-digit", day: "2-digit",
+              hour: "2-digit", minute: "2-digit", second: "2-digit"
+            }).formatToParts(new Date(ms));
+            var g = {};
+            parts.forEach(function (p) { g[p.type] = p.value; });
+            var hour = g.hour === "24" ? 0 : parseInt(g.hour, 10);
+            return {
+              y: +g.year, mo: +g.month, d: +g.day,
+              h: hour, mi: +g.minute, se: +g.second
+            };
+          }
+          function asUtc(yy, mmo, dd, hh, mmi, ss) {
+            return Date.UTC(yy, mmo - 1, dd, hh, mmi, ss);
+          }
+          // Interpret the wall clock in America/New_York by guessing UTC
+          // then correcting by the zone offset at that instant.
+          var guess = asUtc(y, mo, d, h, mi, se);
+          var ny = nyParts(guess);
+          var offset = asUtc(ny.y, ny.mo, ny.d, ny.h, ny.mi, ny.se) - guess;
+          var ms = guess - offset;
+          ny = nyParts(ms);
+          if (ny.y !== y || ny.mo !== mo || ny.d !== d || ny.h !== h || ny.mi !== mi || ny.se !== se) {
+            offset = asUtc(ny.y, ny.mo, ny.d, ny.h, ny.mi, ny.se) - ms;
+            ms = guess - offset;
+          }
+          return ms;
+        }
+        var parsed = Date.parse(t);
+        return isNaN(parsed) ? 0 : parsed;
+      }
+
+      function rememberTimes(j) {
+        j = j || {};
+        var id = j.id || getRequestId();
+        if (!id) return getMeta();
+        var meta = getMeta() || {};
+        if (meta.id && meta.id !== id) meta = {};
+        meta.id = id;
+        var created = parseStamp(j.createdMs != null ? j.createdMs : j.created);
+        var updated = parseStamp(j.updatedMs != null ? j.updatedMs : j.updated);
+        if (created) meta.created = created;
+        if (!meta.created) meta.created = Date.now();
+        if (updated) meta.updated = updated;
+        else if (!meta.updated) meta.updated = meta.created;
+        if (j.status === "ready") {
+          if (!meta.readyAt) meta.readyAt = updated || Date.now();
+        } else if (j.status === "change") {
+          meta.readyAt = 0;
+          meta.cycleStart = updated || Date.now();
+        }
+        if (!meta.cycleStart) meta.cycleStart = meta.created;
+        setMeta(meta);
+        return meta;
+      }
+      function workStartMs() {
+        var meta = getMeta() || {};
+        return meta.cycleStart || meta.created || Date.now();
+      }
+      function barPercent(elapsed, steps, ready, overtime) {
+        if (ready) return 100;
+        var timePct = Math.max(0, elapsed / ESTIMATE_MS);
+        var stepFloor = steps > 0 ? (1 - Math.pow(0.72, steps)) : 0;
+        var pct = Math.max(timePct, stepFloor);
+        if (overtime) return Math.min(96, Math.max(0.94, pct) * 100);
+        return Math.min(94, pct * 100);
+      }
+      function minWord(n) {
+        return n === 1 ? "1 min" : (n + " min");
+      }
+      function updateHappenTime(opts) {
+        opts = opts || {};
+        var label = document.getElementById("happen-time-label");
+        var bar = document.getElementById("happen-bar");
+        var fill = document.getElementById("happen-bar-fill");
+        var checked = document.getElementById("happen-checked");
+        var ready = !!opts.ready;
+        var meta = getMeta() || {};
+        var start = workStartMs();
+        var now = Date.now();
+        var end = ready ? (meta.readyAt || meta.updated || now) : now;
+        var elapsed = Math.max(0, end - start);
+        var overtime = !ready && elapsed >= ESTIMATE_MS;
+        var steps = (stepsFor(getRequestId()) || []).length;
+        var pct = barPercent(elapsed, steps, ready, overtime);
+        var text;
+        if (ready) {
+          var mins = elapsed < 45000 ? 0 : Math.max(1, Math.round(elapsed / 60000));
+          text = mins === 0 ? "Done in less than a min" : ("Done in " + minWord(mins));
+        } else if (overtime) {
+          text = "Taking a bit longer, still working";
+        } else {
+          var ago = Math.floor(elapsed / 60000);
+          var left = Math.max(1, Math.ceil((ESTIMATE_MS - elapsed) / 60000));
+          var startBit = ago < 1 ? "Started just now" : ("Started " + minWord(ago) + " ago");
+          text = startBit + " · about " + minWord(left) + " left";
+        }
+        if (label) label.textContent = text;
+        if (bar) {
+          bar.classList.toggle("is-done", ready);
+          bar.classList.toggle("is-late", overtime && !ready);
+          bar.setAttribute("aria-valuenow", String(Math.round(pct)));
+          bar.setAttribute("aria-label", text);
+        }
+        if (fill) fill.style.transform = "scaleX(" + (Math.max(0, Math.min(100, pct)) / 100) + ")";
+        if (checked) {
+          if (!lastCheckedAt) checked.textContent = "Last checked just now";
+          else {
+            var since = now - lastCheckedAt;
+            checked.textContent = since < 8000 ? "Last checked just now" : "Last checked a few seconds ago";
+          }
+        }
+      }
+      function markChecked() {
+        lastCheckedAt = Date.now();
+        var checked = document.getElementById("happen-checked");
+        if (checked) checked.textContent = "Last checked just now";
+      }
+      function startTimeTicker() {
+        if (timeTimer) clearInterval(timeTimer);
+        updateHappenTime({ ready: !!(getSavedResult() && getSavedResult().summary) && !!(document.getElementById("work-ready") && !document.getElementById("work-ready").hidden) });
+        timeTimer = setInterval(function () {
+          var readyEl = document.getElementById("work-ready");
+          updateHappenTime({ ready: !!(readyEl && !readyEl.hidden) });
+        }, 1000);
+      }
+      function stopTimeTicker() {
+        if (timeTimer) { clearInterval(timeTimer); timeTimer = null; }
+      }
+
+      function showWorkWaiting() {
+        if (workProgress) {
+          workProgress.textContent = DEFAULT_PROGRESS;
+          workProgress.classList.remove("is-ready");
+        }
+        if (workDots) workDots.hidden = false;
+        if (workReady) workReady.hidden = true;
+        var workStay = document.querySelector("#screen-working .work-stay");
+        var happen = document.getElementById("happen");
+        if (workStay) workStay.hidden = false;
+        if (happen) happen.hidden = false;
+        setSavePhotosVisible(document.getElementById("work-save-photos"), false);
+        renderHappen({ ready: false });
+        updateHappenTime({ ready: false });
+        startTimeTicker();
+        refreshGuide();
+      }
+      function fillReadySummary(el, text) {
+        if (!el) return;
+        el.innerHTML = "";
+        String(text || "").replace(/\\n/g, "\n").split("\n").forEach(function (line, i) {
+          if (i) el.appendChild(document.createElement("br"));
+          el.appendChild(document.createTextNode(line));
+        });
+      }
+      function showWorkDone(result) {
+        result = result || getSavedResult() || {};
+        if (workProgress) {
+          workProgress.textContent = "It's ready.";
+          workProgress.classList.add("is-ready");
+        }
+        if (workDots) workDots.hidden = true;
+        if (workReady) workReady.hidden = false;
+        var workStay = document.querySelector("#screen-working .work-stay");
+        var happen = document.getElementById("happen");
+        if (workStay) workStay.hidden = true;
+        if (happen) happen.hidden = true;
+        fillReadySummary(workSummary, result.summary || "");
+        if (workImage) {
+          if (result.image) {
+            workImage.src = result.image;
+            workImage.hidden = false;
+            workImage.parentElement.hidden = false;
+          } else {
+            workImage.hidden = true;
+            if (workImage.parentElement) workImage.parentElement.hidden = true;
+          }
+        }
+        setSavePhotosVisible(document.getElementById("work-save-photos"), !!(workImage && result.image));
+        renderHappen({ ready: true });
+        updateHappenTime({ ready: true });
+        startTimeTicker();
+        refreshGuide();
+      }
+      function updateRequestCard() {
+        if (!requestCard) return;
+        var id = getRequestId();
+        if (!id) {
+          requestCard.hidden = true;
+          requestCard.classList.remove("is-on", "is-ready");
+          refreshGuide();
+          return;
+        }
+        var cached = getSavedResult();
+        var ready = !!(cached && cached.summary);
+        requestCard.hidden = false;
+        requestCard.classList.add("is-on");
+        requestCard.classList.toggle("is-ready", ready);
+        if (requestCardState) requestCardState.textContent = ready ? "Ready" : "In progress";
+        refreshGuide();
+      }
+
+      var HOME_OPENS_KEY = "rosaHomeOpens";
+      var PUSH_ON_KEY = "rosaPushOn";
+      var PUSH_TAG = "rosa";
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.get("pushTag") === "test") PUSH_TAG = "test";
+      } catch (e) {}
+
+      var countedHomeThisLoad = false;
+      function bumpHomeOpens() {
+        var n = 0;
+        try { n = parseInt(localStorage.getItem(HOME_OPENS_KEY) || "0", 10) || 0; } catch (e) {}
+        if (countedHomeThisLoad) return n;
+        countedHomeThisLoad = true;
+        n += 1;
+        try { localStorage.setItem(HOME_OPENS_KEY, String(n)); } catch (e) {}
+        return n;
+      }
+
+      function homeOpens() {
+        try { return parseInt(localStorage.getItem(HOME_OPENS_KEY) || "0", 10) || 0; } catch (e) { return 0; }
+      }
+
+      function isStandalone() {
+        try {
+          if (window.navigator.standalone) return true;
+          if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+        } catch (e) {}
+        return false;
+      }
+
+      function urlBase64ToUint8Array(base64String) {
+        const pad = "=".repeat((4 - (base64String.length % 4)) % 4);
+        const raw = atob((base64String + pad).replace(/-/g, "+").replace(/_/g, "/"));
+        const out = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+        return out;
+      }
+
+      function setRemindNote(msg) {
+        const note = document.getElementById("remind-note");
+        if (!note) return;
+        if (!msg) { note.hidden = true; note.textContent = ""; return; }
+        note.hidden = false;
+        note.textContent = msg;
+      }
+
+      function maybeShowRemindButton() {
+        const btn = document.getElementById("remind-btn");
+        if (!btn) return;
+        let on = false;
+        try { on = localStorage.getItem(PUSH_ON_KEY) === "1"; } catch (e) {}
+        const show = welcomeSeen() && homeOpens() >= 2 && !on && "PushManager" in window;
+        btn.classList.toggle("is-on", show);
+        if (!show) return;
+        const ios = /iPhone|iPad|iPod/.test(navigator.userAgent || "");
+        if (ios && !isStandalone()) {
+          setRemindNote("On iPhone, add this to your Home Screen first, then tap the button.");
+        }
+      }
+
+      function subscribeReminders() {
+        const btn = document.getElementById("remind-btn");
+        if (!("serviceWorker" in navigator) || !("PushManager" in window) || !VAPID_PUBLIC) {
+          setRemindNote("Reminders are not available on this phone.");
+          return;
+        }
+        const ios = /iPhone|iPad|iPod/.test(navigator.userAgent || "");
+        if (ios && !isStandalone()) {
+          setRemindNote("On iPhone, add this to your Home Screen first, then tap again.");
+          return;
+        }
+        if (btn) btn.disabled = true;
+        navigator.serviceWorker.ready
+          .then(function (reg) {
+            return Notification.requestPermission().then(function (perm) {
+              if (perm !== "granted") throw new Error("not granted");
+              return reg.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC)
+              });
+            });
+          })
+          .then(function (sub) {
+            const json = sub.toJSON();
+            return api("push_subscribe", { subscription: json, tag: PUSH_TAG, ua: /iPhone|iPad|iPod/.test(navigator.userAgent||"") ? "Safari iOS" : "Other" }).then(function () {
+              try { localStorage.setItem(PUSH_ON_KEY, "1"); } catch (e) {}
+              if (btn) { btn.classList.remove("is-on"); btn.disabled = false; }
+              setRemindNote("Reminders are on.");
+            });
+          })
+          .catch(function () {
+            if (btn) btn.disabled = false;
+            setRemindNote("I couldn’t turn reminders on. You can try again later.");
+          });
+      }
+
+      function applyAvatar() {
+        const src = getPhoto();
+        document.querySelectorAll(".photo-choice").forEach(function (btn) {
+          const img = btn.querySelector("img");
+          const imgSrc = img ? (img.currentSrc || img.src) : "";
+          btn.classList.toggle("is-picked", !!(src && (btn.getAttribute("data-photo") === src || imgSrc === src)));
+        });
+        if (src) {
+          avatarImg.src = src;
+          avatarBtn.hidden = false;
+          pickerBack.classList.remove("is-hidden");
+        } else {
+          avatarBtn.hidden = true;
+          avatarImg.removeAttribute("src");
+          pickerBack.classList.add("is-hidden");
+        }
+      }
+
+      function savePhoto(src) {
+        try { localStorage.setItem(PHOTO_KEY, src); } catch (e) {}
+        applyAvatar();
+        if (getRequestId() && SUBMIT_URL) showScreen("working");
+        else showScreen("home");
+      }
+
+      function squareDataUrl(file, done) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          const img = new Image();
+          img.onload = function () {
+            const side = Math.min(img.width, img.height);
+            const sx = (img.width - side) / 2;
+            const sy = Math.max(0, (img.height - side) / 2 - side * 0.08);
+            const out = 600;
+            const canvas = document.createElement("canvas");
+            canvas.width = out;
+            canvas.height = out;
+            canvas.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, out, out);
+            done(canvas.toDataURL("image/jpeg", 0.86));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function revealProfileThumbs() {
+        const grid = document.getElementById("photo-grid");
+        if (!grid) return;
+        grid.querySelectorAll(".photo-choice").forEach(function (btn) {
+          const img = btn.querySelector("img");
+          function show() {
+            btn.classList.add("is-ready");
+            grid.classList.add("has-photos");
+          }
+          function hide() { btn.remove(); }
+          if (img.complete) {
+            if (img.naturalWidth) show();
+            else hide();
+          } else {
+            img.addEventListener("load", show);
+            img.addEventListener("error", hide);
+          }
+        });
+      }
+
+      /* sw-scrollfix-2026-11-20: never hang. If Safari (or a weak connection) blocks or stalls
+         the request, fail after a timeout so the page can show a friendly retry. */
+      function swFetch(url, opts) {
+        var big = opts && typeof opts.body === "string" && opts.body.length > 200000;
+        if (typeof AbortController === "undefined") return fetch(url, opts);
+        var ctl = new AbortController();
+        setTimeout(function () { try { ctl.abort(); } catch (e) {} }, big ? 90000 : 25000);
+        return fetch(url, Object.assign({}, opts, { signal: ctl.signal }));
+      }
+
+      function api(action, fields) {
+        if (!SUBMIT_URL) return Promise.reject(new Error("no url"));
+        const payload = Object.assign({ action: action, key: APP_KEY }, fields || {});
+        return swFetch(SUBMIT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || j.ok === false) throw new Error(j.error || ("HTTP " + r.status));
+            return j;
+          });
+        });
+      }
+
+      function setLiveWords(text, interim) {
+        const clean = (text || "").trim();
+        const mid = (interim || "").trim();
+        if (!clean && !mid) {
+          liveWords.innerHTML = '<span class="placeholder">Your words will show up here.</span>';
+          return;
+        }
+        liveWords.innerHTML = "";
+        if (clean) liveWords.appendChild(document.createTextNode(clean + (mid ? " " : "")));
+        if (mid) {
+          const em = document.createElement("span");
+          em.className = "interim";
+          em.textContent = mid;
+          liveWords.appendChild(em);
+        }
+      }
+
+      function stopListening() {
+        if (recognition) {
+          try { recognition.onend = null; recognition.stop(); } catch (e) {}
+          recognition = null;
+        }
+      }
+
+      function startListening() {
+        finalText = "";
+        setLiveWords("", "");
+        if (typeInput) typeInput.value = "";
+        if (!SpeechRec) return;
+        try {
+          recognition = new SpeechRec();
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          recognition.lang = "en-US";
+          recognition.onresult = function (event) {
+            let interim = "";
+            let nextFinal = finalText;
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const piece = event.results[i][0].transcript;
+              if (event.results[i].isFinal) nextFinal = (nextFinal + " " + piece).trim();
+              else interim += piece;
+            }
+            finalText = nextFinal;
+            setLiveWords(finalText, interim);
+          };
+          recognition.onerror = function () {};
+          recognition.start();
+        } catch (e) {
+          recognition = null;
+        }
+      }
+
+      function showWorkError(msg, retry) {
+        if (!workError) return;
+        if (msg) {
+          workError.hidden = false;
+          workError.textContent = msg;
+          if (typeof retry === "function") {
+            var rb = document.createElement("button");
+            rb.type = "button";
+            rb.className = "secondary work-retry";
+            rb.textContent = "Try again";
+            rb.addEventListener("click", function () { showWorkError(""); retry(); });
+            workError.appendChild(rb);
+          }
+        } else {
+          workError.hidden = true;
+          workError.textContent = "";
+        }
+      }
+
+      function setSavePhotosVisible(el, on) {
+        if (el) el.hidden = !on;
+      }
+      function extFromImageSrc(src) {
+        if (/image\/jpe?g/i.test(src) || /\.jpe?g(\?|$)/i.test(src)) return "jpg";
+        return "png";
+      }
+      function fileFromDataUrl(dataUrl, name) {
+        var m = /^data:([^;]+);base64,(.+)$/.exec(dataUrl);
         if (!m) return null;
         var bin = atob(m[2]);
         var bytes = new Uint8Array(bin.length);
