@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hearing and Obeying: The Paul White Story | Next-Level Test Mockup</title>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/font-1.ttf) format('truetype');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(assets/font-2.ttf) format('truetype');}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/font-3.ttf) format('truetype');}
+
+:root{
+  --bg:#100b07; --bg2:#17100a; --raised:#1f160e; --card:#1a130c;
+  --line:rgba(235,170,51,.18); --line2:rgba(245,236,217,.10);
+  --ember:#e2621f; --flame:#f75f01; --amber:#fe950a; --gold:#ebaa33; --glow:#fce49c; --red:#c52406;
+  --text:#f5ecd9; --soft:#c9b8a0; --muted:#9c8a72;
+  --serif:"Fraunces",Georgia,serif; --sans:"Archivo",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1200px,calc(100% - 48px));margin:0 auto}
+.eyebrow{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+
+/* top bar */
+.top{position:relative;z-index:5;border-bottom:1px solid var(--line2);background:rgba(16,11,7,.9)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:38px;height:auto}
+.brand span{font-family:var(--serif);font-size:1.35rem;font-weight:600;letter-spacing:.01em}
+.brand b{color:var(--flame);font-weight:600}
+.pill{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--glow);border:1px solid rgba(235,170,51,.45);padding:8px 14px;border-radius:999px;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url(assets/image-1.jpg) center/cover no-repeat;transform:scale(1.04);animation:drift 28s ease-in-out infinite alternate}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(16,11,7,.97) 0%,rgba(16,11,7,.92) 38%,rgba(16,11,7,.55) 70%,rgba(16,11,7,.75) 100%),
+  linear-gradient(180deg,rgba(16,11,7,.35) 0%,rgba(16,11,7,0) 30%,rgba(16,11,7,.9) 88%,#100b07 100%)}
+@keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;padding:84px 0 0;min-height:760px}
+.hero-copy{padding-bottom:72px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,6.2vw,5.4rem);line-height:.98;letter-spacing:-.015em;margin:18px 0 0}
+.hero h1 em{display:block;font-style:italic;font-weight:400;color:var(--gold);font-size:.62em;margin-top:14px;letter-spacing:0}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--soft);margin:22px 0 0;max-width:34ch}
+.hero .by{display:flex;align-items:center;gap:14px;margin-top:26px}
+.hero .by img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.hero .by span{font-weight:600}
+.hero .by small{display:block;color:var(--soft);font-weight:400;font-size:.9rem}
+
+/* player */
+.player{margin-top:38px;background:linear-gradient(180deg,rgba(31,22,14,.92),rgba(20,14,9,.94));border:1px solid rgba(235,170,51,.32);border-radius:22px;padding:22px 22px 18px;box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(252,228,156,.08);max-width:640px}
+.player-head{display:flex;align-items:center;gap:16px}
+.play-orb{flex:0 0 auto;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb347,#f75f01 55%,#c52406);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(247,95,1,.14),0 10px 30px rgba(197,36,6,.45)}
+.play-orb svg{width:24px;height:24px;fill:#2a0f05;margin-left:3px}
+.player h2{font-family:var(--serif);font-weight:500;font-size:1.55rem;margin:0;line-height:1.1}
+.player .ph-sub{color:var(--soft);font-size:.9rem;margin-top:3px}
+.wave{display:flex;align-items:center;gap:3px;height:44px;margin:16px 0 6px}
+.wave i{flex:1;display:block;border-radius:2px;background:linear-gradient(180deg,var(--amber),var(--flame));opacity:.85;animation:eq 1.6s ease-in-out infinite alternate;transform-origin:center}
+@keyframes eq{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+.player audio{width:100%;margin-top:8px;height:40px}
+.chap-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chap-chips a{text-decoration:none;font-size:.8rem;font-weight:600;color:var(--text);border:1px solid var(--line2);background:rgba(245,236,217,.04);padding:7px 12px;border-radius:999px}
+.chap-chips a b{color:var(--gold);margin-right:6px}
+
+/* host */
+.host{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;align-self:stretch}
+.host-glow{position:absolute;bottom:40px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(247,95,1,.34),rgba(197,36,6,.12) 45%,transparent 70%);filter:blur(6px)}
+.host img.paul{position:relative;height:640px;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.host-floor{position:absolute;bottom:26px;width:300px;height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(254,149,10,.45),transparent 70%)}
+.host-card{position:absolute;left:-30px;bottom:150px;width:250px;background:rgba(20,14,9,.88);border:1px solid rgba(235,170,51,.4);border-radius:16px;padding:14px 16px;backdrop-filter:blur(8px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.host-card .eyebrow{font-size:.66rem}
+.host-card p{margin:6px 0 0;font-family:var(--serif);font-style:italic;font-size:1.02rem;line-height:1.4}
+.host-card small{display:block;margin-top:8px;color:var(--muted);font-size:.76rem;line-height:1.4}
+
+/* QA: keep the hero host card off Paul */
+@media (min-width:981px){
+  .host img.paul{left:44px}
+  .host-floor,.host-glow{transform:translateX(44px)}
+  .host-card{left:auto;right:calc(50% + 118px);bottom:auto;top:318px;width:236px}
+  .host-card::after{content:"";position:absolute;right:-9px;top:26px;width:16px;height:16px;background:rgba(20,14,9,.95);border-top:1px solid rgba(235,170,51,.4);border-right:1px solid rgba(235,170,51,.4);transform:rotate(45deg)}
+}
+/* QA: chapter 3 caption stays clear of the Cirrus inset */
+#ch3 .cap{right:auto;width:54%;flex-direction:column;align-items:flex-start;gap:4px}
+/* QA: darker, on-brand audio controls */
+audio{color-scheme:dark;border-radius:999px}
+
+/* chapters */
+.story{position:relative;padding:90px 0 40px}
+.section-head{max-width:720px;margin-bottom:30px}
+.section-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,4vw,3.2rem);line-height:1.05;margin:12px 0 14px}
+.section-head p{color:var(--soft);font-size:1.08rem;margin:0}
+.chapter{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center;padding:70px 0;border-top:1px solid var(--line2);position:relative}
+.chapter.flip .visual{order:2}
+.chapter.flip .copy{order:1}
+.kicker{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.kicker .num{font-family:var(--serif);font-size:2.6rem;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--gold)}
+.kicker .meta{font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ember)}
+.chapter h3{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.06;margin:0 0 22px}
+.quote{position:relative;margin:0 0 18px;padding:0 0 0 26px;border-left:3px solid var(--flame)}
+.quote p{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.38;margin:0;color:var(--text)}
+.quote cite{display:block;font-style:normal;font-family:var(--sans);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.beat{color:var(--soft);font-size:1.02rem;margin:0 0 22px;max-width:48ch}
+.pill-audio{display:flex;align-items:center;gap:14px;background:var(--raised);border:1px solid rgba(235,170,51,.3);border-radius:18px;padding:12px 14px}
+.pill-audio .ic{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--red));display:grid;place-items:center}
+.pill-audio .ic svg{width:18px;height:18px;fill:#2a0f05;margin-left:2px}
+.pill-audio .pa-txt{flex:0 0 auto;min-width:150px}
+.pill-audio .pa-txt b{display:block;font-size:.95rem}
+.pill-audio .pa-txt small{color:var(--soft);font-size:.8rem}
+.pill-audio audio{flex:1;min-width:0;height:38px}
+.visual{position:relative}
+.frame{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;border:1px solid rgba(235,170,51,.25);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.frame img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translate3d(-1.2%,-1%,0)}}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,7,0) 50%,rgba(16,11,7,.82) 100%)}
+.frame .cap{position:absolute;left:22px;right:22px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.frame .cap span{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--text)}
+.frame .cap small{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;white-space:nowrap}
+.inset{position:absolute;right:-22px;bottom:-34px;width:46%;border-radius:16px;overflow:hidden;border:3px solid #100b07;outline:1px solid rgba(235,170,51,.45);box-shadow:0 24px 50px rgba(0,0,0,.65);z-index:3}
+.inset img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.inset small{position:absolute;left:10px;bottom:8px;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--glow);text-shadow:0 1px 4px #000}
+.scene-tag{position:absolute;top:16px;left:16px;z-index:3;background:rgba(16,11,7,.72);border:1px solid rgba(235,170,51,.4);border-radius:999px;padding:6px 12px;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--glow)}
+
+/* journey strip */
+.journey{padding:60px 0 80px}
+.j-track{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:26px;position:relative}
+.j-track::before{content:"";position:absolute;left:4%;right:4%;top:9px;height:2px;background:linear-gradient(90deg,var(--red),var(--flame),var(--gold))}
+.j-item{position:relative;padding-top:32px}
+.j-item::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--amber)}
+.j-item b{display:block;font-family:var(--serif);font-weight:500;font-size:1.25rem;color:var(--gold)}
+.j-item span{display:block;color:var(--soft);font-size:.9rem;line-height:1.4;margin-top:4px;padding-right:10px}
+
+/* avatar concept */
+.avatar{padding:80px 0;background:linear-gradient(180deg,var(--bg),var(--bg2));border-top:1px solid var(--line2)}
+.av-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.av-stage{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(235,170,51,.28);background:#0c0805;aspect-ratio:4/3.3;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.av-stage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
+.av-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,8,5,.25),rgba(12,8,5,.85))}
+.av-stage img.paul{position:absolute;bottom:0;height:74%;width:auto;z-index:2;filter:drop-shadow(0 20px 30px rgba(0,0,0,.8))}
+.av-stage .p1{left:3%}
+.av-stage .p2{left:50%;margin-left:-11%;height:70%;opacity:.62;filter:drop-shadow(0 20px 30px rgba(0,0,0,.8))}
+.av-stage .p3{right:3%;height:80%}
+.av-stage .path{position:absolute;left:8%;right:8%;bottom:5%;height:26px;border-radius:50%;border-top:2px dashed rgba(254,149,10,.6);z-index:1}
+.av-bubble{position:absolute;z-index:4;top:5%;right:5%;max-width:56%;background:rgba(20,14,9,.9);border:1px solid rgba(235,170,51,.45);border-radius:16px 16px 4px 16px;padding:12px 14px;font-family:var(--serif);font-style:italic;font-size:1rem;line-height:1.35}
+.av-list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.av-list li{display:flex;gap:14px;align-items:flex-start;color:var(--soft)}
+.av-list li b{color:var(--text)}
+.av-list .dot{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(247,95,1,.16);border:1px solid rgba(247,95,1,.5);color:var(--amber);font-weight:700;font-size:.85rem}
+
+/* compare */
+.compare{padding:90px 0 100px;border-top:1px solid var(--line2)}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.cmp{border-radius:26px;overflow:hidden;border:1px solid var(--line2);background:var(--card);display:flex;flex-direction:column}
+.cmp.next{border-color:rgba(235,170,51,.5);box-shadow:0 0 0 1px rgba(247,95,1,.18),0 40px 90px rgba(0,0,0,.55)}
+.cmp-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;gap:12px}
+.cmp-head h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;margin:0}
+.cmp-head .tag{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--soft);white-space:nowrap}
+.cmp.next .cmp-head .tag{color:#2a0f05;background:linear-gradient(135deg,var(--amber),var(--flame));border-color:transparent}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
+.shots figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line2);aspect-ratio:16/10;background:#000}
+.shots img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cmp ul{list-style:none;margin:0;padding:22px 24px 26px;display:grid;gap:12px}
+.cmp li{display:flex;gap:12px;align-items:flex-start;color:var(--soft);font-size:.98rem;line-height:1.45}
+.cmp li b{color:var(--text);font-weight:600}
+.cmp li .m{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:1px}
+.cmp.today li .m{background:rgba(197,36,6,.18);color:#ff8a6b;border:1px solid rgba(197,36,6,.5)}
+.cmp.next li .m{background:rgba(254,149,10,.16);color:var(--amber);border:1px solid rgba(254,149,10,.5)}
+
+footer{border-top:1px solid var(--line2);padding:40px 0 50px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-size:1.05rem}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:10px;min-height:0;padding-top:48px}
+  .hero-copy{padding-bottom:10px}
+  .hero-shade{background:linear-gradient(180deg,rgba(16,11,7,.78) 0%,rgba(16,11,7,.9) 45%,#100b07 100%)}
+  .host{min-height:520px;margin-top:10px}
+  .host img.paul{height:500px}
+  .host-card{left:0;bottom:120px;width:220px}
+  .chapter{grid-template-columns:1fr;gap:54px;padding:56px 0}
+  .chapter.flip .visual{order:1}
+  .chapter.flip .copy{order:2}
+  .inset{right:10px}
+  .av-grid{grid-template-columns:1fr}
+  .cmp-grid{grid-template-columns:1fr}
+  .j-track{grid-template-columns:repeat(3,1fr);row-gap:26px}
+  .j-track::before{display:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .top .wrap{height:64px}
+  .brand span{font-size:1.15rem}
+  .pill{font-size:.6rem;padding:6px 10px;letter-spacing:.12em}
+  .hero h1{font-size:2.9rem}
+  .hero .sub{font-size:1.15rem}
+  .player{padding:18px 16px 14px}
+  .player h2{font-size:1.35rem}
+  .play-orb{width:50px;height:50px}
+  .host{min-height:440px}
+  .host img.paul{height:420px}
+  .host-card{width:190px;bottom:90px;padding:12px}
+  .host-card p{font-size:.92rem}
+  .pill-audio{flex-wrap:wrap}
+  .pill-audio audio{flex:1 1 100%;width:100%}
+  .pill-audio .pa-txt{flex:1}
+  .frame .cap{flex-direction:column;align-items:flex-start;gap:4px}
+  .inset{width:52%;bottom:-26px}
+  .j-track{grid-template-columns:repeat(2,1fr)}
+  .shots{grid-template-columns:1fr}
+  .av-bubble{max-width:62%;font-size:.9rem}
+  /* QA: mobile hero host card sits beside Paul, not over him */
+  .host{align-items:flex-end;padding-right:4px}
+  .host-card{left:0;right:auto;width:176px;bottom:auto;top:118px;padding:12px 13px}
+  .host-card::after{content:"";position:absolute;right:-8px;top:24px;width:14px;height:14px;background:rgba(20,14,9,.95);border-top:1px solid rgba(235,170,51,.4);border-right:1px solid rgba(235,170,51,.4);transform:rotate(45deg)}
+  .host-card small{font-size:.72rem}
+  /* QA: comparison headings stay on one line on phones */
+  .cmp-head{flex-wrap:wrap;gap:8px 12px;padding:18px 18px}
+  .cmp-head h3{font-size:1.5rem;white-space:nowrap}
+  #ch3 .cap{width:36%}
+  #ch3 .cap small{white-space:normal;letter-spacing:.1em;line-height:1.35}
+}
+@media (max-width:374px){
+  .host-card{width:142px;padding:10px 11px}
+  .host-card p{font-size:.86rem}
+}
+@media (min-width:561px) and (max-width:980px){
+  .host-card{left:24px;bottom:150px}
+}
+
+/* QA final: tablet host card clears Paul */
+@media (min-width:561px) and (max-width:760px){
+  .host{align-items:flex-end;padding-right:10px}
+  .host-card{left:8px;bottom:120px;width:220px;padding:12px 14px}
+  .host-card::after{content:"";position:absolute;right:-8px;top:24px;width:14px;height:14px;background:rgba(20,14,9,.95);border-top:1px solid rgba(235,170,51,.4);border-right:1px solid rgba(235,170,51,.4);transform:rotate(45deg)}
+}
+/* QA final: mobile host-concept bubble sits above the heads */
+@media (max-width:560px){
+  .av-stage{aspect-ratio:4/4.3}
+  .av-stage img.paul{height:62%}
+  .av-stage .p2{height:58%}
+  .av-stage .p3{height:66%}
+  .av-bubble{top:3.5%;right:4%;max-width:64%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/image-2.png" alt="🔥 FireSnatchers emblem"><span><b>Fire</b>Snatchers</span></a>
+    <span class="pill">Private test mockup</span>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">A Legacy Story · Upper Room Presentation</div>
+      <h1>Hearing and Obeying:<em>The Paul White Story</em></h1>
+      <p class="sub">A lifetime of nudges, arguments, surrender, and grace.</p>
+      <div class="by"><img src="assets/image-3.jpg" alt="Paul White"><div><span>Told by Paul White</span><small>In his own words and his own voice</small></div></div>
+
+      <div class="player" id="listen">
+        <div class="player-head">
+          <div class="play-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div><h2>Listen as Paul Tells It</h2><div class="ph-sub">Paul opens his Upper Room presentation · 0:15 highlight</div></div>
+        </div>
+        <div class="wave" aria-hidden="true"><i style="height:59%;animation-delay:-1.52s"></i><i style="height:68%;animation-delay:-1.04s"></i><i style="height:27%;animation-delay:-1.31s"></i><i style="height:30%;animation-delay:-0.59s"></i><i style="height:25%;animation-delay:-1.46s"></i><i style="height:45%;animation-delay:-0.06s"></i><i style="height:73%;animation-delay:-0.67s"></i><i style="height:48%;animation-delay:-0.15s"></i><i style="height:72%;animation-delay:-0.09s"></i><i style="height:90%;animation-delay:-0.20s"></i><i style="height:46%;animation-delay:-1.01s"></i><i style="height:92%;animation-delay:-1.52s"></i><i style="height:91%;animation-delay:-0.94s"></i><i style="height:24%;animation-delay:-1.56s"></i><i style="height:23%;animation-delay:-0.89s"></i><i style="height:35%;animation-delay:-0.46s"></i><i style="height:36%;animation-delay:-0.87s"></i><i style="height:91%;animation-delay:-0.49s"></i><i style="height:41%;animation-delay:-0.16s"></i><i style="height:91%;animation-delay:-1.02s"></i><i style="height:65%;animation-delay:-0.16s"></i><i style="height:26%;animation-delay:-0.90s"></i><i style="height:97%;animation-delay:-0.33s"></i><i style="height:86%;animation-delay:-0.68s"></i><i style="height:58%;animation-delay:-0.74s"></i><i style="height:76%;animation-delay:-0.58s"></i><i style="height:49%;animation-delay:-1.27s"></i><i style="height:49%;animation-delay:-0.13s"></i><i style="height:56%;animation-delay:-0.84s"></i><i style="height:61%;animation-delay:-1.17s"></i><i style="height:54%;animation-delay:-0.97s"></i><i style="height:27%;animation-delay:-0.19s"></i><i style="height:71%;animation-delay:-0.26s"></i><i style="height:61%;animation-delay:-0.24s"></i><i style="height:80%;animation-delay:-0.67s"></i><i style="height:27%;animation-delay:-1.22s"></i><i style="height:91%;animation-delay:-1.26s"></i><i style="height:58%;animation-delay:-0.54s"></i><i style="height:62%;animation-delay:-0.95s"></i><i style="height:92%;animation-delay:-1.28s"></i><i style="height:26%;animation-delay:-1.34s"></i><i style="height:52%;animation-delay:-0.76s"></i><i style="height:26%;animation-delay:-0.10s"></i><i style="height:57%;animation-delay:-1.04s"></i><i style="height:75%;animation-delay:-0.46s"></i><i style="height:67%;animation-delay:-1.42s"></i><i style="height:62%;animation-delay:-0.04s"></i><i style="height:77%;animation-delay:-0.57s"></i><i style="height:96%;animation-delay:-0.19s"></i><i style="height:25%;animation-delay:-0.35s"></i><i style="height:54%;animation-delay:-0.21s"></i><i style="height:49%;animation-delay:-0.64s"></i><i style="height:81%;animation-delay:-0.13s"></i><i style="height:75%;animation-delay:-0.64s"></i><i style="height:53%;animation-delay:-1.41s"></i><i style="height:73%;animation-delay:-1.38s"></i><i style="height:53%;animation-delay:-1.13s"></i><i style="height:63%;animation-delay:-1.09s"></i><i style="height:66%;animation-delay:-1.53s"></i><i style="height:37%;animation-delay:-0.13s"></i><i style="height:37%;animation-delay:-0.37s"></i><i style="height:47%;animation-delay:-0.02s"></i><i style="height:93%;animation-delay:-0.29s"></i><i style="height:54%;animation-delay:-0.01s"></i></div>
+        <audio controls preload="metadata" src="assets/audio-1.m4a"></audio>
+        <div class="chap-chips">
+          <a href="#ch1"><b>01</b>Jesus Is in the House</a>
+          <a href="#ch2"><b>02</b>The Airfield</a>
+          <a href="#ch3"><b>03</b>The Airplane Comes Back</a>
+          <a href="#ch4"><b>04</b>Sit, Listen, and Watch</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="host">
+      <div class="host-glow"></div>
+      <div class="host-floor"></div>
+      <img class="paul" src="assets/image-4.png" alt="Paul White, from his walk-on introduction clip">
+      <div class="host-card">
+        <div class="eyebrow">Your Host · Paul</div>
+        <p>“Welcome to my journey.”</p>
+        <small>Host concept: Paul walks on and guides you from chapter to chapter.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="story wrap" id="story">
+  <div class="section-head">
+    <div class="eyebrow">The Living Story</div>
+    <h2>Four moments, told in Paul's own voice</h2>
+    <p>Each chapter pairs a short excerpt from Paul's testimony with the moment he speaks it, while the scene behind it comes to life.</p>
+  </div>
+
+  <article class="chapter" id="ch1">
+    <div class="visual">
+      <div class="frame">
+        <span class="scene-tag">August 2001 · York, Pennsylvania</span>
+        <img src="assets/image-5.jpg" alt="Illustration of a large sanctuary with two screens and a band on stage">
+        <div class="cap"><span>A sanctuary that seated about 1,700, with two video screens and a band on the stage.</span><small>Scene illustration</small></div>
+      </div>
+    </div>
+    <div class="copy">
+      <div class="kicker"><span class="num">01</span><span class="meta">Coming Home</span></div>
+      <h3>“Jesus Is in the House”</h3>
+      <blockquote class="quote">
+        <p>“Jesus is in the house. There is no doubt about it.”</p>
+        <cite>Paul White · August 2001</cite>
+      </blockquote>
+      <p class="beat">After eighteen years away from church, Paul walked in and, for the first time he could remember, knew he was home.</p>
+      <div class="pill-audio">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="pa-txt"><b>Hear Paul tell it</b><small>Chapter 01 · 0:26</small></div>
+        <audio controls preload="metadata" src="assets/audio-2.m4a"></audio>
+      </div>
+    </div>
+  </article>
+
+  <article class="chapter flip" id="ch2">
+    <div class="visual">
+      <div class="frame">
+        <span class="scene-tag">October 1, 2005 · Dinwiddie County Airport</span>
+        <img src="assets/image-6.jpg" alt="Illustration of a small airfield flight line with two light aircraft and a medical helicopter">
+        <div class="cap"><span>Two simple two-seat airplanes, and a helicopter already sitting on the airfield.</span><small>Scene illustration</small></div>
+      </div>
+    </div>
+    <div class="copy">
+      <div class="kicker"><span class="num">02</span><span class="meta">The Argument Ends</span></div>
+      <h3>The Airfield</h3>
+      <blockquote class="quote">
+        <p>“All right, Lord. I am not going to argue with You anymore. You can have the airplane. I am done.”</p>
+        <cite>Paul White · on the helicopter ride to Richmond</cite>
+      </blockquote>
+      <p class="beat">The Lord had been nudging Paul to sell the airplane. On the airfield, a stroke finally brought the argument to an end. “Never argue with the Lord. He always wins.”</p>
+      <div class="pill-audio">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="pa-txt"><b>Hear Paul tell it</b><small>Chapter 02 · 0:26</small></div>
+        <audio controls preload="metadata" src="assets/audio-3.m4a"></audio>
+      </div>
+    </div>
+  </article>
+
+  <article class="chapter" id="ch3">
+    <div class="visual">
+      <div class="frame">
+        <span class="scene-tag">March 2008 · Back in the Air</span>
+        <img src="assets/image-1.jpg" alt="Illustration of a cockpit view above golden clouds at sunrise">
+        <div class="cap"><span>Above the clouds again, for the next fifteen years.</span><small>Scene illustration</small></div>
+      </div>
+      <div class="inset"><img src="assets/image-7.jpg" alt="Paul White with his Cirrus SR22"><small>Paul's Cirrus SR22</small></div>
+    </div>
+    <div class="copy">
+      <div class="kicker"><span class="num">03</span><span class="meta">Obedience Rewarded</span></div>
+      <h3>The Airplane Comes Back</h3>
+      <blockquote class="quote">
+        <p>“The Lord had taken the airplane away for two and a half years because He had another plan and was looking for my obedience.”</p>
+        <cite>Paul White · March 3, 2008</cite>
+      </blockquote>
+      <p class="beat">When the work He intended was accomplished, the Lord allowed Paul to have the airplane back. He flew it for the next fifteen years.</p>
+      <div class="pill-audio">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="pa-txt"><b>Hear Paul tell it</b><small>Chapter 03 · 0:18</small></div>
+        <audio controls preload="metadata" src="assets/audio-4.m4a"></audio>
+      </div>
+    </div>
+  </article>
+
+  <article class="chapter flip" id="ch4">
+    <div class="visual">
+      <div class="frame">
+        <span class="scene-tag">The Present Season · Rockwall, Texas</span>
+        <img src="assets/image-8.jpg" alt="Illustration of a man in a red sweater seated alone in the back pew of a quiet church">
+        <div class="cap"><span>“Sit in the back of the church… Sit, listen, and watch.”</span><small>Scene illustration</small></div>
+      </div>
+    </div>
+    <div class="copy">
+      <div class="kicker"><span class="num">04</span><span class="meta">Learning to Obey</span></div>
+      <h3>Sit, Listen, and Watch</h3>
+      <blockquote class="quote">
+        <p>“For this season, sit in the back of the church. I am not giving you permission to become engaged yet. Sit, listen, and watch.”</p>
+        <cite>Paul White · the present season</cite>
+      </blockquote>
+      <p class="beat">In 2022, when the Lord said it was time to sell the airplane again, Paul did not argue. This time, he is learning to obey rather than argue.</p>
+      <div class="pill-audio">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="pa-txt"><b>Hear Paul tell it</b><small>Chapter 04 · 0:38</small></div>
+        <audio controls preload="metadata" src="assets/audio-5.m4a"></audio>
+      </div>
+    </div>
+  </article>
+</main>
+
+<section class="journey wrap">
+  <div class="eyebrow">The Journey at a Glance</div>
+  <div class="j-track">
+    <div class="j-item"><b>1983</b><span>Walks away from church for eighteen years</span></div>
+    <div class="j-item"><b>2001</b><span>“Jesus is in the house.” Paul comes home</span></div>
+    <div class="j-item"><b>2005</b><span>The stroke on the airfield, and surrender</span></div>
+    <div class="j-item"><b>2008</b><span>The airplane comes back</span></div>
+    <div class="j-item"><b>2022</b><span>Sells the airplane without arguing</span></div>
+    <div class="j-item"><b>Today</b><span>Sit, listen, and watch in Texas</span></div>
+  </div>
+</section>
+
+<section class="avatar" id="host">
+  <div class="wrap av-grid">
+    <div class="av-stage">
+      <img class="bg" src="assets/image-1.jpg" alt="">
+      <div class="path"></div>
+      <img class="paul p1" src="assets/image-4.png" alt="Paul White">
+      <img class="paul p2" src="assets/image-4.png" alt="" aria-hidden="true">
+      <img class="paul p3" src="assets/image-4.png" alt="" aria-hidden="true">
+      <div class="av-bubble">“And he gave me my plane back, which I flew for the next 15 years.”</div>
+    </div>
+    <div>
+      <div class="eyebrow">Host Concept · Next Level</div>
+      <div class="section-head" style="margin:12px 0 0">
+        <h2>Paul walks you through his story</h2>
+        <p>Paul's real walk-on footage already lets him step onto the page. The next step is a host who moves between scenes as the story unfolds.</p>
+      </div>
+      <ul class="av-list">
+        <li><span class="dot">1</span><span><b>Walks on and welcomes you</b>, using Paul's real introduction clip.</span></li>
+        <li><span class="dot">2</span><span><b>Moves from chapter to chapter</b>, standing beside each scene as it appears.</span></li>
+        <li><span class="dot">3</span><span><b>Optional talking host</b>, with Paul's own face and voice lip-synced, added with avatar tools.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="compare wrap" id="compare">
+  <div class="section-head">
+    <div class="eyebrow">Where It Is Today vs. What's Possible</div>
+    <h2>From a review transcript to a living legacy story</h2>
+  </div>
+  <div class="cmp-grid">
+    <div class="cmp today">
+      <div class="cmp-head"><h3>Where It Is Today</h3><span class="tag">Review draft page</span></div>
+      <div class="shots">
+        <figure><img src="assets/image-9.jpg" alt="Current page hero"></figure>
+        <figure><img src="assets/image-10.jpg" alt="Current page transcript text"></figure>
+      </div>
+      <ul>
+        <li><span class="m">✕</span><span><b>Private review draft</b> behind a password gate, built for approval rather than for readers.</span></li>
+        <li><span class="m">✕</span><span><b>Long walls of text.</b> Nineteen sections of transcript, read top to bottom.</span></li>
+        <li><span class="m">✕</span><span><b>Mostly static.</b> One photo in the whole story, and the voice sits in a single player at the top.</span></li>
+        <li><span class="m">✕</span><span><b>Slow to load on phones.</b> A heavy intro clip that reloads on every visit.</span></li>
+        <li><span class="m">✕</span><span><b>Off-brand details.</b> A cream story background, a blue button, and review controls.</span></li>
+      </ul>
+    </div>
+    <div class="cmp next">
+      <div class="cmp-head"><h3>What's Possible Next</h3><span class="tag">This mockup</span></div>
+      <div class="shots">
+        <figure><img src="assets/image-5.jpg" alt="Cinematic scene illustration"></figure>
+        <figure><img src="assets/image-7.jpg" alt="Paul's Cirrus SR22"></figure>
+      </div>
+      <ul>
+        <li><span class="m">✓</span><span><b>Fast, cinematic 🔥 FireSnatchers design</b> in the real brand colors, with images built into the page.</span></li>
+        <li><span class="m">✓</span><span><b>Paul's real voice, chapter by chapter.</b> Tap any chapter to hear him tell that moment.</span></li>
+        <li><span class="m">✓</span><span><b>Scenes that come alive</b> as he speaks: the sanctuary, the airfield, the cockpit above the clouds.</span></li>
+        <li><span class="m">✓</span><span><b>Short, powerful excerpts</b> instead of walls of text, with the full testimony one tap away.</span></li>
+        <li><span class="m">✓</span><span><b>Paul as the host</b>, walking the reader through his story, with an optional talking avatar.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Private test mockup prepared for Paul White. Scene illustrations are artistic depictions of moments from Paul's testimony.</span>
+    <span class="sig">Shared with love by 🔥 FireSnatchers</span>
+  </div>
+</footer>
+
+</body>
+</html>
