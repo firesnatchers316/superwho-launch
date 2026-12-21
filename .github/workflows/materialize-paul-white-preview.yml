@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "paul-white-preview-beh76aq2/assets/*.b64"
+      - "paul-white-preview-beh76aq2/assets/full-55min.part*"
       - ".github/workflows/materialize-paul-white-preview.yml"
   workflow_dispatch:
 
@@ -37,6 +38,13 @@ jobs:
               echo "unchanged $out"
             fi
           done
+          if [ -f "$DIR/full-55min.part09" ]; then
+            cat "$DIR"/full-55min.part* | base64 -d > "$DIR/paul-white-full-55min-talk.mp3"
+            git rm -f --ignore-unmatch "$DIR"/full-55min.part* || true
+            rm -f "$DIR"/full-55min.part*
+            echo "materialized paul-white-full-55min-talk.mp3"
+            changed=1
+          fi
           if [ "$changed" = "0" ]; then
             echo "Binaries already match the committed .b64 files"
             exit 0
