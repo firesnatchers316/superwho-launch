@@ -18,13 +18,35 @@
     .hint { margin: 10px 8px 0; font-size: 17px; color: #445; }
     footer { text-align: center; font-size: 18px; padding: 10px 16px 30px; }
     @media (orientation: landscape) { .scroll img { width: 100%; } .hint { display: none; } }
-  </style>
+      .latest { border: 3px solid #1f8a4c; }
+    .latest .badge { display: inline-block; margin: 0 8px 8px; padding: 4px 12px; border-radius: 999px; background: #1f8a4c; color: #fff; font-size: 15px; font-weight: 700; }
+    .latest .sub { color: #1f5f38; font-weight: 700; }
+    .dl-btn { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 8px 0; min-height: 66px; border-radius: 14px; background: #1f8a4c; color: #fff; font-size: 23px; font-weight: 800; text-decoration: none; }
+    .open-btn { display: flex; align-items: center; justify-content: center; margin: 10px 8px 0; min-height: 54px; border-radius: 14px; border: 2px solid #1f4e79; color: #1f4e79; font-size: 19px; font-weight: 700; text-decoration: none; }
+    .latest .note { margin: 12px 8px 0; font-size: 17px; text-align: center; color: #1b2a41; }
+    .latest .status { margin: 10px 8px 0; font-size: 17px; font-weight: 700; text-align: center; color: #1f5f38; }
+    .latest .status[hidden] { display: none !important; }
+</style>
 </head>
 <body>
   <header>
     <h1>Rosa's timesheets</h1>
-    <p>The two weeks that are not filled in yet</p>
+    <p>Your latest week is at the top</p>
   </header>
+  <section class="latest" id="latest-timesheet">
+    <span class="badge">New</span>
+    <h2>Your Latest Timesheet (Dec 13–19, 2026)</h2>
+    <p class="sub">11.50 hours • $299.00 • Ready for Dr. Gina</p>
+    <div class="scroll"><a href="../rosa-5ea120co9o32/assets/Rosa-Timesheet-Dec-13-19-2026.png" target="_blank" rel="noopener"><img id="latest-timesheet-img" src="../rosa-5ea120co9o32/assets/Rosa-Timesheet-Dec-13-19-2026.png" alt="Rosa's timesheet, week of December 13 to 19, 2026: 11.50 hours, $299.00"></a></div>
+    <p class="hint">Swipe the picture sideways to see the rest, or turn your phone sideways to see the whole week. You can also press and hold the picture, then tap Save to Photos.</p>
+    <a class="dl-btn" id="latest-download-btn" href="../rosa-5ea120co9o32/assets/Rosa-Timesheet-Dec-13-19-2026.png" download="Rosa-Timesheet-Dec-13-19-2026.png">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+      <span>Download Screenshot</span>
+    </a>
+    <a class="open-btn" href="../rosa-5ea120co9o32/assets/Rosa-Timesheet-Dec-13-19-2026.png" target="_blank" rel="noopener">Open full picture</a>
+    <p class="status" id="latest-download-status" role="status" hidden></p>
+    <p class="note">Then send it to Dr. Gina, just like you always do.</p>
+  </section>
   <section>
     <h2>Week of November 22 to 28</h2>
     <p class="sub">Sunday Nov 22 to Saturday Nov 28</p>
@@ -38,5 +60,28 @@
     <p class="hint">Swipe the picture sideways to see the rest, or turn your phone sideways to see the whole week.</p>
   </section>
   <footer>Both weeks show the usual Monday to Friday base: 2 hours a day, 10 hours a week.</footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("latest-download-btn");
+      var img = document.getElementById("latest-timesheet-img");
+      var status = document.getElementById("latest-download-status");
+      if (!btn || !img) return;
+      var NAME = "Rosa-Timesheet-Dec-13-19-2026.png";
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      btn.addEventListener("click", function (ev) {
+        if (!isIOS || !navigator.share) return;
+        ev.preventDefault();
+        fetch(btn.href).then(function (res) { if (!res.ok) throw new Error("bad"); return res.blob(); }).then(function (blob) {
+          var file = new File([blob], NAME, { type: "image/png" });
+          var data = { files: [file] };
+          if (navigator.canShare && !navigator.canShare(data)) { window.open(btn.href, "_blank"); return; }
+          return navigator.share(data).then(function () {
+            if (status) { status.textContent = "Done! You can send it to Dr. Gina from your Photos or Files."; status.hidden = false; }
+          }).catch(function (err) { if (err && err.name === "AbortError") return; window.open(btn.href, "_blank"); });
+        }).catch(function () { window.open(btn.href, "_blank"); });
+      });
+    })();
+  </script>
 </body>
 </html>

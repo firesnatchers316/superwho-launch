@@ -1,0 +1,47 @@
+name: Materialize Rosa timesheet image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rosa-5ea120co9o32/assets/*.b64"
+      - ".github/workflows/materialize-rosa-timesheet.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Decode b64 images into PNG files
+        run: |
+          set -euo pipefail
+          changed=0
+          for b64 in rosa-5ea120co9o32/assets/*.png.b64; do
+            [ -f "$b64" ] || continue
+            out="${b64%.b64}"
+            tmp="${out}.tmp"
+            base64 -d "$b64" > "$tmp"
+            if [ ! -f "$out" ] || ! cmp -s "$tmp" "$out"; then
+              mv "$tmp" "$out"
+              echo "updated $out"
+              changed=1
+            else
+              rm -f "$tmp"
+              echo "unchanged $out"
+            fi
+          done
+          if [ "$changed" = "0" ]; then
+            echo "Binaries already match the committed .b64 files"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rosa-5ea120co9o32/assets/*.png
+          git commit -m "Materialize Rosa timesheet PNG from b64"
+          git push
