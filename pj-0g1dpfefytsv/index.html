@@ -1014,25 +1014,6 @@
       <p class="due" id="flLocked" hidden></p>
     </div>
 
-    <div class="card" id="launch">
-      <div class="count-head">
-        <p class="kicker" style="margin:0">Countdown</p>
-        <h2>Your Smart Page</h2>
-      </div>
-      <div class="ticks" aria-hidden="true">
-        <div class="tick"><div class="tick-num" id="d">00</div><div class="tick-label">Days</div></div>
-        <div class="tick"><div class="tick-num" id="h">00</div><div class="tick-label">Hours</div></div>
-        <div class="tick"><div class="tick-num" id="m">00</div><div class="tick-label">Mins</div></div>
-        <div class="tick"><div class="tick-num" id="s">00</div><div class="tick-label">Secs</div></div>
-      </div>
-      <p class="sr-only" id="countLive" aria-live="polite"></p>
-      <p class="target">
-        <strong>Your first look opens</strong>
-        <span class="target-date">Wednesday, November 25, 2026</span>
-        <span class="target-time">9:00 AM ET</span>
-      </p>
-    </div>
-
     <div class="card" id="gets">
       <p class="kicker amber">What it does for you</p>
       <h2>Built around what you told us</h2>
@@ -1048,16 +1029,16 @@
     <div class="card" id="where" tabindex="-1">
       <div class="where-head">
         <p class="kicker green" style="margin:0">Where we stand</p>
-        <span class="where-updated" id="whereUpdated">Updated Tue, Nov 24 · 4:22 PM ET</span>
+        <span class="where-updated" id="whereUpdated">Updated Fri, Nov 27 · 8:27 AM ET</span>
       </div>
-      <h2 id="whereNow">Now: Your first look is built</h2>
+      <h2 id="whereNow">Now: Your first look is ready for your feedback</h2>
       <div class="meter" aria-hidden="true"><i id="whereMeter" style="width:75%"></i></div>
       <ol class="steps" id="whereSteps">
         <li class="step done"><span class="dot" aria-hidden="true">✓</span><div><div class="step-when">From you · Fri, Nov 20 · 9:00 AM ET</div><h3>Your answers</h3><p>Simple, clean and easy to use. Booking that shows your real availability. Built for corporate clients. Your photo and video work up front. Your reviews in one place.</p></div></li>
         <li class="step done"><span class="dot" aria-hidden="true">✓</span><div><div class="step-when">From you · Fri, Nov 20 · 8:54 AM ET</div><h3>Your gallery link</h3><p>Your SmugMug portraits gallery. No photo uploads yet, and we still need a photo of you.</p></div></li>
         <li class="step done"><span class="dot" aria-hidden="true">✓</span><div><div class="step-when">By us · Thu, Nov 19</div><h3>Your brand</h3><p>We pulled the Agostini wordmark, the black-and-white look and the city photo from pjagostini.com. Nothing for you to send.</p></div></li>
         <li class="step done"><span class="dot" aria-hidden="true">✓</span><div><div class="step-when">By us · Tue, Nov 24</div><h3>Your first look, built</h3><p>Built around corporate, medical and dental, and restaurant clients, with your gallery photos and booking up front. Spots waiting on you are clearly marked.</p></div></li>
-        <li class="step now"><span class="dot" aria-hidden="true">5</span><div><div class="step-when">By us · Wed, Nov 25 · 9:00 AM ET</div><h3>Your first look</h3><p>Opens Wednesday at 9:00 AM ET. Tap around your draft and tell us what to change. Your site stays as it is. Nothing goes live until you say so.</p><p class="due" data-due="2026-11-25T09:00:00-05:00">Due Wed, Nov 25 · 9:00 AM ET</p></div></li>
+        <li class="step done"><span class="dot" aria-hidden="true">✓</span><div><div class="step-when">By us · Wed, Nov 25 · 9:00 AM ET</div><h3>Your first look</h3><p>Opened Wednesday at 9:00 AM ET. Tap around your draft and tell us what to change. Your site stays as it is. Nothing goes live until you say so.</p></div></li>
         <li class="step later"><span class="dot" aria-hidden="true">6</span><div><div class="step-when">You decide · No date yet</div><h3>Live, then sharper</h3><p>When you say go, it goes live. Real visits then show what people came for, and the page keeps improving.</p></div></li>
       </ol>
     </div>
@@ -1242,8 +1223,6 @@
 
   <script>
 (function () {
-      // Countdown target (one constant): Wednesday 2026-11-25T09:00-05:00
-      var TARGET = new Date("2026-11-25T09:00:00-05:00");
       var EMAIL = "";
       var NEEDS_KEY = "pj-launch-needs";
       var QUESTIONS_KEY = "pj-splash-questions";
@@ -1433,35 +1412,6 @@
         el._t = setTimeout(function () { el.textContent = ""; }, 2500);
       }
 
-      function pad(n) {
-        n = Math.max(0, n);
-        return (n < 10 ? "0" : "") + n;
-      }
-
-      (function countdown() {
-        var dEl = $("d"), hEl = $("h"), mEl = $("m"), sEl = $("s"), live = $("countLive");
-        var lastSpoken = "";
-        function tick() {
-          var diff = TARGET.getTime() - Date.now();
-          if (diff < 0) diff = 0;
-          var sec = Math.floor(diff / 1000);
-          var days = Math.floor(sec / 86400); sec -= days * 86400;
-          var hours = Math.floor(sec / 3600); sec -= hours * 3600;
-          var mins = Math.floor(sec / 60); sec -= mins * 60;
-          dEl.textContent = pad(days);
-          hEl.textContent = pad(hours);
-          mEl.textContent = pad(mins);
-          sEl.textContent = pad(sec);
-          var spoken = days + " days, " + hours + " hours, " + mins + " minutes remaining until your first look opens on Wednesday, November 25, 2026, 9:00 AM ET.";
-          if (diff === 0) spoken = "Your first look is open.";
-          if (spoken !== lastSpoken && (lastSpoken === "" || sec === 0)) {
-            live.textContent = spoken;
-            lastSpoken = spoken;
-          }
-        }
-        tick();
-        setInterval(tick, 1000);
-      })();
 
       document.querySelectorAll(".js-copy").forEach(function (btn) {
         btn.addEventListener("click", function () {
