@@ -1407,7 +1407,7 @@
     #home-type-panel { margin-top: 12px; }
     #home-type-panel .primary { width: 100%; margin-top: 10px; }
   
-    /* —— Latest timesheet card (Dec 13–19, 2026) —— */
+    /* —— Latest timesheet card (Dec 20–26, 2026) —— */
     .latest-sheet {
       width: 100%;
       margin: 0 0 16px;
@@ -1678,19 +1678,29 @@
 
       <section class="latest-sheet" id="latest-timesheet" aria-labelledby="latest-timesheet-title">
         <span class="latest-sheet-badge">New</span>
-        <h2 id="latest-timesheet-title">Your Latest Timesheet (Dec 13–19, 2026)</h2>
-        <p class="latest-sheet-sub">11.50 hours • $299.00 • Ready for Dr. Gina</p>
-        <a class="latest-sheet-frame" href="assets/Rosa-Timesheet-Dec-13-19-2026.png" target="_blank" rel="noopener" aria-label="Open your full timesheet picture">
-          <img id="latest-timesheet-img" src="assets/Rosa-Timesheet-Dec-13-19-2026.png" alt="Rosa’s weekly timesheet for December 13 to 19, 2026: 11.50 hours, $299.00, Pending." width="3084" height="1779">
+        <h2 id="latest-timesheet-title">Your Latest Timesheet (Dec 20–26, 2026)</h2>
+        <p class="latest-sheet-sub">12.17 hours • $316.42 • Ready for Dr. Gina</p>
+        <a class="latest-sheet-frame" href="assets/Rosa-Timesheet-Dec-20-26-2026.png" target="_blank" rel="noopener" aria-label="Open your full timesheet picture">
+          <img id="latest-timesheet-img" src="assets/Rosa-Timesheet-Dec-20-26-2026.png" alt="Rosa’s weekly timesheet for December 20 to 26, 2026: 12.17 hours, $316.42, Pending." width="3084" height="1779">
         </a>
+        <p class="latest-sheet-hint">Now simply save to Photos. Tap to save.</p>
         <p class="latest-sheet-hint">Swipe the picture sideways to see it all. You can also press and hold the picture, then tap Save to Photos.</p>
-        <a class="latest-download" id="latest-download-btn" href="assets/Rosa-Timesheet-Dec-13-19-2026.png" download="Rosa-Timesheet-Dec-13-19-2026.png">
+        <a class="latest-download" id="latest-download-btn" href="assets/Rosa-Timesheet-Dec-20-26-2026.png" download="Rosa-Timesheet-Dec-20-26-2026.png">
           <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
-          <span>Download Screenshot</span>
+          <span>Save to Photos</span>
         </a>
-        <a class="latest-open" id="latest-open-link" href="assets/Rosa-Timesheet-Dec-13-19-2026.png" target="_blank" rel="noopener">Open full picture</a>
+        <a class="latest-open" id="latest-open-link" href="assets/Rosa-Timesheet-Dec-20-26-2026.png" target="_blank" rel="noopener">Open full picture</a>
         <p class="latest-sheet-status" id="latest-download-status" role="status" hidden></p>
         <p class="latest-sheet-note">Then send it to Dr. Gina, just like you always do.</p>
+      </section>
+
+      <section class="latest-sheet" id="prior-timesheet-dec-13-19" aria-labelledby="prior-timesheet-dec-13-19-title">
+        <h2 id="prior-timesheet-dec-13-19-title">Last Week’s Timesheet (Dec 13–19, 2026)</h2>
+        <p class="latest-sheet-sub">11.50 hours • $299.00</p>
+        <a class="latest-sheet-frame" href="assets/Rosa-Timesheet-Dec-13-19-2026.png" target="_blank" rel="noopener" aria-label="Open last week’s full timesheet picture">
+          <img src="assets/Rosa-Timesheet-Dec-13-19-2026.png" alt="Rosa’s weekly timesheet for December 13 to 19, 2026: 11.50 hours, $299.00, Pending." width="3084" height="1779" loading="lazy">
+        </a>
+        <a class="latest-open" href="assets/Rosa-Timesheet-Dec-13-19-2026.png" download="Rosa-Timesheet-Dec-13-19-2026.png">Save last week’s picture</a>
       </section>
       <div class="tiles">
         <button class="tile" type="button" id="tile-timesheet">
@@ -3566,13 +3576,13 @@
 
   <script>
     (function () {
-      // Latest timesheet (Dec 13–19, 2026): iPhone-friendly save. Uses the phone's share sheet
+      // Latest timesheet (Dec 20–26, 2026): iPhone-friendly save. Uses the phone's share sheet
       // (Save Image / Save to Files) when available; otherwise the plain download link works as is.
       var btn = document.getElementById("latest-download-btn");
       var img = document.getElementById("latest-timesheet-img");
       var status = document.getElementById("latest-download-status");
       if (!btn || !img) return;
-      var NAME = "Rosa-Timesheet-Dec-13-19-2026.png";
+      var NAME = "Rosa-Timesheet-Dec-20-26-2026.png";
       var ua = navigator.userAgent || "";
       var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       function say(msg) { if (status) { status.textContent = msg; status.hidden = !msg; } }
