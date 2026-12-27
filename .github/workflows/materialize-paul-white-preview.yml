@@ -26,6 +26,9 @@ jobs:
           changed=0
           for b64 in "$DIR"/*.b64; do
             [ -f "$b64" ] || continue
+            case "$b64" in
+              *.part[0-9][0-9].b64) continue ;;
+            esac
             out="${b64%.b64}"
             tmp="${out}.tmp"
             base64 -d "$b64" > "$tmp"
@@ -38,6 +41,21 @@ jobs:
               echo "unchanged $out"
             fi
           done
+          if [ -f "$DIR/doc-16-sit-listen-watch.part01.b64" ] && [ -f "$DIR/doc-16-sit-listen-watch.part02.b64" ] && [ -f "$DIR/doc-16-sit-listen-watch.part03.b64" ]; then
+            base64 -d "$DIR/doc-16-sit-listen-watch.part01.b64" > "$DIR/doc-16.p1"
+            base64 -d "$DIR/doc-16-sit-listen-watch.part02.b64" > "$DIR/doc-16.p2"
+            base64 -d "$DIR/doc-16-sit-listen-watch.part03.b64" > "$DIR/doc-16.p3"
+            cat "$DIR/doc-16.p1" "$DIR/doc-16.p2" "$DIR/doc-16.p3" > "$DIR/doc-16-sit-listen-watch.mp3.tmp"
+            rm -f "$DIR/doc-16.p1" "$DIR/doc-16.p2" "$DIR/doc-16.p3"
+            if [ ! -f "$DIR/doc-16-sit-listen-watch.mp3" ] || ! cmp -s "$DIR/doc-16-sit-listen-watch.mp3.tmp" "$DIR/doc-16-sit-listen-watch.mp3"; then
+              mv "$DIR/doc-16-sit-listen-watch.mp3.tmp" "$DIR/doc-16-sit-listen-watch.mp3"
+              echo "materialized doc-16-sit-listen-watch.mp3 from parts"
+              changed=1
+            else
+              rm -f "$DIR/doc-16-sit-listen-watch.mp3.tmp"
+              echo "doc-16 already matches parts"
+            fi
+          fi
           if [ -f "$DIR/full-55min.part09" ]; then
             cat "$DIR"/full-55min.part* | base64 -d > "$DIR/paul-white-full-55min-talk.mp3"
             git rm -f --ignore-unmatch "$DIR"/full-55min.part* || true
@@ -45,6 +63,26 @@ jobs:
             echo "materialized paul-white-full-55min-talk.mp3"
             changed=1
           fi
+          for old in \
+            doc-00-intro \
+            doc-01-eighteen-inches \
+            doc-02-jesus-in-the-house \
+            doc-03-the-airfield \
+            doc-04-surrender-and-lives-saved \
+            doc-05-miracle-heart \
+            doc-06-airplane-returns \
+            doc-07-letting-go \
+            doc-08-sit-listen-watch
+          do
+            for ext in mp3 mp3.b64; do
+              if [ -e "$DIR/$old.$ext" ]; then
+                git rm -f --ignore-unmatch "$DIR/$old.$ext" || true
+                rm -f "$DIR/$old.$ext"
+                echo "removed superseded $old.$ext"
+                changed=1
+              fi
+            done
+          done
           if [ "$changed" = "0" ]; then
             echo "Binaries already match the committed .b64 files"
             exit 0
