@@ -3,220 +3,277 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0B0B0B">
-  <meta name="color-scheme" content="dark">
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="description" content="A private page to write Jim a note. He and his team will get it right away.">
-  <title>Reply to Jim</title>
+  <meta name="theme-color" content="#0E1A2B">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Private Bayside safety dashboard prepared for Stan Perkins. For James Graham's review before sharing.">
+  <title>Bayside Safety Dashboard · Stan Perkins</title>
   <style>
     :root {
-      --navy: #0B0B0B;
-      --card: #1A1612;
-      --ink: #F7F1E8;
-      --muted: #B8ADA0;
-      --cyan: #E8E8E8;
-      --green: #22C55E;
-      --green-ink: #0B0B0B;
-      --amber: #FBBF24;
-      --line: #2C2C2C;
-      --cream: #F7F1E8;
-      --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --bg: #F4F6F8;
+      --navy: #0E1A2B;
+      --navy-2: #17304F;
+      --ink: #142033;
+      --muted: #5C6B7E;
+      --line: #E1E6EC;
+      --card: #FFFFFF;
+      --gold: #C8963E;
+      --green: #1F8A4C;
+      --green-bg: #E7F6ED;
+      --amber: #B26A00;
+      --amber-bg: #FFF4E0;
+      --red: #B42318;
+      --red-bg: #FDECEA;
+      --blue: #1D4E89;
+      --blue-bg: #E8F0FA;
+      --slate-bg: #EEF1F4;
+      --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-      --safe-t: env(safe-area-inset-top, 0px);
-      --safe-b: env(safe-area-inset-bottom, 0px);
-      --safe-l: env(safe-area-inset-left, 0px);
-      --safe-r: env(safe-area-inset-right, 0px);
     }
     * { box-sizing: border-box; }
-    html, body {
+    html { scroll-behavior: smooth; }
+    body {
       margin: 0;
-      padding: 0;
-      background: var(--navy);
+      background: var(--bg);
       color: var(--ink);
-      min-height: 100%;
       font-family: var(--sans);
+      line-height: 1.5;
       -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
     }
-    body { min-height: 100svh; overflow-x: hidden; }
-    button, textarea, input, label { font-family: inherit; }
-    button {
-      -webkit-tap-highlight-color: transparent;
-      cursor: pointer;
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 48px; }
+    header.top {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #F7F1E8;
+      padding: 22px 0 26px;
     }
-    .app {
-      max-width: 430px;
-      margin: 0 auto;
-      padding-top: max(20px, var(--safe-t));
-      padding-left: max(22px, var(--safe-l));
-      padding-right: max(22px, var(--safe-r));
-      padding-bottom: max(36px, var(--safe-b));
-    }
-    .wordmark {
+    header.top .wrap { padding-bottom: 0; }
+    .eyebrow {
       font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 2px;
+      font-size: 11px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
-      color: var(--cyan);
-      margin: 8px 0 18px;
-    }
-
-    .sw-name,
-    .wordmark .sw-name,
-    .brand .sw-name,
-    .welcome-brand .sw-name {
-      text-transform: none;
-      font-variant: small-caps;
-      font-variant-caps: small-caps;
-    }
-    h1 {
-      font-size: 36px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin: 0 0 10px;
-    }
-    .intro {
-      margin: 0 0 22px;
-      font-size: 18px;
-      line-height: 1.4;
-      color: var(--muted);
-    }
-    label.field-label {
-      display: block;
-      font-size: 15px;
-      font-weight: 600;
+      color: #E4C27A;
       margin: 0 0 8px;
     }
-    textarea {
-      width: 100%;
-      min-height: 160px;
-      resize: vertical;
-      background: var(--card);
-      color: var(--ink);
+    header.top h1 {
+      margin: 0 0 6px;
+      font-size: clamp(26px, 5vw, 38px);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+    header.top .sub { margin: 0; color: #C9D3DF; font-size: 16px; }
+    .banner {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(228, 194, 122, 0.55);
+      color: #F3DDA8;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    nav.jump {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    nav.jump a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--navy);
+      background: #fff;
       border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    section.block { margin-top: 22px; }
+    .block h2 {
+      margin: 0 0 4px;
+      font-size: clamp(22px, 3.4vw, 28px);
+      letter-spacing: -0.02em;
+    }
+    .lede { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+    .grid { display: grid; gap: 12px; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(14, 26, 43, 0.04);
+    }
+    .kpi .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .kpi .num {
+      font-size: 32px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+    .kpi .note { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .two { grid-template-columns: 1fr; }
+    h3 { margin: 0 0 10px; font-size: 17px; }
+    ul.clean { margin: 0; padding: 0; list-style: none; }
+    ul.clean li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 0;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+    }
+    ul.clean li:first-child { border-top: 0; padding-top: 0; }
+    .dot {
+      flex: 0 0 auto;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      margin-top: 6px;
+    }
+    .dot.done { background: var(--green); }
+    .dot.wait { background: var(--amber); }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border-radius: 999px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+    .pill.secure { background: var(--green-bg); color: var(--green); }
+    .pill.fixes { background: var(--amber-bg); color: var(--amber); }
+    .pill.open { background: var(--red-bg); color: var(--red); }
+    .pill.none { background: var(--slate-bg); color: #475569; }
+    .pill.sent { background: var(--blue-bg); color: var(--blue); }
+    .campuses { grid-template-columns: 1fr; }
+    .campus .head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+    .campus h3 { margin: 0; font-size: 18px; }
+    .campus p { margin: 0; font-size: 15px; color: #243244; }
+    .campus .meta { margin-top: 8px; color: var(--muted); font-size: 13px; }
+    details.doors { margin-top: 10px; }
+    details.doors summary {
+      cursor: pointer;
+      font-weight: 650;
+      color: var(--navy-2);
+      font-size: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .updates { margin: 0; padding-left: 18px; }
+    .updates li { margin: 0 0 8px; font-size: 15px; }
+    .checks { margin: 0; padding: 0; list-style: none; counter-reset: item; }
+    .checks li {
+      counter-increment: item;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .checks li:first-child { border-top: 0; }
+    .checks label { display: contents; cursor: pointer; }
+    .checks input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); }
+    .checks .t { font-weight: 700; }
+    .checks .d { display: block; color: #334155; font-size: 14px; margin-top: 2px; }
+    .checks li.checked .t, .checks li.checked .d { text-decoration: line-through; color: var(--muted); }
+    .progress-line { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+    .bars { display: grid; gap: 8px; }
+    .bar-row { display: grid; grid-template-columns: minmax(92px, 150px) 1fr 42px; gap: 8px; align-items: center; font-size: 14px; }
+    .track { background: #E7ECF1; border-radius: 999px; height: 10px; overflow: hidden; }
+    .fill { height: 100%; background: var(--navy-2); border-radius: 999px; }
+    .fill.gold { background: var(--gold); }
+    .statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .smallnote { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+    .confirm { margin: 8px 0 0; padding-left: 18px; }
+    .confirm li { margin: 0 0 6px; font-size: 14px; }
+
+    /* Talk to us — existing reply form, scoped so dashboard styles stay intact */
+    #talk .reply-panel {
+      background: #1A1612;
+      color: #F7F1E8;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 20px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.12), 0 0 24px rgba(251, 191, 36, 0.16);
+    }
+    #talk .talk-heading {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      color: #F7F1E8;
+    }
+    #talk .intro { margin: 0 0 16px; font-size: 16px; line-height: 1.4; color: #B8ADA0; }
+    #talk label.field-label { display: block; font-size: 15px; font-weight: 600; margin: 0 0 8px; color: #F7F1E8; }
+    #talk textarea {
+      width: 100%;
+      min-height: 140px;
+      resize: vertical;
+      background: #0B0B0B;
+      color: #F7F1E8;
+      border: 1px solid #2C2C2C;
       border-radius: 14px;
       padding: 14px 16px;
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1.4;
       outline: none;
+      font-family: inherit;
     }
-    textarea:focus { border-color: var(--amber); }
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .primary, .secondary {
+    #talk textarea:focus { border-color: #FBBF24; }
+    #talk .actions { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+    #talk .primary, #talk .secondary {
       width: 100%;
-      min-height: 56px;
+      min-height: 54px;
       border-radius: 16px;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: -0.02em;
       padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
+      font-family: inherit;
+      cursor: pointer;
     }
-    .primary {
-      border: 0;
-      background: var(--cream);
-      color: var(--navy);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
+    #talk .primary { border: 0; background: #F7F1E8; color: #0B0B0B; }
+    #talk .primary.is-good { background: #22C55E; color: #0B0B0B; }
+    #talk .secondary { border: 2px solid #F7F1E8; background: transparent; color: #F7F1E8; }
+    #talk .primary:disabled, #talk .secondary:disabled { opacity: 0.6; cursor: default; }
+    #talk .upload-btn { cursor: pointer; }
+    #talk #photo-input, #talk #follow-photo {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0);
     }
-    .primary:active { transform: scale(0.98); }
-    .primary.is-good { background: var(--green); color: var(--green-ink); }
-    .secondary {
-      border: 2px solid var(--cream);
-      background: transparent;
-      color: var(--cream);
-    }
-    .secondary:active { background: #221e1a; }
-    .primary:disabled, .secondary:disabled { opacity: 0.6; cursor: default; transform: none; }
-    .upload-btn { cursor: pointer; }
-    #photo-input,
-    #follow-photo {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-    }
-
-    .reply-panel {
-      background: var(--card);
-      border: 1px solid rgba(251, 191, 36, 0.28);
-      border-radius: 20px;
-      padding: 20px 18px 22px;
-      margin: 0 0 8px;
-      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.12), 0 0 24px rgba(251, 191, 36, 0.18);
-      animation: replyGlow 3.5s ease-in-out infinite;
-    }
-    .talk-heading {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin: 0 0 14px;
-    }
-    @keyframes replyGlow {
-      0%, 100% {
-        box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.10), 0 0 16px rgba(251, 191, 36, 0.10);
-      }
-      50% {
-        box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.22), 0 0 36px rgba(251, 191, 36, 0.28);
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reply-panel {
-        animation: none;
-        box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.16), 0 0 24px rgba(251, 191, 36, 0.20);
-      }
-    }
-    @media (min-width: 768px) {
-      .app { max-width: 520px; }
-    }
-    .previews {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .previews[hidden], [hidden] { display: none !important; }
-    .previews img {
-      width: 64px;
-      height: 64px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      display: block;
-    }
-    .hint {
-      margin: 12px 0 0;
-      font-size: 15px;
-      line-height: 1.4;
-      color: var(--muted);
-      text-align: center;
-    }
-    .hint.is-error { color: var(--amber); }
-    .receipt {
-      background: var(--card);
-      border: 1px solid var(--line);
+    #talk .previews { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    #talk [hidden] { display: none !important; }
+    #talk .previews img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid #2C2C2C; display: block; }
+    #talk .hint { margin: 12px 0 0; font-size: 15px; line-height: 1.4; color: #B8ADA0; text-align: center; }
+    #talk .hint.is-error { color: #FBBF24; }
+    #talk .receipt {
+      background: #0B0B0B;
+      border: 1px solid #2C2C2C;
       border-radius: 16px;
       padding: 18px 16px 16px;
       margin: 0 0 18px;
     }
-    .status-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 12px;
-    }
-    .pill {
+    #talk .status-row { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+    #talk .pill {
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 600;
@@ -226,153 +283,381 @@
       border-radius: 999px;
       border: 1px solid rgba(251, 191, 36, 0.45);
       background: rgba(251, 191, 36, 0.1);
-      color: var(--amber);
+      color: #FBBF24;
     }
-    .pill.is-working {
-      border-color: rgba(232, 232, 232, 0.35);
-      background: rgba(232, 232, 232, 0.08);
-      color: var(--cyan);
-    }
-    .pill.is-answered {
-      border-color: rgba(34, 197, 94, 0.45);
-      background: rgba(34, 197, 94, 0.12);
-      color: #86efac;
-    }
-    .receipt-msg {
-      margin: 0 0 14px;
-      font-size: 18px;
-      line-height: 1.35;
-    }
-    .meta {
-      display: grid;
-      gap: 8px;
-      margin: 0;
-    }
-    .meta div {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .meta dt, .k {
+    #talk .pill.is-working { border-color: rgba(232, 232, 232, 0.35); background: rgba(232, 232, 232, 0.08); color: #E8E8E8; }
+    #talk .pill.is-answered { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.12); color: #86efac; }
+    #talk .receipt-msg { margin: 0 0 14px; font-size: 18px; line-height: 1.35; }
+    #talk .meta { display: grid; gap: 8px; margin: 0; }
+    #talk .meta div { display: flex; flex-direction: column; gap: 2px; }
+    #talk .meta dt, #talk .k {
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--muted);
+      color: #B8ADA0;
     }
-    .meta dd, .v {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.35;
-      word-break: break-word;
+    #talk .meta dd { margin: 0; font-size: 16px; line-height: 1.35; word-break: break-word; }
+    #talk .summary-card { margin-top: 16px; padding-top: 14px; border-top: 1px solid #2C2C2C; }
+    #talk .summary-card p { margin: 8px 0 0; font-size: 17px; line-height: 1.45; }
+    #talk .summary-card img { width: 100%; height: auto; border-radius: 12px; margin-top: 12px; display: block; border: 1px solid #2C2C2C; }
+    #talk .follow { margin-top: 16px; }
+    #talk .follow textarea { min-height: 110px; }
+    #talk .checked { margin: 10px 0 0; font-size: 13px; color: #8a8178; }
+    #talk h1.reply-title { font-size: 28px; margin: 0 0 8px; color: #F7F1E8; letter-spacing: -0.03em; }
+    #talk .new-note { margin-top: 16px; }
+    footer.pagefoot { margin-top: 28px; color: var(--muted); font-size: 13px; text-align: center; }
+
+    @media (min-width: 760px) {
+      .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .two { grid-template-columns: 1fr 1fr; }
+      .campuses { grid-template-columns: 1fr 1fr; }
+      .statgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      #talk .actions { grid-template-columns: 1fr 1fr; }
     }
-    .summary-card {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-    .summary-card p {
-      margin: 8px 0 0;
-      font-size: 17px;
-      line-height: 1.45;
-    }
-    .summary-card img {
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      margin-top: 12px;
-      display: block;
-      border: 1px solid var(--line);
-    }
-    .follow {
-      margin-top: 20px;
-    }
-    .follow textarea { min-height: 110px; }
-    .follow .actions { margin-top: 14px; }
-    .follow .primary, .follow .secondary { margin-top: 0; }
-    .footer {
-      margin: 28px 0 8px;
-      font-size: 14px;
-      line-height: 1.45;
-      color: #8a8178;
-      text-align: center;
-    }
-    .checked {
-      margin: 10px 0 0;
-      font-size: 13px;
-      color: #8a8178;
+    @media (max-width: 420px) {
+      .bar-row { grid-template-columns: 84px 1fr 36px; font-size: 13px; }
+      table { font-size: 13px; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <p class="wordmark"><span class="sw-name">SuperWho</span></p>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">SuperWho · Private review copy</p>
+      <h1>Bayside Safety Dashboard</h1>
+      <p class="sub">Prepared for Stan Perkins · Updated December 28, 2026</p>
+      <span class="banner">Private draft for James to review — not shared with Stan yet</span>
+    </div>
+  </header>
 
-    <section id="compose">
-      <h1>Reply to Jim</h1>
-      <p class="intro">Hi Stan — write Jim a note here, and add a photo if you want. He and his team will get it right away.</p>
-      <div class="reply-panel">
-        <h2 class="talk-heading">Talk to us here</h2>
-        <form id="compose-form" novalidate>
-          <label class="field-label" for="note">Your note</label>
-          <textarea id="note" name="note" rows="6" placeholder="Type your message…" autocomplete="off"></textarea>
-          <div class="previews" id="previews" hidden></div>
-          <input id="photo-input" type="file" accept="image/*" capture="environment">
-          <div class="actions">
-            <label class="secondary upload-btn" for="photo-input">Add a photo</label>
-            <button class="primary" type="submit" id="send-btn">Send</button>
-          </div>
-          <p class="hint" id="compose-hint" hidden></p>
-        </form>
+  <div class="wrap">
+    <nav class="jump" aria-label="Dashboard sections">
+      <a href="#overview">Overview</a>
+      <a href="#doors">Door locks</a>
+      <a href="#sop">XII SOP</a>
+      <a href="#signal">Signal health</a>
+      <a href="#talk">Talk to us</a>
+    </nav>
+
+    <section class="block" id="overview">
+      <h2>Done vs. pending</h2>
+      <p class="lede">A quick read of where the safety work stands as of December 28, 2026.</p>
+      <div class="grid kpis">
+        <div class="card kpi"><div class="label">Door replies</div><div class="num">6 / 8</div><p class="note">Campuses replied by November 2</p></div>
+        <div class="card kpi"><div class="label">XII SOP</div><div class="num">Sent</div><p class="note">Updated draft emailed December 28</p></div>
+        <div class="card kpi"><div class="label">SOP open items</div><div class="num">11</div><p class="note">Leadership actions still to check off</p></div>
+        <div class="card kpi"><div class="label">Still waiting</div><div class="num">2</div><p class="note">Hardee and Fruitville door replies</p></div>
+      </div>
+      <div class="grid two" style="margin-top:12px">
+        <div class="card">
+          <h3>Done</h3>
+          <ul class="clean">
+            <li><span class="dot done"></span><span>Campus door-lock inventory collected from 6 of 8 campuses and summarized below, by campus only.</span></li>
+            <li><span class="dot done"></span><span>XII Conference Safety/Security &amp; E-Care SOP updated from all 30 marked-up pages plus the 13-page August 9 Event Operations Review.</span></li>
+            <li><span class="dot done"></span><span>Updated SOP PDF (<em>Bayside-XII-Conference-SOP-Updated.pdf</em>) emailed to Stan on December 28, 2026, with the door-lock summary.</span></li>
+            <li><span class="dot done"></span><span>Signal communication health reviewed as aggregate totals only, September 25 – November 18, 2026.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Pending</h3>
+          <ul class="clean">
+            <li><span class="dot wait"></span><span>Hardee and Fruitville have not replied to the October 21 door inventory request or the October 28 follow-up.</span></li>
+            <li><span class="dot wait"></span><span>Open door items: Lakewood Ranch hardware fixes, Bee Ridge doors that cannot be secured, Bayshore Hub doors with no lock, West Bradenton strap request, and Palmetto interior doors.</span></li>
+            <li><span class="dot wait"></span><span>11 open leadership action items on the XII Conference SOP, plus 5 quick markup confirmations.</span></li>
+            <li><span class="dot wait"></span><span>No later email on file confirms which reported door issues have since been repaired.</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section id="receipt" hidden>
-      <h1>Reply to Jim</h1>
-      <div class="receipt">
-        <div class="status-row">
-          <span class="pill" id="status-pill">Received</span>
-        </div>
-        <p class="receipt-msg" id="receipt-msg">Received — Jim's team will answer shortly.</p>
-        <dl class="meta">
-          <div>
-            <dt>Reference</dt>
-            <dd id="ref-id"></dd>
-          </div>
-          <div>
-            <dt>Received</dt>
-            <dd id="ref-time"></dd>
-          </div>
-        </dl>
-        <div class="summary-card" id="answer" hidden>
-          <div class="k">Jim's reply</div>
-          <p id="answer-text"></p>
-          <img id="answer-image" alt="An update for you." hidden>
-        </div>
-        <p class="checked" id="checked" hidden></p>
-      </div>
+    <section class="block" id="doors">
+      <h2>Campus door-lock inventory</h2>
+      <p class="lede">6 of 8 campuses replied. Status is shown by campus, with counts only. Source: replies to the October 21, 2026 inventory request and the October 28 follow-up.</p>
+      <div class="grid campuses">
+        <article class="card campus">
+          <div class="head"><h3>Lakewood Ranch</h3><span class="pill fixes">Needs fixes</span></div>
+          <p>13 locations reported: 22 doors plus 1 set needing lock or hardware fixes. The reply does not say how many doors are in that set.</p>
+          <p class="meta">Reported October 21, 2026. No later confirmation that the work is complete.</p>
+          <details class="doors">
+            <summary>Show the 13 locations</summary>
+            <table>
+              <thead><tr><th>Location</th><th>Qty</th><th>Issue as reported</th></tr></thead>
+              <tbody>
+                <tr><td>Youth Backstage (College hallway)</td><td>1 door</td><td>Lock needs to be flipped, or another solution to be determined</td></tr>
+                <tr><td>Bayside College</td><td>2 doors</td><td>Panic bar</td></tr>
+                <tr><td>Kids Theater 2</td><td>2 doors</td><td>Panic bar</td></tr>
+                <tr><td>Backlot Door to Theater 1</td><td>1 set</td><td>Needs to be repaired to lock</td></tr>
+                <tr><td>Community Room</td><td>2 doors</td><td>Needs a lock</td></tr>
+                <tr><td>Future Kitchen</td><td>4 doors</td><td>Better locks</td></tr>
+                <tr><td>Green Room from Aud</td><td>2 doors</td><td>Needs a way to lock</td></tr>
+                <tr><td>Backstage Ramp Door</td><td>1 door</td><td>Needs a lock</td></tr>
+                <tr><td>Backstage Door</td><td>1 door</td><td>Needs a lock</td></tr>
+                <tr><td>Platform Door</td><td>2 doors</td><td>1 deadbolt; 1 panic bar</td></tr>
+                <tr><td>Volunteer Central</td><td>1 door</td><td>Possible child-lock solution</td></tr>
+                <tr><td>Prayer Room</td><td>1 door</td><td>Possible child-lock solution</td></tr>
+                <tr><td>Meeting Place</td><td>3 doors</td><td>Needs a lock or a better solution</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </article>
 
-      <div class="follow reply-panel" id="follow" hidden>
-        <h2 class="talk-heading">Talk to us here</h2>
-        <label class="field-label" for="follow-note">Send a follow-up</label>
-        <textarea id="follow-note" rows="4" placeholder="Add a note or ask Jim to change something…"></textarea>
-        <div class="previews" id="follow-previews" hidden></div>
-        <input id="follow-photo" type="file" accept="image/*">
-        <div class="actions">
-          <label class="secondary upload-btn" for="follow-photo">Add a photo</label>
-          <button class="primary" type="button" id="follow-btn">Send follow-up</button>
-          <button class="secondary" type="button" id="good-btn" hidden>Looks good</button>
-        </div>
-        <p class="hint" id="follow-hint" hidden></p>
-      </div>
+        <article class="card campus">
+          <div class="head"><h3>Bee Ridge</h3><span class="pill open">Cannot secure</span></div>
+          <p>10 doors reported that cannot currently be secured: 8 auditorium doors and 2 youth-auditorium doors.</p>
+          <p class="meta">Replied November 2, 2026. The hardware problem itself was not described.</p>
+        </article>
 
-      <button class="secondary" type="button" id="new-btn" style="margin-top:16px">Start a new note</button>
+        <article class="card campus">
+          <div class="head"><h3>Bayshore</h3><span class="pill open">Cannot secure</span></div>
+          <p>Hub doors used by Youth have no lock at all. The room-by-room inventory is still incomplete.</p>
+          <p class="meta">Partial findings October 28, 2026. Hub door quantity was not stated.</p>
+        </article>
+
+        <article class="card campus">
+          <div class="head"><h3>West Bradenton</h3><span class="pill secure">Secure + upgrade</span></div>
+          <p>All doors can be locked down. Velcro straps were requested for 10 glass doors: 8 exterior and 2 interior.</p>
+          <p class="meta">Replied October 27, 2026. Strap delivery is not confirmed in the mail.</p>
+        </article>
+
+        <article class="card campus">
+          <div class="head"><h3>Palmetto</h3><span class="pill secure">Exterior secure</span></div>
+          <p>Exterior doors confirmed lockable. Interior-door status was not stated.</p>
+          <p class="meta">Replied October 28, 2026. The exterior confirmation was qualified as “as far as I am aware.”</p>
+        </article>
+
+        <article class="card campus">
+          <div class="head"><h3>North River</h3><span class="pill secure">All secure</span></div>
+          <p>Confirmed all doors can be secured. No doors were reported as needing attention.</p>
+          <p class="meta">Findings replied October 22, 2026.</p>
+        </article>
+
+        <article class="card campus">
+          <div class="head"><h3>Hardee</h3><span class="pill none">No reply yet</span></div>
+          <p>No inventory reply on file after the October 21 request and the October 28 follow-up.</p>
+          <p class="meta">Location, quantity, and lock status are still missing.</p>
+        </article>
+
+        <article class="card campus">
+          <div class="head"><h3>Fruitville</h3><span class="pill none">No reply yet</span></div>
+          <p>No inventory reply on file after the October 21 request and the October 28 follow-up.</p>
+          <p class="meta">Location, quantity, and lock status are still missing.</p>
+        </article>
+      </div>
     </section>
 
-    <p class="footer">Private page · only you and Jim's team</p>
+    <section class="block" id="sop">
+      <h2>XII Conference Safety/Security &amp; E-Care SOP</h2>
+      <p class="lede">Updated December 28, 2026. <span class="pill sent">Emailed to Stan</span></p>
+      <div class="card">
+        <p style="margin-top:0">All 30 marked-up SOP pages and the 13-page August 9 Event Operations Review were reconciled. The updated draft, <em>Bayside-XII-Conference-SOP-Updated.pdf</em>, was emailed to Stan on December 28, 2026.</p>
+        <h3>Key updates applied</h3>
+        <ul class="updates">
+          <li><strong>Command / Global Event Leads.</strong> Command titles now read Global Director of Safety/Security &amp; E-Care, Global Event Safety/Security Leads, and Global Event E-Care Lead. Floating leads became “Floating &amp; Area Leads.”</li>
+          <li><strong>Signal 100.</strong> The critical-incident radio code is now “Signal 100,” following Stan’s markup and replacing the earlier “Signal 200” draft.</li>
+          <li><strong>Gates A–D.</strong> The staffing map now lists Gates A, B, C, and D.</li>
+          <li><strong>Wheelchairs + USF EMS protocol.</strong> Canvas stretcher was replaced with wheelchairs, and the SOP states that calling USF EMS is protocol.</li>
+          <li><strong>Busch Gardens Second-Day shift plan.</strong> The later-day model is Second Day: Yuengling Center morning/afternoon coverage and Busch Gardens evening/closing coverage, adjustable if event times change.</li>
+          <li><strong>4-section E-Care stations.</strong> Busch Gardens E-Care support stations are planned across 4 sections, placed where students naturally gather.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>11 open leadership action items</h3>
+        <p class="progress-line" id="check-progress">0 of 11 checked off. Checks stay on this device only.</p>
+        <ol class="checks" id="action-checks">
+          <li><label><input type="checkbox" data-item="1"><span><span class="t">1. Venue staffing maps</span><span class="d">Create and attach the USF Yuengling Center staffing/post map (Gates A–D, E-Care Hub, elevators, emergency lane, bathroom patrol zones) and the Busch Gardens 4-section operational map.</span></span></label></li>
+          <li><label><input type="checkbox" data-item="2"><span><span class="t">2. Operational playbook hard dates</span><span class="d">Set calendar deadlines for recruitment, leadership assignments, radio and equipment inventory, walkthroughs, team meetings, and SOP/map distribution.</span></span></label></li>
+          <li><label><input type="checkbox" data-item="3"><span><span class="t">3. Radio inventory, quantities, and channel plan</span><span class="d">Confirm radio count, spare earpieces, chargers, batteries, and cables, plus channel assignments and the Signal 100 briefing and practice plan.</span></span></label></li>
+          <li><label><input type="checkbox" data-item="4"><span><span class="t">4. Standardized E-Care documentation</span><span class="d">Replace the full physical notebook with a standardized incident form or digital log.</span></span></label></li>
+          <li><label><input type="checkbox" data-item="5"><span><span class="t">5. Private E-Care debriefing location</span><span class="d">Designate the private room or area at USF Yuengling Center for post-incident debriefing.</span></span></label></li>
+          <li><label><input type="checkbox" data-item="6"><span><span class="t">6. Public information / PR representative</span><span class="d">Confirm the designated conference representative before the event.</span></span></label></li>
+          <li><label><input type="checkbox" data-item="7"><span><span class="t">7. Food-break patrol shift assignments</span><span class="d">Define temporary post-shift coverage for large restrooms and lobby food waiting areas during meal releases.</span></span></label></li>
+          <li><label><input type="checkbox" data-item="8"><span><span class="t">8. Busch Gardens pre-event meeting and contacts</span><span class="d">Schedule the meeting with Busch Gardens Security and Medical, lock in reachable after-hours Security, Medical, and Backup contacts, and confirm who provides tables, coolers, cups, fans, and emergency chargers.</span></span></label></li>
+          <li><label><input type="checkbox" data-item="9"><span><span class="t">9. Busch Gardens ending time and Second-Day shifts</span><span class="d">Coordinate an earlier Busch Gardens conclusion and finalize Second-Day Yuengling Center and Busch Gardens shift times.</span></span></label></li>
+          <li><label><input type="checkbox" data-item="10"><span><span class="t">10. Student and chaperone accountability</span><span class="d">Reinforce the “in threes or more” student rule, formal chaperone handoffs, and individual parent registration/waiver emails for visiting-church groups.</span></span></label></li>
+          <li><label><input type="checkbox" data-item="11"><span><span class="t">11. Global Event E-Care Lead and cross-campus onboarding</span><span class="d">Confirm the Global Event E-Care Lead and organize the satellite pre-conference meetings.</span></span></label></li>
+        </ol>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>5 quick markup confirmations</h3>
+        <ol class="confirm">
+          <li>Confirm prose references to “Main Leads” were correctly aligned to “Global Event Leads.”</li>
+          <li>Confirm “Higher-quality radios” was intended to become “High-quality radios.”</li>
+          <li>Confirm the code reads “The code will be ‘Signal 100.’”</li>
+          <li>Confirm “notify Safety of concerning behavior,” rather than “Safety Leadership.”</li>
+          <li>Confirm whether “large public environment” should become “large open environment” to match the earlier edit.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="signal">
+      <h2>Signal communication health</h2>
+      <p class="lede">Aggregate totals only, September 25 – November 18, 2026 (54 days). No member names and no message text. Topic counts come from keyword rules and are approximate.</p>
+      <div class="grid statgrid">
+        <div class="card kpi"><div class="label">Messages</div><div class="num">735</div><p class="note">Across 10 groups</p></div>
+        <div class="card kpi"><div class="label">Reactions</div><div class="num">450</div><p class="note">Plus 48 media-only posts</p></div>
+        <div class="card kpi"><div class="label">Asks answered</div><div class="num">76 / 78</div><p class="note">Within 24 hours</p></div>
+        <div class="card kpi"><div class="label">Median first reply</div><div class="num">3.4 min</div><p class="note">90th percentile 43 minutes</p></div>
+      </div>
+
+      <div class="grid two" style="margin-top:12px">
+        <div class="card">
+          <h3>Messages by group</h3>
+          <div class="bars">
+            <div class="bar-row"><span>North River</span><div class="track"><div class="fill" style="width:100%"></div></div><span>375</span></div>
+            <div class="bar-row"><span>All-campus</span><div class="track"><div class="fill" style="width:32%"></div></div><span>121</span></div>
+            <div class="bar-row"><span>Bee Ridge</span><div class="track"><div class="fill" style="width:30%"></div></div><span>114</span></div>
+            <div class="bar-row"><span>Lakewood Ranch</span><div class="track"><div class="fill" style="width:11%"></div></div><span>40</span></div>
+            <div class="bar-row"><span>Coaches &amp; Leads</span><div class="track"><div class="fill" style="width:8%"></div></div><span>30</span></div>
+            <div class="bar-row"><span>Fruitville</span><div class="track"><div class="fill" style="width:5%"></div></div><span>19</span></div>
+            <div class="bar-row"><span>Bayshore</span><div class="track"><div class="fill" style="width:5%"></div></div><span>17</span></div>
+            <div class="bar-row"><span>Hardee</span><div class="track"><div class="fill" style="width:2%"></div></div><span>8</span></div>
+            <div class="bar-row"><span>W. Bradenton</span><div class="track"><div class="fill" style="width:2%"></div></div><span>7</span></div>
+            <div class="bar-row"><span>Palmetto</span><div class="track"><div class="fill" style="width:1%"></div></div><span>4</span></div>
+          </div>
+          <p class="smallnote">North River carried 51% of all messages. Five quieter campus groups — Fruitville, Bayshore, Hardee, West Bradenton, and Palmetto — together carried 55 messages.</p>
+        </div>
+        <div class="card">
+          <h3>What the traffic was about</h3>
+          <div class="bars">
+            <div class="bar-row"><span>Prayer &amp; fellowship</span><div class="track"><div class="fill gold" style="width:100%"></div></div><span>213</span></div>
+            <div class="bar-row"><span>Scheduling</span><div class="track"><div class="fill gold" style="width:83%"></div></div><span>176</span></div>
+            <div class="bar-row"><span>Admin</span><div class="track"><div class="fill gold" style="width:43%"></div></div><span>92</span></div>
+            <div class="bar-row"><span>Training</span><div class="track"><div class="fill gold" style="width:38%"></div></div><span>82</span></div>
+            <div class="bar-row"><span>Equipment &amp; doors</span><div class="track"><div class="fill gold" style="width:21%"></div></div><span>45</span></div>
+            <div class="bar-row"><span>Incidents &amp; safety</span><div class="track"><div class="fill gold" style="width:8%"></div></div><span>18</span></div>
+          </div>
+          <p class="smallnote">A message can count in more than one topic. 336 messages were untagged or media only.</p>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:12px">
+        <div class="card">
+          <h3>Response and coverage</h3>
+          <ul class="clean">
+            <li><span class="dot done"></span><span>50 of 78 asks got a first response within 15 minutes; 71 within 60 minutes.</span></li>
+            <li><span class="dot wait"></span><span>2 asks had no text reply within 24 hours.</span></li>
+            <li><span class="dot wait"></span><span>14 coverage-fill episodes. Median time to the first volunteer was 21.5 minutes; the 90th percentile was about 14 hours.</span></li>
+            <li><span class="dot wait"></span><span>Those episodes generated 110 scheduling messages, a median of 6 per episode, across 7 weeks.</span></li>
+            <li><span class="dot wait"></span><span>11 broadcasts were copied into groups 51 times, including 40 redundant copies. The widest single broadcast reached 9 groups.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>When traffic peaked</h3>
+          <div class="bars">
+            <div class="bar-row"><span>Mon</span><div class="track"><div class="fill" style="width:21%"></div></div><span>39</span></div>
+            <div class="bar-row"><span>Tue</span><div class="track"><div class="fill" style="width:39%"></div></div><span>72</span></div>
+            <div class="bar-row"><span>Wed</span><div class="track"><div class="fill" style="width:42%"></div></div><span>79</span></div>
+            <div class="bar-row"><span>Thu</span><div class="track"><div class="fill" style="width:78%"></div></div><span>145</span></div>
+            <div class="bar-row"><span>Fri</span><div class="track"><div class="fill" style="width:100%"></div></div><span>187</span></div>
+            <div class="bar-row"><span>Sat</span><div class="track"><div class="fill" style="width:55%"></div></div><span>103</span></div>
+            <div class="bar-row"><span>Sun</span><div class="track"><div class="fill" style="width:59%"></div></div><span>110</span></div>
+          </div>
+          <p class="smallnote">Busiest hours: 4 PM (92), 6 PM (81), and 1 PM (71). Afternoon, noon–4 PM, held 343 messages.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="talk">
+      <h2>Talk to us</h2>
+      <p class="lede">Send James and the team a note from this page. A photo can be added if it helps.</p>
+
+      <section id="compose">
+        <div class="reply-panel">
+          <h3 class="talk-heading">Talk to us here</h3>
+          <p class="intro">Hi Stan — write James a note here, and add a photo if you want. James and the team will get it right away.</p>
+          <form id="compose-form" novalidate>
+            <label class="field-label" for="note">Your note</label>
+            <textarea id="note" name="note" rows="6" placeholder="Type your message…" autocomplete="off"></textarea>
+            <div class="previews" id="previews" hidden></div>
+            <input id="photo-input" type="file" accept="image/*" capture="environment">
+            <div class="actions">
+              <label class="secondary upload-btn" for="photo-input">Add a photo</label>
+              <button class="primary" type="submit" id="send-btn">Send</button>
+            </div>
+            <p class="hint" id="compose-hint" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="receipt" hidden>
+        <div class="reply-panel">
+          <h3 class="talk-heading">Note received</h3>
+          <div class="receipt">
+            <div class="status-row">
+              <span class="pill" id="status-pill">Received</span>
+            </div>
+            <p class="receipt-msg" id="receipt-msg">Received — James's team will answer shortly.</p>
+            <dl class="meta">
+              <div>
+                <dt>Reference</dt>
+                <dd id="ref-id"></dd>
+              </div>
+              <div>
+                <dt>Received</dt>
+                <dd id="ref-time"></dd>
+              </div>
+            </dl>
+            <div class="summary-card" id="answer" hidden>
+              <div class="k">James's reply</div>
+              <p id="answer-text"></p>
+              <img id="answer-image" alt="An update for you." hidden>
+            </div>
+            <p class="checked" id="checked" hidden></p>
+          </div>
+
+          <div class="follow" id="follow" hidden>
+            <h3 class="talk-heading">Talk to us here</h3>
+            <label class="field-label" for="follow-note">Send a follow-up</label>
+            <textarea id="follow-note" rows="4" placeholder="Add a note or ask James to change something…"></textarea>
+            <div class="previews" id="follow-previews" hidden></div>
+            <input id="follow-photo" type="file" accept="image/*">
+            <div class="actions">
+              <label class="secondary upload-btn" for="follow-photo">Add a photo</label>
+              <button class="primary" type="button" id="follow-btn">Send follow-up</button>
+              <button class="secondary" type="button" id="good-btn" hidden>Looks good</button>
+            </div>
+            <p class="hint" id="follow-hint" hidden></p>
+          </div>
+
+          <button class="secondary new-note" type="button" id="new-btn">Start a new note</button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="pagefoot">Private page · for James’s review before sharing · campus counts and status only</footer>
   </div>
 
+  <script>
+  (function () {
+    var KEY = "stanSopChecks";
+    var boxes = Array.prototype.slice.call(document.querySelectorAll("#action-checks input[type=checkbox]"));
+    var progress = document.getElementById("check-progress");
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+    function paint() {
+      var n = 0;
+      boxes.forEach(function (box) {
+        var li = box.closest("li");
+        if (box.checked) n++;
+        if (li) li.classList.toggle("checked", box.checked);
+      });
+      if (progress) progress.textContent = n + " of 11 checked off. Checks stay on this device only.";
+    }
+    boxes.forEach(function (box) {
+      box.checked = !!saved[box.getAttribute("data-item")];
+      box.addEventListener("change", function () {
+        saved[box.getAttribute("data-item")] = box.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+  </script>
   <script>
     (function () {
       // SUBMIT_URL: the Apps Script web app URL (ends in /exec). See SETUP.md.
@@ -485,9 +770,9 @@
       }
       function messageFor(status) {
         var label = labelFor(status);
-        if (label === "Working") return "Jim's team is working on this.";
-        if (label === "Answered") return "Jim's team sent a reply.";
-        return "Received — Jim's team will answer shortly.";
+        if (label === "Working") return "James's team is working on this.";
+        if (label === "Answered") return "James's team sent a reply.";
+        return "Received — James's team will answer shortly.";
       }
 
       function renderPreviews(el, files) {
@@ -650,7 +935,7 @@
           return;
         }
         if (!liveUrl()) {
-          setHint(hintEl, "This page isn't connected yet. Jim will send you the live link when it's ready.", true);
+          setHint(hintEl, "This page isn't connected yet. James will send you the live link when it's ready.", true);
           return;
         }
         sending = true;
