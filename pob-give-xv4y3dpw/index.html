@@ -413,8 +413,40 @@
     .merch-line br { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .opt { transition: none; } }
+  /* ---------- Weekly newsletter ---------- */
+  .newsletter-wrap { padding: 0 0 40px; }
+  .newsletter {
+    text-align: center;
+    padding: 24px 16px;
+    border-radius: 26px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .newsletter p { margin: 0 0 14px; font-size: 17.5px; line-height: 1.45; color: var(--text); }
+  .newsletter .merch-pill {
+    display: inline-flex; justify-content: center;
+    max-width: 100%; box-sizing: border-box;
+    margin: 0; min-height: 48px; padding: 10px 16px;
+    text-decoration: none; line-height: 1.25; text-align: center;
+  }
+  .newsletter .merch-pill:hover { filter: brightness(1.06); }
+  .newsletter .merch-pill:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0C0A'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='40' font-weight='800' fill='%23FFFFFF' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Support The Power of B">
+<meta property="og:description" content="Send a gift to support the work of Power of B with Burnard Scott.">
+<meta property="og:url" content="https://launch.superwho.io/pob-give-xv4y3dpw/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://launch.superwho.io/pob-give-xv4y3dpw/og-power-of-b.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="White Power of B with Burnard Scott logo on a black background">
+<meta property="og:site_name" content="Power of B with Burnard Scott">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Support The Power of B">
+<meta name="twitter:description" content="Send a gift to support the work of Power of B with Burnard Scott.">
+<meta name="twitter:image" content="https://launch.superwho.io/pob-give-xv4y3dpw/og-power-of-b.png">
 </head>
 <body>
 <div class="page-shell">
@@ -506,6 +538,16 @@
         <span class="merch-line">Shirts and more with the<br>Power&nbsp;of&nbsp;B name.</span>
         <span class="merch-pill">Visit the Merch Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
+    </div>
+  </section>
+
+  <!-- ================= WEEKLY NEWSLETTER ================= -->
+  <section class="newsletter-wrap" aria-label="Weekly email">
+    <div class="wrap">
+      <div class="newsletter">
+        <p>Free weekly email from Burnard Scott.</p>
+        <a class="merch-pill" id="newsletter-link" href="https://powerofb.beehiiv.com/subscribe" target="_blank" rel="noopener">Get the weekly B challenge</a>
+      </div>
     </div>
   </section>
 
