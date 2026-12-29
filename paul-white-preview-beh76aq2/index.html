@@ -1126,11 +1126,12 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       pendingSeek = opts.seek;
       applyPendingSeek();
     }
-    if (opts.scroll) {
+    if (opts.scroll && i < 1) {
       const sel = slots[i].getAttribute('data-target');
       const el = sel && document.querySelector(sel);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+    // Chapters 1-16: guided view starts when the chapter's narration begins playing (see beginChapterGuide).
     if (opts.play) {
       if (fullAudio && !fullAudio.paused) fullAudio.pause();
       if (shared.ended) { pendingSeek = 0; applyPendingSeek(); }
@@ -1335,8 +1336,237 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
     });
   });
 
+
+  // === Guided chapter view (auto-advance / narration start) ===
+  // Stage 1: bring the chapter's cinematic clip fully into view while Paul narrates.
+  // Stage 2: once the clip has played through once, or at 45% of the chapter audio
+  //          (whichever comes first), glide so the chapter number + headline sit at the
+  //          top, with the main idea, audio player and captions below.
+  // Side-by-side layouts (desktop) get one scroll that frames the clip and the text together.
+  // Any scroll or touch by the visitor cancels the guided moves for that chapter.
+  const GUIDE_AUDIO_FRACTION = 0.45;
+  const GUIDE_MIN_STAGE1_MS = 4000;   // never leave the clip sooner than this
+  const GUIDE_CLIP_FALLBACK_MS = 12000; // if the clip never reports progress
+  const guideReduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  let guide = null;
+  let guideProgrammaticUntil = 0;
+  let guideLastY = window.scrollY;
+  let guideTouchY = null;
+
+  function guideHeaderOffset() {
+    // Any fixed or sticky bar pinned to the top of the viewport.
+    let off = 0;
+    document.querySelectorAll('header, .top, [class*="sticky"]').forEach(el => {
+      const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') return;
+      const r = el.getBoundingClientRect();
+      if (r.height > 0 && r.top <= 1 && r.bottom > off) off = r.bottom;
+    });
+    return off;
+  }
+  const guideDocTop = (el) => el.getBoundingClientRect().top + window.scrollY;
+  const guideMaxY = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+  function guideScrollTo(y) {
+    y = Math.round(Math.max(0, Math.min(guideMaxY(), y)));
+    const dist = Math.abs(y - window.scrollY);
+    if (dist < 2) return;
+    const smooth = !guideReduceMotion.matches;
+    guideProgrammaticUntil = performance.now() + (smooth ? 1400 + Math.min(1600, dist) : 250);
+    window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+  }
+
+  function guideStopSmoothScroll() {
+    if (performance.now() < guideProgrammaticUntil) {
+      window.scrollTo({ top: window.scrollY, behavior: 'auto' });
+    }
+    guideProgrammaticUntil = 0;
+  }
+
+  function guideCancel() {
+    if (!guide || guide.cancelled) return;
+    guide.cancelled = true;
+    guideClearTimers(guide);
+    guideStopSmoothScroll();
+  }
+
+  function guideClearTimers(g) {
+    if (!g) return;
+    if (g.timer) { clearTimeout(g.timer); g.timer = null; }
+    if (g.clipWatch) { clearInterval(g.clipWatch); g.clipWatch = null; }
+  }
+
+  function guideIsSideBySide(ch) {
+    const vis = ch.querySelector('.visual');
+    const copy = ch.querySelector('.copy');
+    if (!vis || !copy) return false;
+    const a = vis.getBoundingClientRect();
+    const c = copy.getBoundingClientRect();
+    const overlap = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top);
+    const beside = a.right <= c.left + 4 || c.right <= a.left + 4;
+    return beside && overlap > Math.min(a.height, c.height) * 0.4;
+  }
+
+  function guideEnsureClip(ch) {
+    const v = ch.querySelector('video.ch-video, video');
+    if (!v) return null;
+    if (!v.getAttribute('src') && v.dataset && v.dataset.src) {
+      v.dataset.loaded = '1';
+      v.src = v.dataset.src;
+      v.load();
+    }
+    const restart = () => { try { if (v.currentTime > 0.05) v.currentTime = 0; } catch (e) {} };
+    if (v.readyState >= 1) restart();
+    else v.addEventListener('loadedmetadata', restart, { once: true });
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+    return v;
+  }
+
+  // Scroll position that shows the element fully: centered when it fits, top-aligned otherwise.
+  function guideFrameY(el, padTop, padBottom) {
+    const top = guideDocTop(el);
+    const h = el.getBoundingClientRect().height;
+    const vh = window.innerHeight;
+    const avail = vh - padTop;
+    if (h + 24 <= avail) return top - padTop - Math.max(12, (avail - h) / 2);
+    return top - padTop - 12;
+  }
+
+  function guideStage1(g) {
+    const ch = g.ch;
+    const head = guideHeaderOffset();
+    if (g.sideBySide) {
+      const vis = ch.querySelector('.visual') || ch;
+      const copy = ch.querySelector('.copy') || ch;
+      const top = Math.min(guideDocTop(vis), guideDocTop(copy), guideDocTop(ch) + 24);
+      const bottom = Math.max(guideDocTop(vis) + vis.getBoundingClientRect().height,
+                              guideDocTop(copy) + copy.getBoundingClientRect().height);
+      const h = bottom - top;
+      const vh = window.innerHeight;
+      const y = (h + 32 <= vh - head) ? top - head - (vh - head - h) / 2 : top - head - 16;
+      guideScrollTo(y);
+      g.stage = 'both';
+      return;
+    }
+    const vis = ch.querySelector('.visual') || ch.querySelector('video') || ch;
+    guideScrollTo(guideFrameY(vis, head, 0));
+    g.stage = 1;
+  }
+
+  function guideStage2(g) {
+    if (!guide || guide !== g || g.cancelled || g.stage !== 1) return;
+    if (current !== g.i) return;
+    const ch = g.ch;
+    const head = guideHeaderOffset();
+    const anchor = ch.querySelector('.kicker') || ch.querySelector('h3') || ch.querySelector('.copy') || ch;
+    const h3 = ch.querySelector('h3') || anchor;
+    let y = guideDocTop(anchor) - head - 16;
+    // Never push the headline off the top.
+    const h3Limit = guideDocTop(h3) - head - 8;
+    if (y > h3Limit) y = h3Limit;
+    guideScrollTo(y);
+    g.stage = 2;
+    guideClearTimers(g);
+  }
+
+  function guideArmStage2(g) {
+    const started = performance.now();
+    const v = g.video;
+    let clipDone = false;
+    let maxT = 0;
+    let lastT = v ? v.currentTime : 0;
+    const checkClip = () => {
+      if (!v) return;
+      const t = v.currentTime;
+      const d = v.duration;
+      if (t > maxT) maxT = t;
+      // First full play-through: reached the end, or looped back to the start.
+      if (isFinite(d) && d > 0 && maxT >= d - 0.4) clipDone = true;
+      if (maxT > 1 && t < lastT - 0.5) clipDone = true;
+      lastT = t;
+    };
+    if (v) g.clipWatch = setInterval(checkClip, 200);
+    const tick = () => {
+      g.timer = null;
+      if (!guide || guide !== g || g.cancelled || g.stage !== 1) return;
+      if (current !== g.i) return;
+      checkClip();
+      const elapsed = performance.now() - started;
+      const dur = (isFinite(shared.duration) && shared.duration > 0) ? shared.duration : (DURATIONS[g.i] || 0);
+      const audioFrac = dur ? (shared.currentTime || 0) / dur : 0;
+      const clipFallback = !v || (!v.paused && elapsed >= GUIDE_CLIP_FALLBACK_MS && maxT < 0.5) || (v.paused && elapsed >= GUIDE_CLIP_FALLBACK_MS);
+      if (elapsed >= GUIDE_MIN_STAGE1_MS && (clipDone || clipFallback || audioFrac >= GUIDE_AUDIO_FRACTION)) {
+        guideStage2(g);
+        return;
+      }
+      g.timer = setTimeout(tick, 250);
+    };
+    g.timer = setTimeout(tick, 250);
+  }
+
+  function beginChapterGuide(i) {
+    if (i < 1) return;
+    const ch = document.getElementById('ch' + i);
+    if (!ch) return;
+    if (guide) guideClearTimers(guide);
+    const g = { i, ch, stage: 0, cancelled: false, timer: null, clipWatch: null, video: null, sideBySide: guideIsSideBySide(ch) };
+    guide = g;
+    g.video = guideEnsureClip(ch);
+    // Let layout settle (player moved into this chapter's slot) before measuring.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (guide !== g || g.cancelled) return;
+      g.sideBySide = guideIsSideBySide(ch);
+      guideStage1(g);
+      if (!g.sideBySide) guideArmStage2(g);
+    }));
+  }
+
+  function guideMaybeStart(i) {
+    if (i < 1) return;
+    if (guide && guide.i === i) return; // already guided (or cancelled by the visitor) for this chapter
+    beginChapterGuide(i);
+  }
+
+  shared.addEventListener('play', () => {
+    const i = current;
+    if (i < 1) return;
+    // Start of a chapter's narration (fresh start or auto-advance). Resuming mid-chapter does not re-guide.
+    const t = isFinite(shared.currentTime) ? shared.currentTime : 0;
+    if (t > 2 && !(guide && guide.i === i)) return;
+    guideMaybeStart(i);
+  });
+  shared.addEventListener('ended', () => {
+    if (guide && guide.i === current) { guideClearTimers(guide); guide.stage = 'done'; }
+  });
+
+  // Visitor takes over: cancel guided scrolling for this chapter.
+  window.addEventListener('wheel', () => { if (guide) guideCancel(); }, { passive: true });
+  window.addEventListener('touchstart', (e) => { guideTouchY = e.touches && e.touches[0] ? e.touches[0].clientY : null; }, { passive: true });
+  window.addEventListener('touchmove', () => { if (guide) guideCancel(); }, { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (!guide) return;
+    const keys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Spacebar'];
+    if (!keys.includes(e.key)) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'AUDIO') return;
+    guideCancel();
+  }, { passive: true });
+  // Scrollbar drags: a mouse press on the scrollbar lands outside the document's client width.
+  // (Plain scroll events are not used as a signal: moving the player between chapters relays out the
+  // page and the browser's scroll anchoring shifts the page on its own.)
+  window.addEventListener('mousedown', (e) => {
+    if (!guide) return;
+    if (e.clientX >= document.documentElement.clientWidth || e.clientY >= document.documentElement.clientHeight) guideCancel();
+  }, { passive: true });
+  // Keyboard scrolling inside the chapter player (seek slider) is the visitor too, except play/pause keys.
+  window.addEventListener('keyup', (e) => {
+    if (!guide) return;
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) guideCancel();
+  }, { passive: true });
+
   // Expose minimal state for testing.
-  window.__docPlayer = { get current() { return current; }, shared, get ccOn() { return ccOn; }, setCC, get currentCue() { return ccTextEl.textContent; }, selectChapter };
+  window.__docPlayer = { get current() { return current; }, shared, get ccOn() { return ccOn; }, setCC, get currentCue() { return ccTextEl.textContent; }, selectChapter, get guide() { return guide ? { i: guide.i, stage: guide.stage, cancelled: guide.cancelled, sideBySide: guide.sideBySide } : null; } };
 })();
 </script>
   <script>
