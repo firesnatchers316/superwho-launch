@@ -1,0 +1,43 @@
+name: Materialize Rosa family-care preview media
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/materialize-rosa-family-care-preview-cvlfbkmg.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode preview media
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64, hashlib, json
+          d = Path("rosa-family-care-preview-cvlfbkmg")
+          manifest = d / "encoded" / "manifest.json"
+          assets = json.loads(manifest.read_text())
+          (d / "img").mkdir(exist_ok=True)
+          for name, expected in assets.items():
+              data = base64.b64decode((d / "encoded" / (name + ".b64")).read_text().strip(), validate=True)
+              if hashlib.sha256(data).hexdigest() != expected:
+                  raise SystemExit("Checksum mismatch: " + name)
+              (d / "img" / name).write_bytes(data)
+          print("Decoded", len(assets), "media files")
+          PY
+          git rm -r --quiet rosa-family-care-preview-cvlfbkmg/encoded
+          git add rosa-family-care-preview-cvlfbkmg/img rosa-family-care-preview-cvlfbkmg/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Materialize Rosa family-care preview media"
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
