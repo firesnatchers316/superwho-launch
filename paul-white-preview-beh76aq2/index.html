@@ -89,6 +89,23 @@ a{color:inherit}
 /* QA: darker, on-brand audio controls */
 audio{color-scheme:dark;border-radius:999px}
 
+/* Single shared documentary player: slots keep the original audio sizing */
+.doc-slot{display:contents}
+.doc-face{display:flex;align-items:center;gap:8px;box-sizing:border-box;height:40px;padding:0 8px 0 6px;border-radius:999px;background:#353433;color:#e6e6e6;font:13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.player .doc-face{width:100%;margin-top:8px;height:40px}
+.pill-audio .doc-face{flex:1;min-width:0;height:38px}
+.doc-face button{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;display:grid;place-items:center;flex:0 0 auto;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.doc-face button svg{width:18px;height:18px;fill:currentColor}
+.doc-face .df-time{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.doc-face .df-seek{flex:1 1 auto;min-width:24px;margin:0 6px;height:20px;accent-color:#f1f1f1;cursor:pointer}
+.doc-face .df-more{flex:0 0 auto;width:24px;display:grid;place-items:center}
+.doc-face .df-more svg{width:18px;height:18px;fill:currentColor}
+.doc-face.ios{border-radius:10px;background:rgba(120,120,128,.24);color:#f2f2f2;gap:10px;padding:0 12px}
+.doc-face.ios .df-seek,.doc-face.ios .df-more{display:none}
+.doc-face.ios .df-time{flex:1 1 auto;color:#bdbdbd}
+.doc-face.ios button{width:30px}
+@media (max-width:980px){.pill-audio .doc-face{flex:1 1 100%;width:100%}}
+
 /* chapters */
 .story{position:relative;padding:90px 0 40px}
 .section-head{max-width:720px;margin-bottom:30px}
@@ -319,7 +336,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
           <div><h2>00 · Not My Plan, Surely God's Plan</h2><div class="ph-sub">Jacob opens Paul's story + Paul's opening words · 1:21 · Continuous Score</div></div>
         </div>
         <div class="wave" aria-hidden="true"><i style="height:59%;animation-delay:-1.52s"></i><i style="height:68%;animation-delay:-1.04s"></i><i style="height:27%;animation-delay:-1.31s"></i><i style="height:30%;animation-delay:-0.59s"></i><i style="height:25%;animation-delay:-1.46s"></i><i style="height:45%;animation-delay:-0.06s"></i><i style="height:73%;animation-delay:-0.67s"></i><i style="height:48%;animation-delay:-0.15s"></i><i style="height:72%;animation-delay:-0.09s"></i><i style="height:90%;animation-delay:-0.20s"></i><i style="height:46%;animation-delay:-1.01s"></i><i style="height:92%;animation-delay:-1.52s"></i><i style="height:91%;animation-delay:-0.94s"></i><i style="height:24%;animation-delay:-1.56s"></i><i style="height:23%;animation-delay:-0.89s"></i><i style="height:35%;animation-delay:-0.46s"></i><i style="height:36%;animation-delay:-0.87s"></i><i style="height:91%;animation-delay:-0.49s"></i><i style="height:41%;animation-delay:-0.16s"></i><i style="height:91%;animation-delay:-1.02s"></i><i style="height:65%;animation-delay:-0.16s"></i><i style="height:26%;animation-delay:-0.90s"></i><i style="height:97%;animation-delay:-0.33s"></i><i style="height:86%;animation-delay:-0.68s"></i><i style="height:58%;animation-delay:-0.74s"></i><i style="height:76%;animation-delay:-0.58s"></i><i style="height:49%;animation-delay:-1.27s"></i><i style="height:49%;animation-delay:-0.13s"></i><i style="height:56%;animation-delay:-0.84s"></i><i style="height:61%;animation-delay:-1.17s"></i><i style="height:54%;animation-delay:-0.97s"></i><i style="height:27%;animation-delay:-0.19s"></i><i style="height:71%;animation-delay:-0.55s"></i><i style="height:62%;animation-delay:-0.82s"></i></div>
-        <audio class="doc-track" data-idx="0" data-target="#listen" controls preload="metadata" src="assets/doc-00-not-my-plan.mp3"></audio>
+        <div class="doc-slot" data-idx="0" data-target="#listen" data-src="assets/doc-00-not-my-plan.mp3"><audio id="doc-shared" class="doc-track" data-idx="0" data-target="#listen" controls preload="metadata" src="assets/doc-00-not-my-plan.mp3"></audio></div>
         <div class="auto-bar">
           <span id="auto-status">Plays straight through all 16 chapters automatically (38:27)</span>
           <button type="button" id="auto-toggle" class="auto-btn" aria-pressed="true">Auto-Advance: On</button>
@@ -396,7 +413,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 01 · 1:34 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="1" data-target="#ch1" controls preload="metadata" src="assets/doc-01-why-he-walked-away.mp3"></audio>
+        <div class="doc-slot" data-idx="1" data-target="#ch1" data-src="assets/doc-01-why-he-walked-away.mp3"></div>
       </div>
     </div>
   </article>
@@ -431,7 +448,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 02 · 2:59 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="2" data-target="#ch2" controls preload="metadata" src="assets/doc-02-longest-18-inches.mp3"></audio>
+        <div class="doc-slot" data-idx="2" data-target="#ch2" data-src="assets/doc-02-longest-18-inches.mp3"></div>
       </div>
     </div>
   </article>
@@ -466,7 +483,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 03 · 1:52 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="3" data-target="#ch3" controls preload="metadata" src="assets/doc-03-two-ladies.mp3"></audio>
+        <div class="doc-slot" data-idx="3" data-target="#ch3" data-src="assets/doc-03-two-ladies.mp3"></div>
       </div>
     </div>
   </article>
@@ -496,7 +513,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 04 · 1:18 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="4" data-target="#ch4" controls preload="metadata" src="assets/doc-04-jesus-is-in-the-house.mp3"></audio>
+        <div class="doc-slot" data-idx="4" data-target="#ch4" data-src="assets/doc-04-jesus-is-in-the-house.mp3"></div>
       </div>
     </div>
   </article>
@@ -531,7 +548,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 05 · 1:49 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="5" data-target="#ch5" controls preload="metadata" src="assets/doc-05-the-argument.mp3"></audio>
+        <div class="doc-slot" data-idx="5" data-target="#ch5" data-src="assets/doc-05-the-argument.mp3"></div>
       </div>
     </div>
   </article>
@@ -561,7 +578,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 06 · 3:03 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="6" data-target="#ch6" controls preload="metadata" src="assets/doc-06-the-airfield.mp3"></audio>
+        <div class="doc-slot" data-idx="6" data-target="#ch6" data-src="assets/doc-06-the-airfield.mp3"></div>
       </div>
     </div>
   </article>
@@ -596,7 +613,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 07 · 2:16 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="7" data-target="#ch7" controls preload="metadata" src="assets/doc-07-two-heart-attacks.mp3"></audio>
+        <div class="doc-slot" data-idx="7" data-target="#ch7" data-src="assets/doc-07-two-heart-attacks.mp3"></div>
       </div>
     </div>
   </article>
@@ -631,7 +648,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 08 · 2:52 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="8" data-target="#ch8" controls preload="metadata" src="assets/doc-08-everything-surrendered.mp3"></audio>
+        <div class="doc-slot" data-idx="8" data-target="#ch8" data-src="assets/doc-08-everything-surrendered.mp3"></div>
       </div>
     </div>
   </article>
@@ -666,7 +683,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 09 · 2:17 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="9" data-target="#ch9" controls preload="metadata" src="assets/doc-09-the-miracle-heart.mp3"></audio>
+        <div class="doc-slot" data-idx="9" data-target="#ch9" data-src="assets/doc-09-the-miracle-heart.mp3"></div>
       </div>
     </div>
   </article>
@@ -701,7 +718,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 10 · 1:28 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="10" data-target="#ch10" controls preload="metadata" src="assets/doc-10-four-months-before-the-crash.mp3"></audio>
+        <div class="doc-slot" data-idx="10" data-target="#ch10" data-src="assets/doc-10-four-months-before-the-crash.mp3"></div>
       </div>
     </div>
   </article>
@@ -736,7 +753,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 11 · 3:08 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="11" data-target="#ch11" controls preload="metadata" src="assets/doc-11-firesnatchers.mp3"></audio>
+        <div class="doc-slot" data-idx="11" data-target="#ch11" data-src="assets/doc-11-firesnatchers.mp3"></div>
       </div>
     </div>
   </article>
@@ -767,7 +784,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 12 · 0:59 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="12" data-target="#ch12" controls preload="metadata" src="assets/doc-12-airplane-comes-back.mp3"></audio>
+        <div class="doc-slot" data-idx="12" data-target="#ch12" data-src="assets/doc-12-airplane-comes-back.mp3"></div>
       </div>
     </div>
   </article>
@@ -802,7 +819,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 13 · 2:11 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="13" data-target="#ch13" controls preload="metadata" src="assets/doc-13-dont-take-the-vote.mp3"></audio>
+        <div class="doc-slot" data-idx="13" data-target="#ch13" data-src="assets/doc-13-dont-take-the-vote.mp3"></div>
       </div>
     </div>
   </article>
@@ -837,7 +854,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 14 · 2:31 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="14" data-target="#ch14" controls preload="metadata" src="assets/doc-14-finished-his-mission.mp3"></audio>
+        <div class="doc-slot" data-idx="14" data-target="#ch14" data-src="assets/doc-14-finished-his-mission.mp3"></div>
       </div>
     </div>
   </article>
@@ -872,7 +889,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 15 · 2:07 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="15" data-target="#ch15" controls preload="metadata" src="assets/doc-15-honor-your-wife.mp3"></audio>
+        <div class="doc-slot" data-idx="15" data-target="#ch15" data-src="assets/doc-15-honor-your-wife.mp3"></div>
       </div>
     </div>
   </article>
@@ -902,7 +919,7 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       <div class="pill-audio">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="pa-txt"><b>Hear Jacob + Paul</b><small>Chapter 16 · 4:43 · Narrated &amp; Scored</small></div>
-        <audio class="doc-track" data-idx="16" data-target="#ch16" controls preload="metadata" src="assets/doc-16-sit-listen-watch.mp3"></audio>
+        <div class="doc-slot" data-idx="16" data-target="#ch16" data-src="assets/doc-16-sit-listen-watch.mp3"></div>
       </div>
     </div>
   </article>
@@ -1021,8 +1038,9 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
 
 <script>
 (function(){
-  const audios = Array.from(document.querySelectorAll('audio'));
-  const docTracks = Array.from(document.querySelectorAll('audio.doc-track'));
+  const slots = Array.from(document.querySelectorAll('.doc-slot')).sort((a, b) => Number(a.dataset.idx) - Number(b.dataset.idx));
+  const shared = document.getElementById('doc-shared');
+  const fullAudio = document.getElementById('full-talk-audio');
   const autoBtn = document.getElementById('auto-toggle');
   const autoStatus = document.getElementById('auto-status');
   let autoAdvance = true;
@@ -1044,37 +1062,207 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
     document.querySelectorAll('.chapter.is-playing').forEach(el => el.classList.remove('is-playing'));
   }
 
-  audios.forEach(a => {
-    a.addEventListener('play', () => {
-      audios.forEach(other => { if (other !== a && !other.paused) other.pause(); });
-      clearPlayingHighlight();
-      const card = a.closest('.chapter');
-      if (card) card.classList.add('is-playing');
-    });
-    a.addEventListener('pause', () => {
-      if (a.ended) return;
-      const card = a.closest('.chapter');
-      if (card) card.classList.remove('is-playing');
-    });
-  });
+  if (!shared || !slots.length) return;
 
-  docTracks.forEach((track, i) => {
-    track.addEventListener('ended', () => {
-      clearPlayingHighlight();
-      if (!autoAdvance) return;
-      const next = docTracks[i + 1];
-      if (!next) return;
-      const targetSel = next.getAttribute('data-target');
-      if (targetSel) {
-        const el = document.querySelector(targetSel);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const LAST = slots.length - 1;
+  const isIOS = /iP(hone|ad|od)/.test(navigator.platform || '') || /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // Durations (seconds) so idle chapters show their length before they are loaded.
+  const DURATIONS = [81.214694, 94.119184, 178.964898, 112.352653, 77.792653, 109.217959, 182.700408, 135.523265, 172.434286, 137.299592, 87.614694, 187.872653, 58.723265, 130.847347, 150.622041, 127.425306, 282.540408];
+  const positions = slots.map(() => 0);
+  let current = 0;
+  let pendingSeek = null;   // position to apply once metadata for the current chapter is ready
+  let wantPlay = false;     // whether the shared player should be playing
+  let retried = false;
+  let loadToken = 0;
+
+  shared.setAttribute('preload', 'metadata');
+
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    t = Math.floor(t);
+    return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+  }
+
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const ICON_BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>';
+  const ICON_VOL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+  const ICON_MORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+
+  function makeFace(i) {
+    const face = document.createElement('div');
+    face.className = 'doc-face' + (isIOS ? ' ios' : '');
+    face.setAttribute('data-idx', String(i));
+    const label = String(i).padStart(2, '0');
+    face.innerHTML =
+      (isIOS ? '<button type="button" class="df-back" aria-label="Back 15 seconds">' + ICON_BACK + '</button>' : '') +
+      '<button type="button" class="df-play" aria-label="Play chapter ' + label + '">' + ICON_PLAY + '</button>' +
+      '<span class="df-time"></span>' +
+      '<input type="range" class="df-seek" min="0" max="1000" value="0" step="1" aria-label="Seek chapter ' + label + '">' +
+      (isIOS ? '' : '<button type="button" class="df-vol" aria-label="Play chapter ' + label + '" tabindex="-1">' + ICON_VOL + '</button><span class="df-more" aria-hidden="true">' + ICON_MORE + '</span>');
+    updateFace(face, i);
+    face.querySelector('.df-play').addEventListener('click', () => selectChapter(i, { play: true }));
+    const vol = face.querySelector('.df-vol');
+    if (vol) vol.addEventListener('click', () => selectChapter(i, { play: true }));
+    const back = face.querySelector('.df-back');
+    if (back) back.addEventListener('click', () => { positions[i] = Math.max(0, positions[i] - 15); updateFace(face, i); });
+    face.querySelector('.df-seek').addEventListener('input', (e) => {
+      const dur = DURATIONS[i] || 0;
+      positions[i] = dur * (Number(e.target.value) / 1000);
+      const t = face.querySelector('.df-time');
+      if (t) t.textContent = fmt(positions[i]) + ' / ' + fmt(dur);
+    });
+    return face;
+  }
+
+  function updateFace(face, i) {
+    const dur = DURATIONS[i] || 0;
+    const pos = Math.min(positions[i] || 0, dur);
+    const t = face.querySelector('.df-time');
+    if (t) t.textContent = fmt(pos) + ' / ' + fmt(dur);
+    const s = face.querySelector('.df-seek');
+    if (s) s.value = String(dur ? Math.round((pos / dur) * 1000) : 0);
+  }
+
+  // Put the single shared <audio> into chapter i's slot; every other slot shows an idle stand-in control.
+  function placeShared(i) {
+    slots.forEach((slot, j) => {
+      if (j === i) return;
+      if (!slot.querySelector('.doc-face')) {
+        slot.innerHTML = '';
+        slot.appendChild(makeFace(j));
+      } else {
+        updateFace(slot.querySelector('.doc-face'), j);
       }
-      next.currentTime = 0;
-      next.play().catch(() => {});
     });
+    const slot = slots[i];
+    if (shared.parentNode !== slot) {
+      slot.innerHTML = '';
+      slot.appendChild(shared);
+    }
+    shared.setAttribute('data-idx', String(i));
+    shared.setAttribute('data-target', slot.getAttribute('data-target') || '');
+  }
+
+  function applyPendingSeek() {
+    if (pendingSeek === null) return;
+    if (shared.readyState < 1) return;
+    const t = pendingSeek;
+    pendingSeek = null;
+    try { shared.currentTime = t; } catch (e) {}
+  }
+
+  function startPlay() {
+    wantPlay = true;
+    const token = loadToken;
+    const p = shared.play();
+    if (p && p.catch) p.catch(() => { if (token === loadToken && shared.error) recoverFromError(); });
+  }
+
+  function loadCurrent(seekTo) {
+    loadToken++;
+    retried = false;
+    pendingSeek = seekTo || 0;
+    shared.src = slots[current].getAttribute('data-src');
+    shared.load();
+  }
+
+  function selectChapter(i, opts) {
+    opts = opts || {};
+    i = Math.max(0, Math.min(LAST, i));
+    if (i !== current) {
+      if (!shared.ended && isFinite(shared.currentTime)) positions[current] = shared.currentTime;
+      wantPlay = false;
+      if (!shared.paused) shared.pause();
+      current = i;
+      placeShared(i);
+      loadCurrent(opts.seek != null ? opts.seek : positions[i]);
+    } else if (opts.seek != null) {
+      pendingSeek = opts.seek;
+      applyPendingSeek();
+    }
+    if (opts.scroll) {
+      const sel = slots[i].getAttribute('data-target');
+      const el = sel && document.querySelector(sel);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (opts.play) {
+      if (fullAudio && !fullAudio.paused) fullAudio.pause();
+      if (shared.ended) { pendingSeek = 0; applyPendingSeek(); }
+      startPlay();
+    } else {
+      wantPlay = false;
+    }
+  }
+
+  function recoverFromError() {
+    if (retried) return;
+    retried = true;
+    const resumeAt = pendingSeek !== null ? pendingSeek : (isFinite(shared.currentTime) ? shared.currentTime : 0);
+    const replay = wantPlay;
+    const token = ++loadToken;
+    pendingSeek = resumeAt;
+    shared.src = slots[current].getAttribute('data-src');
+    shared.load();
+    const go = () => {
+      if (token !== loadToken) return;
+      applyPendingSeek();
+      if (replay) startPlay();
+    };
+    if (shared.readyState >= 1) go();
+    else shared.addEventListener('loadedmetadata', go, { once: true });
+  }
+
+  shared.addEventListener('loadedmetadata', () => {
+    applyPendingSeek();
+    if (wantPlay && shared.paused) startPlay();
+  });
+  shared.addEventListener('error', recoverFromError);
+
+  shared.addEventListener('play', () => {
+    wantPlay = true;
+    if (fullAudio && !fullAudio.paused) fullAudio.pause();
+    clearPlayingHighlight();
+    const card = shared.closest('.chapter');
+    if (card) card.classList.add('is-playing');
+  });
+  shared.addEventListener('pause', () => {
+    if (shared.ended) return;
+    if (!shared.error) wantPlay = false;
+    const card = shared.closest('.chapter');
+    if (card) card.classList.remove('is-playing');
+  });
+  shared.addEventListener('timeupdate', () => {
+    if (pendingSeek === null && isFinite(shared.currentTime)) positions[current] = shared.currentTime;
   });
 
-  const fullAudio = document.getElementById('full-talk-audio');
+  shared.addEventListener('ended', () => {
+    clearPlayingHighlight();
+    positions[current] = 0;
+    const finished = current;
+    if (autoAdvance && finished < LAST) {
+      wantPlay = false;
+      selectChapter(finished + 1, { play: true, scroll: true, seek: 0 });
+      return;
+    }
+    wantPlay = false;
+    if (finished === LAST) {
+      // Whole documentary finished: return the player to chapter 00, paused and ready to replay.
+      selectChapter(0, { play: false, seek: 0 });
+      try { shared.currentTime = 0; } catch (e) {}
+    }
+  });
+
+  if (fullAudio) {
+    fullAudio.addEventListener('play', () => {
+      wantPlay = false;
+      if (!shared.paused) shared.pause();
+    });
+  }
+
+  // Initial state: shared player sits in chapter 00; other chapters get idle stand-in controls.
+  placeShared(0);
+
   const label = document.getElementById('ft-label');
   const btns = Array.from(document.querySelectorAll('.ft-jump'));
   btns.forEach(btn => {
@@ -1101,6 +1289,9 @@ footer .sig{font-family:var(--serif);font-style:italic;color:var(--soft);font-si
       }
     });
   });
+
+  // Expose minimal state for testing.
+  window.__docPlayer = { get current() { return current; }, shared };
 })();
 </script>
   <script>
