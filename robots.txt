@@ -1,2 +1,5 @@
 User-agent: *
+Allow: /pob-give-xv4y3dpw/$
+Allow: /pob-give-xv4y3dpw/index.html
+Allow: /pob-give-xv4y3dpw/og-power-of-b.png
 Disallow: /
