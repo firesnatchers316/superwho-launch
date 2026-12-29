@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "paul-white-preview-beh76aq2/assets/*.b64"
+      - "paul-white-preview-beh76aq2/cinematic-v2-review/assets/*.b64"
       - "paul-white-preview-beh76aq2/assets/full-55min.part*"
       - ".github/workflows/materialize-paul-white-preview.yml"
   workflow_dispatch:
@@ -24,7 +25,7 @@ jobs:
           set -euo pipefail
           DIR="paul-white-preview-beh76aq2/assets"
           changed=0
-          for b64 in "$DIR"/*.b64; do
+          for b64 in "$DIR"/*.b64 "paul-white-preview-beh76aq2/cinematic-v2-review/assets"/*.b64; do
             [ -f "$b64" ] || continue
             case "$b64" in
               *.part[0-9][0-9].b64) continue ;;
@@ -89,6 +90,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DIR"
+          git add "$DIR" "paul-white-preview-beh76aq2/cinematic-v2-review/assets" 2>/dev/null || git add "$DIR"
           git commit -m "Materialize Paul White preview assets from b64"
           git push
