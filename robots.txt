@@ -1,5 +1,25 @@
 User-agent: *
-Allow: /pob-give-xv4y3dpw/$
-Allow: /pob-give-xv4y3dpw/index.html
+# HTML pages are crawlable so search engines can read their noindex tags.
+Allow: /
+# Media and data files cannot carry a noindex meta tag.
+Disallow: /*.b64
+Disallow: /*.glb
+Disallow: /*.jpg
+Disallow: /*.jpeg
+Disallow: /*.js$
+Disallow: /*.js?
+Disallow: /*.json
+Disallow: /*.m4a
+Disallow: /*.md$
+Disallow: /*.mp3
+Disallow: /*.mp4
+Disallow: /*.pdf
+Disallow: /*.png
+Disallow: /*.svg
+Disallow: /*.ttf
+Disallow: /*.webm
+Disallow: /*.webmanifest
+Disallow: /*.yml
+
+# Public sharing image for the public Give page.
 Allow: /pob-give-xv4y3dpw/og-power-of-b.png
-Disallow: /
