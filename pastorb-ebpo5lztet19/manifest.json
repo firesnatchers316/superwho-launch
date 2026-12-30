@@ -1,7 +1,7 @@
 {
   "name": "My SuperWho",
   "short_name": "My SuperWho",
-  "description": "Pastor B's SuperWho. A private page that keeps what's on his plate moving.",
+  "description": "Burnard Scott's SuperWho. A private page that keeps what's on his plate moving.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
